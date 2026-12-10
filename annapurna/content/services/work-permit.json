@@ -1,0 +1,16 @@
+{
+  "id": "work-permit",
+  "icon": "file-contract",
+  "title": { "ne": "श्रम नवीकरण सहजीकरण", "en": "Work Permit Renewal Assistance" },
+  "subtitle": { "ne": "श्रम स्वीकृति नवीकरण सहजीकरण", "en": "Shram Swikriti renewal · Professional Assistance" },
+  "features": {
+    "ne": ["न्यूनतम सेवा शुल्क", "छिटो, सजिलो, भरपर्दो", "सजिलो प्रोसेस, फास्ट रिजल्ट"],
+    "en": ["Minimal service charge", "Fast, easy, reliable", "Simple process, quick results"]
+  },
+  "showDocuments": true,
+  "showProcessingTime": true,
+  "question": { "ne": "तपाईंको श्रम नवीकरण गर्ने समय भएको छ?", "en": "Is it time to renew your labour approval?" },
+  "hint": { "ne": "तलको बटनमा क्लिक गर्नुहोस् :", "en": "Press the button below:" },
+  "action": "whatsapp",
+  "button": { "ne": "WhatsApp मा अनुरोध पठाउनुहोस्", "en": "Send WhatsApp Request" }
+}

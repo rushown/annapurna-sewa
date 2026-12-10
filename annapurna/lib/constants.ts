@@ -3,7 +3,8 @@
 // here — the legacy site had the phone number hardcoded in three different
 // places, two of which disagreed with each other.
 
-export const SITE_URL = "https://annapurnasewa.com";
+// The bare domain redirects to www, so canonical URLs must use www.
+export const SITE_URL = "https://www.annapurnasewa.com";
 export const BUSINESS_NAME = "Annapurna Sewa";
 
 /** Digits-only, no "+", for wa.me links. */

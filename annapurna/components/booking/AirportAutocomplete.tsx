@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Plane } from "lucide-react";
 import { ComboBox, Input, Label, ListBox, ListBoxItem, Popover } from "react-aria-components";
 import { airportLabel, getAirportById, searchAirports, type Airport } from "@/lib/airports";
+import { useLang } from "@/components/ui/LangProvider";
 import { cn } from "@/lib/cn";
 
 interface AirportAutocompleteProps {
@@ -21,6 +22,7 @@ export function AirportAutocomplete({
   onChange,
   isInvalid,
 }: AirportAutocompleteProps) {
+  const { t } = useLang();
   const [inputValue, setInputValue] = useState(selected ? airportLabel(selected) : "");
   const items = searchAirports(inputValue);
 
@@ -72,7 +74,7 @@ export function AirportAutocomplete({
         </ListBox>
       </Popover>
       {items.length === 0 && inputValue.trim().length >= 2 && (
-        <p className="text-xs text-muted">No airports found</p>
+        <p className="text-xs text-muted">{t.bookNoAirport}</p>
       )}
     </ComboBox>
   );

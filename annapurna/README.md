@@ -6,7 +6,7 @@ Bilingual (English / Nepali), fully responsive, and built as a real Next.js app 
 
 ## Features
 
-- **Shram Swikriti fee calculator** — floating widget, calculates the work-permit renewal fee by age or birthdate, tiered by DoFE's official fee schedule.
+- **Shram Swikriti fee calculator** — floating widget and fee table; picks the total renewal fee by age group or birth date from `content/fees.json`.
 - **Flight booking flow** — airport autocomplete (keyboard-accessible combobox) over 34 airports, date/passenger/trip-type validation, submits as a pre-filled WhatsApp message (this is a lead-gen funnel, not a live booking engine).
 - **Bilingual content** — Nepali (Devanagari) and English content throughout, self-hosted fonts via `next/font`.
 - **Accessible by default** — every interactive primitive (modals, tabs, accordions, combobox) is built on [React Aria Components](https://react-spectrum.adobe.com/react-aria/), giving correct focus-trapping, `Escape`-to-close, and ARIA wiring for free.
@@ -43,36 +43,34 @@ npm run typecheck   # tsc --noEmit
 npm run test          # vitest
 ```
 
+## Editing content
+
+Notices, services, FAQ and processing times are JSON files in `content/`. See [content/README.md](content/README.md) (in Nepali). Adding a file to `content/notices/` publishes a notice; a malformed file fails the build.
+
 ## Project structure
 
 ```
-app/                  # App Router: layout, page, metadata, sitemap.ts, robots.ts
+content/               # What the business edits: notices/, services/, faq/, fees.json, processing-time.json
+app/
+  (ne)/                # Nepali pages: / and /suchana
+  en/                  # English pages: /en and /en/suchana
+  sitemap.ts, robots.ts
 components/
-  layout/              # Header, floating WhatsApp button, fixed background
-  notice/               # Collapsible सूचना notice bar
-  calculator/            # Fee calculator widget
-  marquee/                 # Destination countries marquee
-  hero/, stats/, team/     # Homepage sections
-  services/                 # Service cards + mini-FAQ
-  faq/                       # Main tabbed FAQ section
-  booking/                     # Flight booking modal + airport autocomplete
-  policy/, footer/, welcome/     # Return policy, footer, splash overlay
-  ui/                              # Shared primitives: Tabs, Disclosure (accordion),
-                                    # Toast, Reveal (scroll-in), icons
-lib/                   # Pure data + logic — no DOM, all unit-testable
-  constants.ts          # Single source of truth for phone/WhatsApp/address/email
-  fees.ts                 # Fee schedule + age calculation (drives calculator + JSON-LD)
-  airports.ts               # Airport dataset + search
-  content.ts                  # Static site copy (hero, services, team, stats, policy)
-  faq-data.ts                   # FAQ content, including calculator-derived JSON-LD answers
-  seo.ts                          # JSON-LD builder
-  whatsapp.ts                       # wa.me URL builder
-public/                # Static assets (logo, plane, background image)
+  pages/               # HomePage and NoticesPage, shared by both languages
+  layout/              # RootShell, Header (language switch), WhatsApp button, background
+  notice/, hero/, services/, stats/, team/, faq/, policy/, footer/, welcome/
+  calculator/          # Fee calculator
+  booking/             # Flight request form + airport autocomplete
+  ui/                  # Shared primitives: Tabs, Disclosure, Toast, Reveal, LangProvider
+lib/
+  i18n.ts              # Interface text in both languages, and page paths
+  notices.ts           # Reads and validates content/notices
+  site-content.ts      # Reads and validates services, FAQ and processing times
+  constants.ts         # Phone, WhatsApp, address, email, site URL
+  content.ts           # Stats, team, refund policy
+  fees.ts              # Reads content/fees.json, finds the fee group for an age
+  airports.ts, countries.ts, seo.ts, whatsapp.ts
 ```
-
-## A note on content
-
-All business content — Nepali/English copy, fee amounts, FAQ answers, contact details, opening hours — is transcribed verbatim from the business's existing material. `lib/constants.ts` and `lib/fees.ts` are the single source of truth for anything that appears in more than one place (phone number, WhatsApp number, fee schedule), specifically so those can't drift out of sync the way they did before this rewrite.
 
 ## Deployment
 

@@ -28,7 +28,7 @@
   --text-3xl: clamp(1.7rem, 1.9vw + 1.2rem, 2.7rem);
   --text-4xl: clamp(2.1rem, 3vw + 1.3rem, 3.6rem);
 
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-poppins), var(--font-noto-devanagari), ui-sans-serif, system-ui, sans-serif;
   --font-nepali: var(--font-noto-devanagari), var(--font-poppins), sans-serif;
 
   --animate-marquee: marquee 45s linear infinite;
@@ -36,7 +36,7 @@
   --animate-popup-in: popup-in 0.25s ease-out;
   --animate-fade-in: fade-in 0.4s ease-out both;
   --animate-fade-in-up: fade-in-up 0.6s ease-out both;
-  --animate-plane-fly: plane-fly 2.6s ease-in-out both;
+  --animate-plane-fly: plane-fly 1.4s ease-in-out both;
 }
 
 @keyframes marquee {

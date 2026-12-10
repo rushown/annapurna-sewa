@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { airportLabel, getAirportById, searchAirports } from "./airports";
+import { AIRPORTS, airportLabel, getAirportById, searchAirports } from "./airports";
 
 describe("searchAirports", () => {
   it("returns nothing for queries under 2 characters", () => {
@@ -18,6 +18,12 @@ describe("searchAirports", () => {
     const ktm = results.findIndex((a) => a.id === "KTM");
     expect(ktm).toBeGreaterThanOrEqual(0);
     expect(results[0]!.city.toLowerCase().startsWith("ka")).toBe(true);
+  });
+
+  it("finds every airport by its own label, so a picked airport stays picked", () => {
+    for (const airport of AIRPORTS) {
+      expect(searchAirports(airportLabel(airport))).toContainEqual(airport);
+    }
   });
 
   it("caps results at the given limit", () => {

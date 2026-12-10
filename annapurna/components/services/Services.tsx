@@ -1,4 +1,4 @@
-import { SERVICES } from "@/lib/content";
+import { SERVICES } from "@/lib/site-content";
 import { Reveal } from "@/components/ui/Reveal";
 import { ServiceCard } from "./ServiceCard";
 

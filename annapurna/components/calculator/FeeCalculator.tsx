@@ -3,162 +3,154 @@
 import { useState } from "react";
 import { Button, Dialog, DialogTrigger, Heading, Modal } from "react-aria-components";
 import { Calculator, X } from "lucide-react";
-import { AGE_MAX, AGE_MIN, calculateAge, formatNpr, getFee, isAgeInRange } from "@/lib/fees";
+import { WHATSAPP_NUMBER } from "@/lib/constants";
+import { ageInMonths, FEE_GROUPS, findFeeGroup, formatNpr, SERVICE_CHARGE, type FeeGroup } from "@/lib/fees";
 import { cn } from "@/lib/cn";
+import { fill } from "@/lib/i18n";
+import { useLang } from "@/components/ui/LangProvider";
 import { Tab, TabList, TabPanel, Tabs } from "@/components/ui/Tabs";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
-function defaultBirthDateValue(): string {
-  const today = new Date();
-  const defaultDate = new Date(today.getFullYear() - 35, today.getMonth(), today.getDate());
-  return defaultDate.toISOString().split("T")[0]!;
-}
+function FeeResult({ group, showLabel }: { group: FeeGroup; showLabel: boolean }) {
+  const { lang, t } = useLang();
+  const rows = [
+    { title: t.calcSame, hint: t.calcSameHint, amount: group.sameCompany },
+    { title: t.calcChanged, hint: t.calcChangedHint, amount: group.changedCompany },
+  ];
 
-function todayValue(): string {
-  return new Date().toISOString().split("T")[0]!;
+  return (
+    <div className="rounded-xl bg-light p-4">
+      {showLabel && <p className="mb-2 text-xs font-semibold text-muted">{group.label[lang]}</p>}
+      <dl className="space-y-3">
+        {rows.map((row) => (
+          <div key={row.title} className="flex items-center justify-between gap-4">
+            <dt>
+              <span className="block text-sm font-semibold text-dark">{row.title}</span>
+              <span className="block text-xs text-muted">{row.hint}</span>
+            </dt>
+            <dd className="shrink-0 text-lg font-bold text-emerald-700">{formatNpr(row.amount)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
 }
 
 export function FeeCalculator() {
-  const [ageInput, setAgeInput] = useState("35");
-  const [dateInput, setDateInput] = useState(defaultBirthDateValue);
-  const [result, setResult] = useState<{ age: number } | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const { lang, t } = useLang();
+  const [mode, setMode] = useState<"group" | "date">("group");
+  const [groupId, setGroupId] = useState<string | null>(null);
+  const [birthDate, setBirthDate] = useState("");
 
-  function handleCalculateFromAge() {
-    const age = parseInt(ageInput, 10);
-    if (!isAgeInRange(age)) {
-      setError(`कृपया ${AGE_MIN} देखि ${AGE_MAX} वर्षको बीचमा उमेर प्रविष्ट गर्नुहोस्।`);
-      setResult(null);
-      return;
-    }
-    setError(null);
-    setResult({ age });
-  }
-
-  function handleCalculateFromDate() {
-    if (!dateInput) {
-      setError("कृपया जन्म मिति चयन गर्नुहोस्।");
-      setResult(null);
-      return;
-    }
-    const age = calculateAge(new Date(dateInput), new Date());
-    if (!isAgeInRange(age)) {
-      setError(`कृपया ${AGE_MIN} देखि ${AGE_MAX} वर्षको बीचमा जन्ममिति प्रविष्ट गर्नुहोस्।`);
-      setResult(null);
-      return;
-    }
-    setAgeInput(String(age));
-    setError(null);
-    setResult({ age });
-  }
-
-  const fee = result ? getFee(result.age) : null;
+  const months = birthDate ? ageInMonths(birthDate, new Date()) : null;
+  const group =
+    mode === "group"
+      ? FEE_GROUPS.find((option) => option.id === groupId)
+      : months !== null
+        ? findFeeGroup(months)
+        : undefined;
+  const isOutOfRange = mode === "date" && months !== null && !group;
 
   return (
     <DialogTrigger>
-      <Button className="fixed bottom-6 left-6 z-40 flex items-center gap-2 rounded-full bg-primary px-5 py-3.5 text-sm font-semibold text-white shadow-brand transition-transform outline-none hover:scale-105 data-[focus-visible]:ring-2 data-[focus-visible]:ring-primary-dark data-[focus-visible]:ring-offset-2">
+      <Button className="fixed bottom-0 left-0 z-40 flex h-14 w-1/2 items-center justify-center gap-2 bg-primary-dark px-2 text-sm font-semibold text-white outline-none sm:bottom-6 sm:left-6 sm:h-auto sm:w-auto sm:rounded-full sm:px-5 sm:py-3.5 sm:shadow-brand sm:transition-transform sm:hover:scale-105 data-[focus-visible]:ring-2 data-[focus-visible]:ring-primary-dark data-[focus-visible]:ring-offset-2">
         <Calculator className="size-4" aria-hidden="true" />
-        <span className="hidden sm:inline">Fee Calculator</span>
-        <span className="sm:hidden">Calculator</span>
+        {t.calcButton}
       </Button>
       <Modal
         isDismissable
         className="fixed inset-0 z-[110] flex items-center justify-center p-4 data-[entering]:animate-modal-in"
       >
         <div className="fixed inset-0 -z-10 bg-black/40" aria-hidden="true" />
-        <Dialog className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-brand outline-none">
+        <Dialog className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 shadow-brand outline-none sm:p-6">
           {({ close }) => (
             <>
               <div className="mb-4 flex items-start justify-between gap-3">
-                <Heading slot="title" className="font-nepali text-lg font-bold text-dark">
-                  श्रम स्वीकृति कैलकुलेटर
+                <Heading slot="title" className="text-lg font-bold text-dark">
+                  {t.calcTitle}
                 </Heading>
                 <button
                   type="button"
                   onClick={close}
-                  aria-label="Close calculator"
-                  className="rounded-full p-1 text-muted hover:bg-black/5"
+                  aria-label={t.calcClose}
+                  className="rounded-full p-2 text-muted hover:bg-black/5"
                 >
                   <X className="size-4" aria-hidden="true" />
                 </button>
               </div>
 
-              <Tabs>
-                <TabList aria-label="Calculate by">
-                  <Tab id="age" className="font-nepali">
-                    उमेर बाट (Age)
-                  </Tab>
-                  <Tab id="date" className="font-nepali">
-                    जन्ममिति बाट (Birthdate)
-                  </Tab>
+              <Tabs selectedKey={mode} onSelectionChange={(key) => setMode(key === "date" ? "date" : "group")}>
+                <TabList aria-label={t.calcBy}>
+                  <Tab id="group">{t.calcByGroup}</Tab>
+                  <Tab id="date">{t.calcByDate}</Tab>
                 </TabList>
 
-                <TabPanel id="age">
-                  <label htmlFor="ageInput" className="font-nepali block text-sm font-medium text-dark">
-                    उमेर (Age in years)
-                  </label>
-                  <input
-                    id="ageInput"
-                    type="number"
-                    min={AGE_MIN}
-                    max={AGE_MAX}
-                    value={ageInput}
-                    onChange={(e) => setAgeInput(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-black/15 px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleCalculateFromAge}
-                    className="mt-3 w-full rounded-lg bg-primary py-2.5 text-sm font-semibold text-white hover:bg-primary-dark"
-                  >
-                    Calculate Fee
-                  </button>
+                <TabPanel id="group" className="pt-4">
+                  <fieldset className="flex flex-col gap-2">
+                    <legend className="mb-2 text-sm font-medium text-dark">{t.calcGroup}</legend>
+                    {FEE_GROUPS.map((option) => (
+                      <label
+                        key={option.id}
+                        className={cn(
+                          "flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 py-2.5 text-sm font-semibold text-dark has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary",
+                          option.id === groupId ? "border-primary-dark bg-primary/10" : "border-black/15 hover:bg-black/5",
+                        )}
+                      >
+                        <input
+                          type="radio"
+                          name="feeGroup"
+                          checked={option.id === groupId}
+                          onChange={() => setGroupId(option.id)}
+                          className="size-4 accent-primary-dark"
+                        />
+                        {option.label[lang]}
+                      </label>
+                    ))}
+                  </fieldset>
                 </TabPanel>
 
-                <TabPanel id="date">
-                  <label htmlFor="dateInput" className="font-nepali block text-sm font-medium text-dark">
-                    जन्म मिति (Birth Date)
+                <TabPanel id="date" className="pt-4">
+                  <label htmlFor="birthDate" className="block text-sm font-medium text-dark">
+                    {t.calcDate}
                   </label>
                   <input
-                    id="dateInput"
+                    id="birthDate"
                     type="date"
-                    max={todayValue()}
-                    value={dateInput}
-                    onChange={(e) => setDateInput(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-black/15 px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    value={birthDate}
+                    onChange={(e) => setBirthDate(e.target.value)}
+                    className="mt-1.5 w-full rounded-lg border border-black/15 px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                   />
-                  <button
-                    type="button"
-                    onClick={handleCalculateFromDate}
-                    className="mt-3 w-full rounded-lg bg-primary py-2.5 text-sm font-semibold text-white hover:bg-primary-dark"
-                  >
-                    Calculate Fee
-                  </button>
+                  <p className="mt-1.5 text-xs text-muted">{t.calcDateHint}</p>
                 </TabPanel>
               </Tabs>
 
-              {error && (
-                <p role="alert" className="font-nepali mt-4 text-sm font-medium text-secondary-dark">
-                  {error}
-                </p>
-              )}
-
-              {fee && (
-                <div
-                  className={cn(
-                    "mt-4 space-y-2 rounded-xl bg-light p-4 transition-all",
-                    "animate-fade-in-up",
-                  )}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-nepali text-sm text-muted">पुरानो कम्पनी भएको भए</span>
-                    <span className="text-lg font-bold text-mountain">{formatNpr(fee.sameCompany)}</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-nepali text-sm text-muted">कम्पनी परिवर्तन भएको भए</span>
-                    <span className="text-lg font-bold text-mountain">{formatNpr(fee.changedCompany)}</span>
-                  </div>
-                </div>
-              )}
+              <div aria-live="polite" className="mt-4 space-y-3">
+                {mode === "date" && months !== null && group && (
+                  <p className="text-sm font-semibold text-dark">
+                    {fill(t.calcYourAge, { years: Math.floor(months / 12), months: months % 12 })}
+                  </p>
+                )}
+                {isOutOfRange && (
+                  <p className="rounded-lg bg-accent/15 px-3 py-2 text-sm text-dark">{t.calcOutOfRange}</p>
+                )}
+                {group && <FeeResult group={group} showLabel={mode === "date"} />}
+                {group && (
+                  <p className="text-xs leading-relaxed text-muted">
+                    {fill(t.feeIncluded, { from: SERVICE_CHARGE.from, to: SERVICE_CHARGE.to })}
+                  </p>
+                )}
+                {(group || isOutOfRange) && (
+                  <a
+                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.calcWhatsAppMessage)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] py-3 text-sm font-semibold text-white"
+                  >
+                    <WhatsAppIcon className="size-4" />
+                    {t.whatsAppLabel}
+                  </a>
+                )}
+              </div>
             </>
           )}
         </Dialog>

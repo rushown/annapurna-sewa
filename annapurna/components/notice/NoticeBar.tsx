@@ -1,9 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Megaphone } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { NOTICE } from "@/lib/content";
+import { PATHS } from "@/lib/i18n";
+import type { NoticeView } from "@/lib/notices";
+import { useLang } from "@/components/ui/LangProvider";
 import { HEADER_HEIGHT_PX } from "@/components/layout/layoutConstants";
 
 const COMPACT_HEIGHT_PX = 56;
@@ -21,7 +24,8 @@ const COMPACT_HEIGHT_PX = 56;
  * pill's height in the original flow position so removing the full card
  * doesn't cause a layout jump.
  */
-export function NoticeBar() {
+export function NoticeBar({ notice }: { notice: NoticeView }) {
+  const { lang, t } = useLang();
   const sentinelRef = useRef<HTMLDivElement>(null);
   const [isCompact, setIsCompact] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(true);
@@ -62,9 +66,9 @@ export function NoticeBar() {
           >
             <span className="flex items-center gap-2 text-sm font-semibold text-dark">
               <Megaphone className="size-4 text-accent" aria-hidden="true" />
-              <span className="font-nepali">सूचना (Suchana)</span>
+              <span className="font-nepali">{t.notice}</span>
             </span>
-            <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-white">Open</span>
+            <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-white">{t.open}</span>
           </button>
         </div>
       )}
@@ -78,10 +82,12 @@ export function NoticeBar() {
         <div className="flex items-center justify-between gap-3">
           <span className="flex items-center gap-2 text-sm font-semibold text-dark">
             <Megaphone className="size-4 text-accent" aria-hidden="true" />
-            <span className="font-nepali">सूचना (Suchana)</span>
-            <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-bold text-white">
-              Important
-            </span>
+            <span className="font-nepali">{t.notice}</span>
+            {notice.important && (
+              <span className="rounded-full bg-secondary-dark px-2.5 py-0.5 text-[11px] font-bold text-white">
+                {t.important}
+              </span>
+            )}
           </span>
           <button
             type="button"
@@ -89,17 +95,24 @@ export function NoticeBar() {
             onClick={() => setDetailsOpen((open) => !open)}
             className="rounded-full border border-black/10 px-3 py-1 text-xs font-semibold text-muted hover:bg-black/5"
           >
-            {detailsOpen ? "Hide" : "Show"}
+            {detailsOpen ? t.hide : t.show}
           </button>
         </div>
         {detailsOpen && (
           <div className="mt-3 font-nepali text-sm leading-relaxed text-dark/90">
-            <p>{NOTICE.body}</p>
-            <ul className="mt-2 list-disc space-y-1 pl-5">
-              {NOTICE.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            <p className="font-semibold text-dark">{notice.title}</p>
+            <p className="text-xs text-muted">{notice.dateLabel}</p>
+            <p className="mt-2">{notice.body}</p>
+            {notice.items.length > 0 && (
+              <ul className="mt-2 list-disc space-y-1 pl-5">
+                {notice.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
+            <Link href={PATHS.notices[lang]} className="mt-3 inline-block font-semibold text-primary-dark underline">
+              {t.allNotices}
+            </Link>
           </div>
         )}
       </div>

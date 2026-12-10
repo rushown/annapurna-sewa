@@ -68,7 +68,10 @@ export function searchAirports(query: string, limit = 10): Airport[] {
   if (term.length < 2) return [];
 
   return AIRPORTS.filter((airport) => {
-    const haystack = `${airport.city} ${airport.country} ${airport.name} ${airport.id}`.toLowerCase();
+    // The full label must match too: the combobox searches for it after a pick,
+    // and clears the field on blur if the picked airport is not in the results.
+    const haystack =
+      `${airport.city} ${airport.country} ${airport.name} ${airport.id} ${airportLabel(airport)}`.toLowerCase();
     return haystack.includes(term);
   })
     .sort((a, b) => {

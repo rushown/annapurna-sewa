@@ -1,0 +1,16 @@
+{
+  "id": "flight-ticket",
+  "icon": "plane",
+  "title": { "ne": "हवाई टिकट बुकिङ", "en": "Flight Ticket Booking" },
+  "subtitle": { "ne": "विमान टिकट · Best Price Guarantee", "en": "Air tickets · Best Price Guarantee" },
+  "features": {
+    "ne": ["उत्कृष्ट सेवा", "विश्वसनीय अनुभव", "सस्तो टिकट, खुशी यात्रा"],
+    "en": ["Excellent service", "Dependable experience", "Cheap tickets, happy travels"]
+  },
+  "showDocuments": false,
+  "showProcessingTime": false,
+  "question": { "ne": "तपाईं सस्तो टिकट खोज्दै हुनुहुन्छ?", "en": "Looking for a cheap ticket?" },
+  "hint": { "ne": "तलको बटन थिचेर यात्राको विवरण भर्नुहोस् :", "en": "Press the button below and fill in your trip details:" },
+  "action": "flight-form",
+  "button": { "ne": "टिकट बुक गर्नुहोस्", "en": "Book Flight Ticket" }
+}

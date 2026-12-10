@@ -28,7 +28,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         role="status"
         aria-live="polite"
         className={cn(
-          "fixed inset-x-4 bottom-6 z-[100] mx-auto flex max-w-sm items-center gap-2 rounded-xl bg-dark px-4 py-3 text-sm font-medium text-white shadow-lg transition-all duration-300 sm:inset-x-auto sm:right-6",
+          "fixed inset-x-4 bottom-20 z-[100] mx-auto flex max-w-sm items-center gap-2 rounded-xl bg-dark px-4 py-3 text-sm font-medium text-white shadow-lg transition-all duration-300 sm:inset-x-auto sm:bottom-6 sm:right-6",
           message ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0",
         )}
       >

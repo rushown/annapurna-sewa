@@ -1,0 +1,38 @@
+import { describe, expect, it } from "vitest";
+import { getHomeNotice, getNotices, parseNotice, sortNewestFirst, toNoticeView } from "./notices";
+
+const base = {
+  date: "2026-01-10",
+  important: false,
+  showOnHome: true,
+  title: { ne: "शीर्षक", en: "Title" },
+  body: { ne: "विवरण", en: "Body" },
+  items: { ne: [], en: [] },
+};
+const make = (name: string, changes: object = {}) => parseNotice(name, JSON.stringify({ ...base, ...changes }));
+
+describe("notices", () => {
+  it("accepts every file in content/notices", () => {
+    expect(() => getNotices()).not.toThrow();
+  });
+
+  it("names the file when a notice is malformed", () => {
+    expect(() => make("bad.json", { date: "10/01/2026" })).toThrow(/bad\.json/);
+    expect(() => make("untranslated.json", { title: { ne: "शीर्षक" } })).toThrow(/untranslated\.json/);
+  });
+
+  it("puts the newest first and shows the newest home notice", () => {
+    const sorted = sortNewestFirst([
+      make("old.json"),
+      make("newest.json", { date: "2026-03-01", showOnHome: false }),
+      make("new.json", { date: "2026-02-01" }),
+    ]);
+    expect(sorted.map((notice) => notice.slug)).toEqual(["newest", "new", "old"]);
+    expect(getHomeNotice(sorted)?.slug).toBe("new");
+  });
+
+  it("picks the language", () => {
+    expect(toNoticeView(make("a.json"), "ne").title).toBe("शीर्षक");
+    expect(toNoticeView(make("a.json"), "en").dateLabel).toBe("10 January 2026");
+  });
+});

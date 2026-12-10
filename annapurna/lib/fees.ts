@@ -1,47 +1,48 @@
-// Nepal "Shram Swikriti" (work permit) renewal fee schedule.
-// Source: Nepal Department of Foreign Employment (DoFE), FY 2081/82.
-// These figures also drive the calculator-derived FAQ answers in lib/faq-data.ts
-// so the two never drift apart the way they did in the legacy hand-duplicated copy.
+// Work permit renewal fees, read from content/fees.json. The amounts are the
+// total a customer pays in NPR, service charge included, as given by the owner.
 
-export const AGE_MIN = 16;
-export const AGE_MAX = 70;
-export const AGE_THRESHOLD = 35;
-export const FEE_SCHEDULE_LABEL = "FY 2081/82";
+import { z } from "zod";
+import feesJson from "@/content/fees.json";
 
-export interface FeeAmount {
-  sameCompany: number;
-  changedCompany: number;
+const amount = z.number().int().positive();
+const age = z.object({ years: z.number().int().min(0), months: z.number().int().min(0).max(11) });
+
+const FeesSchema = z.object({
+  serviceCharge: z.object({ from: amount, to: amount }),
+  groups: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        label: z.object({ ne: z.string().min(1), en: z.string().min(1) }),
+        from: age,
+        under: age,
+        sameCompany: amount,
+        changedCompany: amount,
+      }),
+    )
+    .min(1),
+});
+
+const FEES = FeesSchema.parse(feesJson);
+
+export type FeeGroup = (typeof FEES.groups)[number];
+export const FEE_GROUPS: FeeGroup[] = FEES.groups;
+export const SERVICE_CHARGE = FEES.serviceCharge;
+
+const toMonths = (value: { years: number; months: number }) => value.years * 12 + value.months;
+
+/** Completed months between a `YYYY-MM-DD` birth date and `today`. */
+export function ageInMonths(birthDate: string, today: Date): number {
+  const [year, month, day] = birthDate.split("-").map(Number) as [number, number, number];
+  const months = (today.getFullYear() - year) * 12 + (today.getMonth() + 1 - month);
+  return today.getDate() < day ? months - 1 : months;
 }
 
-export const FEE_SCHEDULE: Record<"upTo35" | "above35", FeeAmount> = {
-  upTo35: { sameCompany: 8284, changedCompany: 8434 },
-  above35: { sameCompany: 9507, changedCompany: 9657 },
-};
-
-export function isAgeInRange(age: number): boolean {
-  return Number.isFinite(age) && age >= AGE_MIN && age <= AGE_MAX;
+/** The fee group for an age in completed months, or undefined if out of range. */
+export function findFeeGroup(months: number): FeeGroup | undefined {
+  return FEE_GROUPS.find((group) => months >= toMonths(group.from) && months < toMonths(group.under));
 }
 
-export function getFee(age: number): FeeAmount {
-  return age <= AGE_THRESHOLD ? FEE_SCHEDULE.upTo35 : FEE_SCHEDULE.above35;
-}
-
-/**
- * Age in whole completed years as of `today`, given a birth date.
- * Matches the "age last birthday" convention used by DoFE for fee tiering.
- */
-export function calculateAge(birthDate: Date, today: Date): number {
-  let age = today.getFullYear() - birthDate.getFullYear();
-  const monthDiff = today.getMonth() - birthDate.getMonth();
-  const dayDiff = today.getDate() - birthDate.getDate();
-
-  if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
-    age--;
-  }
-
-  return age;
-}
-
-export function formatNpr(amount: number): string {
-  return `रु ${amount.toLocaleString("en-IN")}`;
+export function formatNpr(value: number): string {
+  return `रु ${value.toLocaleString("en-IN")}`;
 }

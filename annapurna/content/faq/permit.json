@@ -1,0 +1,44 @@
+[
+  {
+    "question": { "ne": "श्रम स्वीकृति नवीकरण कसरी गर्ने?", "en": "How do I renew my labour approval (Shram Swikriti)?" },
+    "answer": {
+      "ne": "१. WhatsApp मा हामीलाई सम्पर्क गर्नुहोस्।\n२. हामीले मागेका कागजातको फोटो पठाउनुहोस्।\n३. हामी कागजात जाँचेर सरकारी प्रणालीमा आवेदन गर्न सहजीकरण गर्छौं।\n४. नतिजा आएपछि हामी तपाईंलाई जानकारी दिन्छौं।",
+      "en": "1. Contact us on WhatsApp.\n2. Send photos of the documents we ask for.\n3. We check them and help you apply in the government system.\n4. We let you know when the result comes."
+    }
+  },
+  {
+    "question": { "ne": "कति समयमा नवीकरण हुन्छ?", "en": "How long does it take?" },
+    "answer": {
+      "ne": "• कम्पनी उही भए: सामान्यतया {sameCompany}\n• कम्पनी परिवर्तन वा नयाँ श्रम भए: {changedCompanyOrNew}\n\nयो समय सरकारी अनलाइन प्रणाली नियमित चलेको अवस्थाको हो। नतिजा सरकारी प्रणालीबाट आउने भएकाले प्रणाली डाउन वा ढिलो हुँदा बढी समय लाग्न सक्छ। यो हाम्रो नियन्त्रणमा हुँदैन।",
+      "en": "• Same company: usually {sameCompany}\n• Company change or new labour approval: {changedCompanyOrNew}\n\nThese times apply when the government online system is running normally. The result comes from that system, so it can take longer if the system is down or slow. This is outside our control."
+    }
+  },
+  {
+    "question": { "ne": "पुलिस रिपोर्टका लागि आवश्यक कागजातहरू के के हुन्?", "en": "Which documents are needed for a police report?" },
+    "answer": {
+      "ne": "• पासपोर्ट साइज फोटो\n• नागरिकताको अगाडि–पछाडिको फोटो\n• पासपोर्ट (भएमा)\n• नेपालको सक्रिय मोबाइल नम्बर र इमेल आइडी\n• विवाहित भएमा विवाह दर्ताको फोटो\n• आमा–बुवा तथा हजुरबा–आमाको पूरा नाम\n• स्थायी ठेगाना\n\nसूचना: यो प्रक्रिया तपाईं आफैँ अनलाइनमार्फत गर्न सक्नुहुन्छ। सहजीकरण आवश्यक भएमा मात्र कागजातहरू पठाइदिनुहोला।",
+      "en": "• Passport-size photo\n• Photo of both sides of your citizenship certificate\n• Passport (if you have one)\n• An active Nepali mobile number and an email address\n• Photo of the marriage registration, if married\n• Full names of your parents and grandparents\n• Permanent address\n\nNote: you can do this yourself online. Send us the documents only if you need help."
+    }
+  },
+  {
+    "question": { "ne": "कार्यालय जानुपर्छ कि?", "en": "Do I need to visit the office?" },
+    "answer": {
+      "ne": "प्रायः पर्दैन, WhatsApp बाटै काम हुन्छ। केही विशेष अवस्थामा मात्र कार्यालय जानुपर्ने हुन सक्छ।",
+      "en": "Usually not. The work can be done over WhatsApp. An office visit may be needed only in some special cases."
+    }
+  },
+  {
+    "question": { "ne": "शुल्क कति लाग्छ?", "en": "How much does it cost?" },
+    "answer": {
+      "ne": "{fees}\n\n{feeIncluded}",
+      "en": "{fees}\n\n{feeIncluded}"
+    }
+  },
+  {
+    "question": { "ne": "नवीकरणको अवस्था कसरी हेर्ने?", "en": "How do I check the status?" },
+    "answer": {
+      "ne": "सरकारी वेबसाइट https://www.feo.gov.np मा “अन्तिम श्रम स्वीकृति खोजी” सेक्सनमा पासपोर्ट नम्बर राखेर हेर्न सकिन्छ।\n\nत्यो वेबसाइट खोल्दा ब्राउजरले सुरक्षा चेतावनी देखायो भने आफ्नो विवरण नराख्नुहोस्। हामीलाई WhatsApp मा सोध्नुहोस् वा श्रम कल सेन्टर ११४१ मा फोन गर्नुहोस्।",
+      "en": "On the government website https://www.feo.gov.np, use the latest labour approval search with your passport number.\n\nIf your browser shows a security warning on that website, do not enter your details. Ask us on WhatsApp or call the labour call centre on 1141."
+    }
+  }
+]
