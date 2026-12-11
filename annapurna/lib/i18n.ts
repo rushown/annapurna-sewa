@@ -29,7 +29,7 @@ const ne = {
   backHome: "मुख्य पेजमा फर्कनुहोस्",
 
   promiseTitle: "पहिले हामी सिकाउँछौँ, तपाईं आफैँ गर्न सक्नुहुन्छ।",
-  promiseText: "आफैँ गर्न नसक्नेलाई मात्र सामान्य सेवा शुल्कमा सहयोग गर्छौँ।",
+  promiseText: "आफैँ गर्न नसक्नेलाई मात्र सामान्य सेवा सहजीकरण शुल्कमा सहयोग गर्छौँ।",
   promiseFees: "शुल्क पहिल्यै हेर्नुहोस्",
 
   heroTitle: "वैदेशिक रोजगार एपसँग आबद्ध संस्था",
@@ -39,7 +39,7 @@ const ne = {
   heroService1: "श्रम नवीकरण सहजीकरण",
   heroMid: " र ",
   heroService2: "हवाई टिकट बुकिङ",
-  heroPost: "मा छिटो, भरपर्दो र उत्कृष्ट सेवा, न्यूनतम सेवा शुल्कमा।",
+  heroPost: "मा छिटो, भरपर्दो र उत्कृष्ट सेवा, न्यूनतम सेवा सहजीकरण शुल्कमा।",
   heroQuestion:
     "तपाईंको श्रम नवीकरण गर्ने समय भएको छ? सस्तो टिकट खोज्दै हुनुहुन्छ? हामी तपाईंलाई सहयोग गर्न यहाँ छौं।",
 
@@ -94,7 +94,7 @@ const ne = {
   feeTitle: "श्रम नवीकरणको कुल शुल्क",
   feeIntro: "तपाईंले तिर्ने जम्मा रकम, नेपाली रुपैयाँमा।",
   feeAge: "उमेर",
-  feeIncluded: "सबै शुल्क यसैमा समावेश छ, थप तिर्नु पर्दैन। यसमा हाम्रो सेवा शुल्क रु {from} देखि {to} मात्र हो।",
+  feeIncluded: "सबै शुल्क यसैमा समावेश छ, थप तिर्नु पर्दैन। यसमा हाम्रो सेवा सहजीकरण शुल्क रु {from} देखि {to} मात्र हो।",
   feeChangedMeaning:
     "“कम्पनी परिवर्तन” भन्नाले पहिला श्रम गरेको भन्दा फरक कम्पनी, वा कम्पनीको नाम परिवर्तन भएको अवस्था बुझिन्छ।",
 
@@ -141,7 +141,7 @@ const en: Dictionary = {
   backHome: "Back to the home page",
 
   promiseTitle: "First we teach you, so you can do it yourself.",
-  promiseText: "If you cannot do it on your own, we help for a small service charge.",
+  promiseText: "If you cannot do it on your own, we help for a small service facilitation fee.",
   promiseFees: "See the fees first",
 
   heroTitle: "Partner of the Baideshik Rojgar App",
@@ -152,7 +152,7 @@ const en: Dictionary = {
   heroService1: "Work Permit Renewal",
   heroMid: " and ",
   heroService2: "Flight Ticket Booking",
-  heroPost: ". Fast, reliable service at a minimal service charge.",
+  heroPost: ". Fast, reliable service at a minimal service facilitation fee.",
   heroQuestion: "Is it time to renew your labour approval? Looking for a cheap ticket? We are here to help.",
 
   timeTitle: "How long does it take?",
@@ -206,7 +206,7 @@ const en: Dictionary = {
   feeTitle: "Total Work Permit Renewal Fee",
   feeIntro: "The full amount you pay, in Nepali rupees.",
   feeAge: "Age",
-  feeIncluded: "Everything is included and there is nothing extra to pay. Our service charge within it is only NPR {from} to {to}.",
+  feeIncluded: "Everything is included and there is nothing extra to pay. Our service facilitation fee within it is only NPR {from} to {to}.",
   feeChangedMeaning:
     "“Company changed” means a different company from your last approval, or a change in the company’s name.",
 

@@ -4,8 +4,8 @@
   "title": { "ne": "श्रम नवीकरण सहजीकरण", "en": "Work Permit Renewal Assistance" },
   "subtitle": { "ne": "श्रम स्वीकृति नवीकरण सहजीकरण", "en": "Shram Swikriti renewal · Professional Assistance" },
   "features": {
-    "ne": ["न्यूनतम सेवा शुल्क", "छिटो, सजिलो, भरपर्दो", "सजिलो प्रोसेस, फास्ट रिजल्ट"],
-    "en": ["Minimal service charge", "Fast, easy, reliable", "Simple process, quick results"]
+    "ne": ["न्यूनतम सेवा सहजीकरण शुल्क", "छिटो, सजिलो, भरपर्दो", "सजिलो प्रोसेस, फास्ट रिजल्ट"],
+    "en": ["Minimal service facilitation fee", "Fast, easy, reliable", "Simple process, quick results"]
   },
   "showDocuments": true,
   "showProcessingTime": true,

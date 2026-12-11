@@ -46,8 +46,8 @@ export const RETURN_POLICY: { title: Localized; subtitle: Localized; cards: Poli
       tone: "success",
       badge: { ne: "हाम्रो गल्ती भएमा", en: "Our Mistake" },
       text: {
-        ne: "सेवा दिँदा हाम्रो टिमबाट कुनै गल्ती भएमा सेवा शुल्क पूरै फिर्ता गर्छौं।",
-        en: "If our team makes an error while providing a service, we refund the full service charge.",
+        ne: "सेवा दिँदा हाम्रो टिमबाट कुनै गल्ती भएमा सेवा सहजीकरण शुल्क पूरै फिर्ता गर्छौं।",
+        en: "If our team makes an error while providing a service, we refund the full service facilitation fee.",
       },
     },
     {
