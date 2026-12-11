@@ -58,6 +58,7 @@ const ne = {
   faqFlight: "हवाई टिकट",
 
   footerTagline: "व्यावसायिक सेवा • भरपर्दो र विश्वसनीय",
+  footerRegistration: "कम्पनी दर्ता नं.",
   footerOnlineHours: "अनलाइन सेवा: हप्ताको ७ दिनै",
   footerOfficeHours: "कार्यालय: आइतबार–शुक्रबार, बिहान १० – दिउँसो ४ बजे",
   footerFollow: "हाम्रो आधिकारिक पेज:",
@@ -182,6 +183,7 @@ const en: Dictionary = {
   faqFlight: "Flight Tickets",
 
   footerTagline: "Professional Business Services • Reliable & Trustworthy",
+  footerRegistration: "Company registration no.",
   footerOnlineHours: "Online service: 7 days a week",
   footerOfficeHours: "Office: Sunday–Friday, 10 AM – 4 PM",
   footerFollow: "Our official pages:",

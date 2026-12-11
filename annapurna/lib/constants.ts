@@ -7,6 +7,9 @@
 export const SITE_URL = "https://www.annapurnasewa.com";
 export const BUSINESS_NAME = "Annapurna Sewa";
 
+/** Company registration number, as the owner gave it on 2026-12-12. */
+export const REGISTRATION_NUMBER = "356252/81/82";
+
 /** Digits-only, no "+", for wa.me links. */
 export const WHATSAPP_NUMBER = "9779861208179";
 /** E.164 format, for tel: links and JSON-LD telephone. */

@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { BadgeCheck, Clock, Mail, MapPin, Phone } from "lucide-react";
 import {
   ADDRESS_DISPLAY,
   EMAIL,
@@ -7,6 +7,7 @@ import {
   MAPS_URL,
   PHONE_DISPLAY,
   PHONE_E164,
+  REGISTRATION_NUMBER,
   TIKTOK_URL,
   WHATSAPP_NUMBER,
 } from "@/lib/constants";
@@ -27,12 +28,16 @@ export function Footer({ lang }: { lang: Lang }) {
         <div>
           <h3 className="text-xl font-bold">{t.businessName}</h3>
           <p className="mt-1 text-sm text-white/70">{t.footerTagline}</p>
+          <p className="mt-3 flex items-center gap-2 text-sm text-white/80">
+            <BadgeCheck className="size-4 shrink-0" aria-hidden="true" />
+            {t.footerRegistration} {REGISTRATION_NUMBER}
+          </p>
 
           <a
             href={MAPS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 flex items-center gap-2 text-sm text-white/80 hover:text-white"
+            className="mt-2 flex items-center gap-2 text-sm text-white/80 hover:text-white"
           >
             <MapPin className="size-4 shrink-0" aria-hidden="true" />
             {ADDRESS_DISPLAY[lang]}
