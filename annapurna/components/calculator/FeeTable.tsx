@@ -1,3 +1,4 @@
+import { TriangleAlert } from "lucide-react";
 import { FEE_GROUPS, formatNpr, SERVICE_CHARGE } from "@/lib/fees";
 import { fill, getDictionary, type Lang } from "@/lib/i18n";
 
@@ -45,6 +46,22 @@ export function FeeTable({ lang }: { lang: Lang }) {
           <li>{fill(t.feeIncluded, { from: SERVICE_CHARGE.from, to: SERVICE_CHARGE.to })}</li>
           <li>{t.feeChangedMeaning}</li>
         </ul>
+
+        {/* Red is kept for money matters only, so that it still stands out. */}
+        <div className="mt-6 rounded-lg border border-secondary/30 bg-secondary/5 p-4 sm:p-5">
+          <h3 className="flex items-center gap-2 text-base font-bold text-secondary-dark">
+            <TriangleAlert className="size-5 shrink-0" aria-hidden="true" />
+            {t.payTitle}
+          </h3>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-dark/90">
+            <li>{t.payCheck}</li>
+            <li>{t.payStop}</li>
+            <li>{t.payGovernment}</li>
+          </ul>
+          <a href="#refund" className="mt-3 inline-block py-1 text-sm font-semibold text-primary-dark underline">
+            {t.payPolicy}
+          </a>
+        </div>
       </div>
     </section>
   );

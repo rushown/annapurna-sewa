@@ -94,6 +94,11 @@ const ne = {
   feeTitle: "श्रम नवीकरणको कुल शुल्क",
   feeIntro: "तपाईंले तिर्ने जम्मा रकम, नेपाली रुपैयाँमा।",
   feeAge: "उमेर",
+  payTitle: "पैसा पठाउनुअघि पढ्नुहोस्",
+  payCheck: "तपाईंको काम नवीकरण हो कि नयाँ श्रम, पहिले हामीसँग पक्का गर्नुहोस्।",
+  payStop: "पैसा पठाएपछि आफैँले काम रोके रु ४५० काटेर बाँकी फिर्ता हुन्छ।",
+  payGovernment: "सरकारी प्रणालीमा तिरिसकेको रकम हामीले फिर्ता गर्न सक्दैनौँ।",
+  payPolicy: "पूरा रिफन्ड नीति हेर्नुहोस्",
   feeIncluded: "सबै शुल्क यसैमा समावेश छ, थप तिर्नु पर्दैन। यसमा हाम्रो सेवा सहजीकरण शुल्क रु {from} देखि {to} मात्र हो।",
   feeChangedMeaning:
     "“कम्पनी परिवर्तन” भन्नाले पहिला श्रम गरेको भन्दा फरक कम्पनी, वा कम्पनीको नाम परिवर्तन भएको अवस्था बुझिन्छ।",
@@ -206,6 +211,11 @@ const en: Dictionary = {
   feeTitle: "Total Work Permit Renewal Fee",
   feeIntro: "The full amount you pay, in Nepali rupees.",
   feeAge: "Age",
+  payTitle: "Read this before you pay",
+  payCheck: "First check with us whether you need a renewal or a new labour approval.",
+  payStop: "If you stop the work yourself after paying, NPR 450 is deducted and the rest is refunded.",
+  payGovernment: "We cannot refund money already paid into the government system.",
+  payPolicy: "See the full refund policy",
   feeIncluded: "Everything is included and there is nothing extra to pay. Our service facilitation fee within it is only NPR {from} to {to}.",
   feeChangedMeaning:
     "“Company changed” means a different company from your last approval, or a change in the company’s name.",

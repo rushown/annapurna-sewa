@@ -17,7 +17,7 @@ const TONE_ICONS = {
 
 export function ReturnPolicy({ lang }: { lang: Lang }) {
   return (
-    <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+    <section id="refund" className="mx-auto max-w-5xl scroll-mt-24 px-4 py-16 sm:px-6">
       <Reveal>
         <div className="rounded-3xl border border-black/8 bg-white p-6 sm:p-10">
           <div className="flex flex-col items-center text-center">
