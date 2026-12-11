@@ -1,30 +1,38 @@
-import type { Airport } from "@/lib/airports";
-import { airportLabel } from "@/lib/airports";
+import { getDictionary, type Lang } from "@/lib/i18n";
 
-export interface FlightBookingDetails {
-  from: Airport;
-  to: Airport;
-  travelDate: Date;
+export interface FlightRequest {
+  from: string;
+  to: string;
+  /** `YYYY-MM-DD` */
+  travelDate: string;
+  /** `YYYY-MM-DD`, for a round trip only. */
+  returnDate?: string;
   passengers: string;
-  tripType: "oneway" | "roundtrip";
 }
 
-export function buildFlightMessage(details: FlightBookingDetails): string {
-  const formattedDate = details.travelDate.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
+/** "Sunday, 20 December 2026", without a time zone moving it to another day. */
+function formatDate(date: string): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
+    weekday: "long",
     day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
   });
+}
 
-  const tripLabel = details.tripType === "roundtrip" ? "Round Trip" : "One Way Trip";
-
-  return (
-    "FLIGHT BOOKING REQUEST:\n\n" +
-    `• From: ${airportLabel(details.from)}\n` +
-    `• To: ${airportLabel(details.to)}\n` +
-    `• Travel Date: ${formattedDate}\n` +
-    `• Trip Type: ${tripLabel}\n` +
-    `• Passengers: ${details.passengers}\n\n` +
-    "Please book the flight for me and provide the details."
-  );
+export function buildFlightMessage(request: FlightRequest, lang: Lang): string {
+  const t = getDictionary(lang);
+  return [
+    t.bookMessage,
+    "",
+    `• ${t.bookFrom}: ${request.from}`,
+    `• ${t.bookTo}: ${request.to}`,
+    `• ${t.bookTrip}: ${request.returnDate ? t.bookRoundTrip : t.bookOneWay}`,
+    `• ${t.bookDate}: ${formatDate(request.travelDate)}`,
+    ...(request.returnDate ? [`• ${t.bookReturnDate}: ${formatDate(request.returnDate)}`] : []),
+    `• ${t.bookPassengers}: ${request.passengers}`,
+    "",
+    t.bookMessageEnd,
+  ].join("\n");
 }

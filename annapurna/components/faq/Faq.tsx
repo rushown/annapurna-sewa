@@ -9,7 +9,7 @@ import { Tab, TabList, TabPanel, Tabs } from "@/components/ui/Tabs";
 export function Faq() {
   const { lang, t } = useLang();
   const categories = [
-    { id: "permit", label: t.faqPermit, Icon: FileText, items: getFaq("permit", lang) },
+    { id: "permit", label: t.faqPermit, Icon: FileText, items: [...getFaq("documents", lang), ...getFaq("permit", lang)] },
     { id: "flight", label: t.faqFlight, Icon: Plane, items: getFaq("flight", lang) },
   ];
 

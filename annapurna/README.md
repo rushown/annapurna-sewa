@@ -7,7 +7,7 @@ Bilingual (English / Nepali), fully responsive, and built as a real Next.js app 
 ## Features
 
 - **Shram Swikriti fee calculator** — floating widget and fee table; picks the total renewal fee by age group or birth date from `content/fees.json`.
-- **Flight booking flow** — airport autocomplete (keyboard-accessible combobox) over 34 airports, date/passenger/trip-type validation, submits as a pre-filled WhatsApp message (this is a lead-gen funnel, not a live booking engine).
+- **Flight booking flow** — from and to airports with IATA codes, travel and return dates, passengers; submits as a pre-filled WhatsApp message (this is a lead-gen funnel, not a live booking engine).
 - **Bilingual content** — Nepali (Devanagari) and English content throughout, self-hosted fonts via `next/font`.
 - **Accessible by default** — every interactive primitive (modals, tabs, accordions, combobox) is built on [React Aria Components](https://react-spectrum.adobe.com/react-aria/), giving correct focus-trapping, `Escape`-to-close, and ARIA wiring for free.
 - **SEO** — full Open Graph/Twitter metadata, JSON-LD (`LocalBusiness`, `FAQPage`, `WebSite`) generated from the same typed data that drives the UI (so the fee schedule can never drift out of sync between the calculator and the structured data), `app/sitemap.ts` / `app/robots.ts`.
@@ -60,7 +60,7 @@ components/
   layout/              # RootShell, Header (language switch), WhatsApp button, background
   notice/, hero/, services/, stats/, team/, faq/, policy/, footer/, welcome/
   calculator/          # Fee calculator
-  booking/             # Flight request form + airport autocomplete
+  booking/             # Flight request message
   ui/                  # Shared primitives: Tabs, Disclosure, Toast, Reveal, LangProvider
 lib/
   i18n.ts              # Interface text in both languages, and page paths

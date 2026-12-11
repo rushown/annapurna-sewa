@@ -44,7 +44,6 @@ export const OPENING_HOURS = {
 };
 
 export const WHATSAPP_MESSAGES = {
-  workPermit: "नमस्कार सर, म श्रम स्वीकृति नवीकरण सम्बन्धमा सम्पर्क गरेको हुँ।",
   general: "नमस्कार सर, म फ्लाइट र श्रम स्वीकृति नवीकरण सम्बन्धमा सम्पर्क गरेको हुँ।",
 };
 

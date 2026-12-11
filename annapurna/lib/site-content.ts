@@ -12,25 +12,14 @@ import { FEE_GROUPS, formatNpr, SERVICE_CHARGE } from "./fees";
 import { fill, getDictionary, type Lang } from "./i18n";
 
 const text = z.object({ ne: z.string().min(1), en: z.string().min(1) });
-const textList = z.object({ ne: z.array(z.string().min(1)), en: z.array(z.string().min(1)) });
 
 const FaqFileSchema = z.array(z.object({ question: text, answer: text }));
 
 const ServiceSchema = z.object({
-  id: z.string().min(1),
-  icon: z.enum(["file-contract", "plane"]),
   title: text,
   subtitle: text,
-  features: textList,
-  showDocuments: z.boolean(),
-  showProcessingTime: z.boolean(),
-  question: text,
-  hint: text,
-  action: z.enum(["whatsapp", "flight-form"]),
   button: text,
 });
-
-export type Service = z.infer<typeof ServiceSchema>;
 
 export interface FaqEntry {
   question: string;
@@ -41,7 +30,10 @@ export const PROCESSING_TIME = z
   .object({ sameCompany: text, changedCompanyOrNew: text })
   .parse(processingTimeJson);
 
-export const SERVICES: Service[] = [workPermitJson, flightTicketJson].map((file) => ServiceSchema.parse(file));
+export const SERVICES = {
+  permit: ServiceSchema.parse(workPermitJson),
+  flight: ServiceSchema.parse(flightTicketJson),
+};
 
 const FAQ_FILES = {
   documents: FaqFileSchema.parse(documentsJson),
