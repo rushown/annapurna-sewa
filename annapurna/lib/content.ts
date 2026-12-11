@@ -38,13 +38,26 @@ interface PolicyCard {
   text: Localized;
 }
 
-export const RETURN_POLICY: { title: Localized; subtitle: Localized; cards: PolicyCard[]; note: Localized } = {
+export const RETURN_POLICY: {
+  title: Localized;
+  subtitle: Localized;
+  before: { title: Localized; text: Localized };
+  cards: PolicyCard[];
+  note: Localized;
+} = {
   title: { ne: "रिफन्ड नीति — अन्नपूर्ण सेवा प्रा. लि.", en: "Refund Policy — Annapurna Sewa Pvt. Ltd." },
-  subtitle: { ne: "पारदर्शी र निष्पक्ष रिफन्ड नीति", en: "Transparent, fair, and customer-first refund policy" },
+  subtitle: { ne: "पारदर्शी र निष्पक्ष रिफन्ड नीति", en: "Transparent and fair refund policy" },
+  before: {
+    title: { ne: "पैसा पठाउनुअघि", en: "Before you pay" },
+    text: {
+      ne: "हामी प्रक्रिया, समय र शुल्क पहिल्यै बुझाउँछौँ। तपाईंको काम नवीकरण हो कि नयाँ श्रम, हामीसँग पक्का गर्नुहोस्। सबै बुझेर सहमत भएपछि मात्र पैसा पठाउनुहोस्।",
+      en: "We explain the process, the time and the fees first. Check with us whether you need a renewal or a new labour approval. Pay only after you understand and agree.",
+    },
+  },
   cards: [
     {
       tone: "success",
-      badge: { ne: "हाम्रो गल्ती भएमा", en: "Our Mistake" },
+      badge: { ne: "हाम्रो गल्ती भएमा", en: "Our mistake" },
       text: {
         ne: "सेवा दिँदा हाम्रो टिमबाट कुनै गल्ती भएमा सेवा सहजीकरण शुल्क पूरै फिर्ता गर्छौं।",
         en: "If our team makes an error while providing a service, we refund the full service facilitation fee.",
@@ -52,23 +65,31 @@ export const RETURN_POLICY: { title: Localized; subtitle: Localized; cards: Poli
     },
     {
       tone: "warning",
-      badge: { ne: "ग्राहकको गल्ती भएमा", en: "Customer Error" },
+      badge: { ne: "तपाईं आफैँले काम रोकेमा", en: "You stop the work" },
       text: {
-        ne: "ग्राहकले जानाजानी वा गलत जानकारी दिएका कारण समस्या भएमा रु २५० काटेर बाँकी रकम फिर्ता हुन्छ।",
-        en: "If the issue is caused intentionally or due to incorrect information by the customer, NPR 250 will be deducted and the remaining balance refunded.",
+        ne: "पैसा पठाएपछि “पछि गर्छु”, “अन्तैबाट गरेँ” वा “अब गर्दिनँ” भन्नुभएमा रु ४५० काटेर बाँकी रकम फिर्ता हुन्छ।",
+        en: "If you pay and then decide to do it later, do it elsewhere, or not do it at all, NPR 450 is deducted and the rest is refunded.",
+      },
+    },
+    {
+      tone: "warning",
+      badge: { ne: "नवीकरण होइन, नयाँ श्रम रहेछ भने", en: "It is a new approval, not a renewal" },
+      text: {
+        ne: "नयाँ श्रममा सरकारी नियमअनुसार मेडिकल र ओरिएन्टेशन चाहिन्छ, र २ देखि ३ दिन लाग्न सक्छ। यो प्रक्रिया नगर्ने भए, वा गलत जानकारीका कारण काम नभए, रु ४५० काटेर बाँकी रकम फिर्ता हुन्छ।",
+        en: "Government rules require a medical and orientation for a new approval, and it can take 2 to 3 days. If you choose not to go through this, or the work fails because of incorrect information, NPR 450 is deducted and the rest is refunded.",
       },
     },
     {
       tone: "info",
-      badge: { ne: "फिर्ता गर्ने तरिका", en: "Refund Method" },
+      badge: { ne: "फिर्ता गर्ने तरिका", en: "Refund method" },
       text: {
         ne: "रकम जुन खाताबाट भुक्तानी भएको हो, त्यही खातामा मात्र फिर्ता हुन्छ।",
-        en: "The refund amount will only be transferred to the same account from which the original payment was made.",
+        en: "The refund is only sent to the same account the payment came from.",
       },
     },
   ],
   note: {
-    ne: "यो नीति अन्नपूर्ण सेवाका सबै सेवामा लागू हुन्छ।",
-    en: "This policy applies to all services provided by Annapurna Sewa.",
+    ne: "रु ४५० परामर्श र सहजीकरणमा दिएको समयको शुल्क हो। हवाई टिकटको रिफन्ड एयरलाइन्सको नियमअनुसार हुन्छ।",
+    en: "The NPR 450 covers the time we spend on advice and facilitation. Flight ticket refunds follow the airline’s rules.",
   },
 };

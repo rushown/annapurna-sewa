@@ -26,14 +26,19 @@ export function ReturnPolicy({ lang }: { lang: Lang }) {
             <p className="mt-2 text-sm text-muted">{RETURN_POLICY.subtitle[lang]}</p>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          <div className="mt-8 rounded-lg border border-primary/25 bg-primary/5 p-5">
+            <h3 className="text-sm font-bold text-dark">{RETURN_POLICY.before.title[lang]}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-dark/80">{RETURN_POLICY.before.text[lang]}</p>
+          </div>
+
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {RETURN_POLICY.cards.map((card) => {
               const tone = TONE_CLASSES[card.tone]!;
               const ToneIcon = TONE_ICONS[card.tone];
               return (
                 <div key={card.badge.en} className={`rounded-lg border-l-4 bg-light p-5 ${tone.border}`}>
                   <div className={`flex items-center gap-2 text-sm font-bold ${tone.iconColor}`}>
-                    <ToneIcon className="size-4" aria-hidden="true" />
+                    <ToneIcon className="size-4 shrink-0" aria-hidden="true" />
                     {card.badge[lang]}
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-dark/80">{card.text[lang]}</p>
@@ -43,7 +48,7 @@ export function ReturnPolicy({ lang }: { lang: Lang }) {
           </div>
 
           <p className="mt-6 flex items-center justify-center gap-2 text-center text-xs text-muted">
-            <Info className="size-3.5" aria-hidden="true" />
+            <Info className="size-3.5 shrink-0" aria-hidden="true" />
             {RETURN_POLICY.note[lang]}
           </p>
         </div>

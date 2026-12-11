@@ -40,5 +40,12 @@
       "ne": "सरकारी वेबसाइट https://www.feo.gov.np मा “अन्तिम श्रम स्वीकृति खोजी” सेक्सनमा पासपोर्ट नम्बर राखेर हेर्न सकिन्छ।\n\nत्यो वेबसाइट खोल्दा ब्राउजरले सुरक्षा चेतावनी देखायो भने आफ्नो विवरण नराख्नुहोस्। हामीलाई WhatsApp मा सोध्नुहोस् वा श्रम कल सेन्टर ११४१ मा फोन गर्नुहोस्।",
       "en": "On the government website https://www.feo.gov.np, use the latest labour approval search with your passport number.\n\nIf your browser shows a security warning on that website, do not enter your details. Ask us on WhatsApp or call the labour call centre on 1141."
     }
+  },
+  {
+    "question": { "ne": "पैसा पठाएपछि काम नगर्ने भए कति फिर्ता हुन्छ?", "en": "How much is refunded if I stop after paying?" },
+    "answer": {
+      "ne": "रु ४५० काटेर बाँकी रकम फिर्ता हुन्छ। यो परामर्श र सहजीकरणमा दिएको समयको शुल्क हो।\n\nहाम्रो गल्ती भएमा सेवा सहजीकरण शुल्क पूरै फिर्ता गर्छौँ।",
+      "en": "NPR 450 is deducted and the rest is refunded. It covers the time we spend on advice and facilitation.\n\nIf the mistake is ours, we refund the full service facilitation fee."
+    }
   }
 ]
