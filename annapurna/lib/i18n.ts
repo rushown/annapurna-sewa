@@ -64,7 +64,7 @@ const ne = {
 
   footerTagline: "व्यावसायिक सेवा • भरपर्दो र विश्वसनीय",
   footerOnlineHours: "अनलाइन सेवा: हप्ताको ७ दिनै",
-  footerOfficeHours: "कार्यालय: आइतबार–शुक्रबार, बिहान ९ – साँझ ६ बजे",
+  footerOfficeHours: "कार्यालय: आइतबार–शुक्रबार, बिहान १० – दिउँसो ४ बजे",
   footerTikTok: "TikTok मा हेर्नुहोस्",
   footerWhatsApp: "WhatsApp मा सम्पर्क गर्नुहोस्",
   footerResponse: "छिटो जवाफ • व्यावसायिक सेवा",
@@ -176,7 +176,7 @@ const en: Dictionary = {
 
   footerTagline: "Professional Business Services • Reliable & Trustworthy",
   footerOnlineHours: "Online service: 7 days a week",
-  footerOfficeHours: "Office: Sunday–Friday, 9 AM – 6 PM",
+  footerOfficeHours: "Office: Sunday–Friday, 10 AM – 4 PM",
   footerTikTok: "Follow us on TikTok",
   footerWhatsApp: "Contact us on WhatsApp",
   footerResponse: "Quick Response • Professional Service",

@@ -37,8 +37,8 @@ export const GEO = { latitude: 27.730336, longitude: 85.3305464 };
 /** Office hours. Online help runs all seven days (see footerOnlineHours). */
 export const OPENING_HOURS = {
   days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const,
-  opens: "09:00",
-  closes: "18:00",
+  opens: "10:00",
+  closes: "16:00",
 };
 
 export const WHATSAPP_MESSAGES = {
