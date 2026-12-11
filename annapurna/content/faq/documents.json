@@ -1,0 +1,16 @@
+[
+  {
+    "question": { "ne": "आवश्यक कागजात के के हुन्?", "en": "Which documents do I need?" },
+    "answer": {
+      "ne": "आवश्यक कागजातहरू:\n✅ पासपोर्ट\n✅ भिसा / भिसा कार्ड\n✅ आगमन (Arrival) र प्रस्थान (Departure) स्ट्याम्प\n✅ कम्पनी नाम परिवर्तन भएको भए नयाँ एग्रिमेन्ट पेपर अनिवार्य",
+      "en": "Required documents:\n✅ Passport\n✅ Visa / visa card\n✅ Arrival and departure stamps\n✅ New agreement paper, mandatory if the company name has changed"
+    }
+  },
+  {
+    "question": { "ne": "श्रम स्वीकृति गरेर जाँदा श्रमिकलाई के के फाइदा हुन्छ?", "en": "What are the benefits of going with a labour approval?" },
+    "answer": {
+      "ne": "वैदेशिक रोजगारमा विदेश जानु अघि श्रम स्वीकृति गरेर जानाले श्रमिकलाई तलका फाइदाहरू हुन्छ:\n\n1. कानुनी सुरक्षा: श्रम स्वीकृति लिँदा श्रमिकलाई काम गर्ने देशको सरकारबाट कानुनी सुरक्षा मिल्छ। यसले श्रमिकलाई काम गर्दा कुनै समस्या परेमा कानुनी सहारा दिने काम गर्छ।\n2. सही तलब र कामका शर्तहरू: श्रम स्वीकृतिमा श्रमिकलाई निर्धारित तलब र काम गर्ने घण्टा, छुट्टी, कार्य वातावरण जस्ता शर्तहरू सुनिश्चित गरिन्छ।\n3. कामको स्थिरता: बिना श्रम स्वीकृतिको काम अवैध मानिन्छ, जसले श्रमिकलाई कानुनी समस्यामा पुर्‍याउन सक्छ। स्वीकृति लिँदा काम स्थिर र वैध (लिगल) हुन्छ।\n4. स्वास्थ्य र सुरक्षा: श्रम स्वीकृति लिँदा श्रमिकलाई स्वास्थ्य बीमा र काम गर्ने क्रममा सुरक्षा सुनिश्चित गरिन्छ।\n5. ठगीको डर कम: श्रम स्वीकृति लिएको श्रमिकलाई ठगीको सामना गर्नुपर्ने सम्भावना कम हुन्छ, किनकि यो वैध (लिगल) प्रक्रिया हो।\n\nयसैले, श्रम स्वीकृति गरेर जानाले श्रमिकलाई सुरक्षित, कानुनी र सन्तुलित कार्य वातावरण दिन्छ। श्रम स्वीकृति बिना विदेशमा काम गर्न जानु कानुनी समस्या निम्त्याउन सक्छ र तपाईंको हक अधिकार सुरक्षित रहन सक्दैन।",
+      "en": "Getting a labour approval before going abroad for work helps you in these ways:\n\n1. Legal protection: you have legal support if a problem comes up at work.\n2. Fair pay and terms: the agreed salary, working hours, leave and conditions are on record.\n3. Job stability: working without an approval is treated as illegal and can lead to legal trouble.\n4. Health and safety: insurance and safety at work are covered.\n5. Lower risk of fraud: the process is legal and recorded.\n\nGoing abroad to work without an approval can cause legal problems and leave your rights unprotected."
+    }
+  }
+]

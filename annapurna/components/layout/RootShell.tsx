@@ -1,10 +1,11 @@
-import type { Metadata, Viewport } from "next";
 import { Poppins, Noto_Sans_Devanagari } from "next/font/google";
-import { SITE_URL } from "@/lib/constants";
+import type { Lang } from "@/lib/i18n";
+import { FeeCalculator } from "@/components/calculator/FeeCalculator";
 import { BackgroundLayer } from "@/components/layout/BackgroundLayer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
+import { LangProvider } from "@/components/ui/LangProvider";
 import { ToastProvider } from "@/components/ui/ToastProvider";
-import "./globals.css";
+import "@/app/globals.css";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -20,28 +21,22 @@ const notoDevanagari = Noto_Sans_Devanagari({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-};
-
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#1a4f8b",
-};
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+/** The document shell shared by both root layouts; they differ only in `lang`. */
+export function RootShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${notoDevanagari.variable}`}>
+    <html lang={lang} className={`${poppins.variable} ${notoDevanagari.variable}`}>
       <body className="relative min-h-screen overflow-x-hidden">
         <noscript>
           <style>{`.js-reveal { opacity: 1 !important; transform: none !important; }`}</style>
         </noscript>
-        <ToastProvider>
-          <BackgroundLayer />
-          {children}
-          <FloatingWhatsApp />
-        </ToastProvider>
+        <LangProvider lang={lang}>
+          <ToastProvider>
+            <BackgroundLayer />
+            {children}
+            <FeeCalculator />
+            <FloatingWhatsApp />
+          </ToastProvider>
+        </LangProvider>
       </body>
     </html>
   );

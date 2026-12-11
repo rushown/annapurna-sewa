@@ -1,0 +1,29 @@
+{
+  "serviceCharge": { "from": 450, "to": 600 },
+  "groups": [
+    {
+      "id": "first",
+      "label": { "ne": "१८ वर्षदेखि ३५ वर्ष ५ महिनामुनि", "en": "18 years to under 35 years 5 months" },
+      "from": { "years": 18, "months": 0 },
+      "under": { "years": 35, "months": 5 },
+      "sameCompany": 8284,
+      "changedCompany": 8434
+    },
+    {
+      "id": "second",
+      "label": { "ne": "३५ वर्ष ५ महिनादेखि ५० वर्ष ५ महिनामुनि", "en": "35 years 5 months to under 50 years 5 months" },
+      "from": { "years": 35, "months": 5 },
+      "under": { "years": 50, "months": 5 },
+      "sameCompany": 9507,
+      "changedCompany": 9657
+    },
+    {
+      "id": "third",
+      "label": { "ne": "५० वर्ष ५ महिनादेखि ६४ वर्षमुनि", "en": "50 years 5 months to under 64 years" },
+      "from": { "years": 50, "months": 5 },
+      "under": { "years": 64, "months": 0 },
+      "sameCompany": 14039,
+      "changedCompany": 14189
+    }
+  ]
+}

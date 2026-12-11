@@ -3,37 +3,47 @@
 // here — the legacy site had the phone number hardcoded in three different
 // places, two of which disagreed with each other.
 
-export const SITE_URL = "https://annapurnasewa.com";
+// The bare domain redirects to www, so canonical URLs must use www.
+export const SITE_URL = "https://www.annapurnasewa.com";
 export const BUSINESS_NAME = "Annapurna Sewa";
 
 /** Digits-only, no "+", for wa.me links. */
-export const WHATSAPP_NUMBER = "9779802398981";
+export const WHATSAPP_NUMBER = "9779861208179";
 /** E.164 format, for tel: links and JSON-LD telephone. */
-export const PHONE_E164 = "+9779802398981";
-export const PHONE_DISPLAY = "+977 980-2398981";
+export const PHONE_E164 = "+9779861208179";
+export const PHONE_DISPLAY = "+977 986-1208179";
+
+/** The company page. facebook.com/annapurna.sewa belongs to another business. */
+export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61560812296686";
+export const TIKTOK_URL = "https://www.tiktok.com/@annapurna.sewa";
 
 export const EMAIL = "meroaspl@gmail.com";
 
 export const ADDRESS = {
-  streetAddress: "Shivapuri School",
+  streetAddress: "Near Sajha Sabal Media, Baluwatar",
   addressLocality: "Kathmandu",
   addressRegion: "Bagmati Pradesh",
   postalCode: "44600",
   addressCountry: "NP",
 };
-export const ADDRESS_DISPLAY = "Shivapuri School, Kathmandu, Nepal";
-export const MAPS_URL = "https://www.google.com/maps?q=Shivapuri+School,+Kathmandu,+Nepal";
+export const ADDRESS_DISPLAY = {
+  ne: "बालुवाटार, काठमाडौँ, नेपाल (साझा सवाल मिडिया नजिक)",
+  en: "Baluwatar, Kathmandu, Nepal (near Sajha Sabal Media)",
+};
+/** Opens the Sajha Sabal Media pin, the landmark next to the office. */
+export const MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Sajha+Sabal+Media+Pvt+Ltd+Baluwatar&query_place_id=ChIJK00UbFMY6zkRQ_3zf2tdgpU";
 
-export const GEO = { latitude: 27.7172, longitude: 85.324 };
+export const GEO = { latitude: 27.730336, longitude: 85.3305464 };
 
+/** Office hours. Online help runs all seven days (see footerOnlineHours). */
 export const OPENING_HOURS = {
   days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const,
-  opens: "09:00",
-  closes: "18:00",
+  opens: "10:00",
+  closes: "16:00",
 };
 
 export const WHATSAPP_MESSAGES = {
-  workPermit: "नमस्कार सर, म श्रम स्वीकृति नवीकरण सम्बन्धमा सम्पर्क गरेको हुँ।",
   general: "नमस्कार सर, म फ्लाइट र श्रम स्वीकृति नवीकरण सम्बन्धमा सम्पर्क गरेको हुँ।",
 };
 

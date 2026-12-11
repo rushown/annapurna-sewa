@@ -1,16 +1,60 @@
+import type { Metadata } from "next";
 import {
   ADDRESS,
   BUSINESS_NAME,
   EMAIL,
+  FACEBOOK_URL,
   GEO,
   OPENING_HOURS,
+  PHONE_DISPLAY,
   PHONE_E164,
   SITE_URL,
+  TIKTOK_URL,
   WHATSAPP_NUMBER,
 } from "./constants";
-import { buildCalculatorFaq } from "./faq-data";
+import { getDictionary, PATHS, type Lang } from "./i18n";
+import { getFaq, PROCESSING_TIME } from "./site-content";
 
-export function buildJsonLd() {
+const HOME_META = {
+  ne: {
+    title: "श्रम स्वीकृति नवीकरण र हवाई टिकट | Work Permit Renewal Nepal – Annapurna Sewa",
+    description: `श्रम स्वीकृति नवीकरण सहजीकरण: कम्पनी उही भए सामान्यतया ${PROCESSING_TIME.sameCompany.ne}, कम्पनी परिवर्तन वा नयाँ श्रम भए ${PROCESSING_TIME.changedCompanyOrNew.ne}। दुबई, दोहा र क्वालालम्पुरको हवाई टिकट पनि। फोन: ${PHONE_DISPLAY}`,
+  },
+  en: {
+    title: "Work Permit Renewal & Flight Tickets Nepal | Annapurna Sewa Kathmandu",
+    description: `Nepal work permit (Shram Swikriti) renewal help: usually ${PROCESSING_TIME.sameCompany.en} for the same company, ${PROCESSING_TIME.changedCompanyOrNew.en} for a company change. Flight tickets to Dubai, Doha & Kuala Lumpur. Call: ${PHONE_DISPLAY}`,
+  },
+} as const;
+
+function pageMetadata(lang: Lang, page: keyof typeof PATHS, title: string, description: string): Metadata {
+  const url = PATHS[page][lang];
+  return {
+    title,
+    description,
+    alternates: { canonical: url, languages: { ...PATHS[page], "x-default": PATHS[page].ne } },
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      url,
+      siteName: BUSINESS_NAME,
+      locale: lang === "ne" ? "ne_NP" : "en_US",
+      images: [{ url: "/logo.jpg", width: 200, height: 200, alt: BUSINESS_NAME }],
+    },
+    twitter: { card: "summary", title, description, images: ["/logo.jpg"] },
+  };
+}
+
+export function homeMetadata(lang: Lang): Metadata {
+  return pageMetadata(lang, "home", HOME_META[lang].title, HOME_META[lang].description);
+}
+
+export function noticesMetadata(lang: Lang): Metadata {
+  const t = getDictionary(lang);
+  return pageMetadata(lang, "notices", `${t.noticesTitle} | ${t.businessName}`, t.noticesIntro);
+}
+
+export function buildJsonLd(lang: Lang) {
   const organization = {
     "@type": ["LocalBusiness", "ProfessionalService"],
     "@id": `${SITE_URL}/#organization`,
@@ -59,18 +103,18 @@ export function buildJsonLd() {
             "@type": "Service",
             name: "International Flight Ticket Booking",
             description:
-              "Book cheap international flight tickets from Kathmandu (KTM) to Dubai, Doha, Kuala Lumpur, Riyadh and worldwide destinations at best price.",
+              "Help with booking international flight tickets from Kathmandu (KTM) to Dubai, Doha, Kuala Lumpur, Riyadh and other destinations.",
             areaServed: "Worldwide",
           },
         },
       ],
     },
-    sameAs: [`https://wa.me/${WHATSAPP_NUMBER}`],
+    sameAs: [`https://wa.me/${WHATSAPP_NUMBER}`, FACEBOOK_URL, TIKTOK_URL],
   };
 
   const faqPage = {
     "@type": "FAQPage",
-    mainEntity: buildCalculatorFaq().map((entry) => ({
+    mainEntity: [...getFaq("permit", lang), ...getFaq("flight", lang)].map((entry) => ({
       "@type": "Question",
       name: entry.question,
       acceptedAnswer: { "@type": "Answer", text: entry.answer },

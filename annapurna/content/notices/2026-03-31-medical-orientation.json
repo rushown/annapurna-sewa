@@ -1,0 +1,27 @@
+{
+  "date": "2026-03-31",
+  "important": true,
+  "showOnHome": true,
+  "title": {
+    "ne": "देश परिवर्तन वा पहिलो पटक श्रम गर्नेका लागि सूचना",
+    "en": "Notice for country change or first-time labour approval"
+  },
+  "body": {
+    "ne": "देश परिवर्तन वा पहिलो पटक श्रमका लागि पुन: मेडिकल र ओरिएन्टेशन आवश्यक हुन्छ। यी प्रक्रिया पूरा भएपछि डकुमेन्ट अपडेटको काम अघि बढ्छ।",
+    "en": "If you are changing country or applying for labour approval for the first time, you need to complete the medical and orientation again. The document update moves forward after these are done."
+  },
+  "items": {
+    "ne": [
+      "थप जानकारी: श्रम कल सेन्टर ११४१ (NTC)",
+      "सम्बन्धित घोषणापत्र (Declaration Form) अनिवार्य",
+      "युरोप व्यक्तिगत नयाँ श्रम: कम्पनीको आधिकारिक इमेल आवश्यक",
+      "गल्फ देश व्यक्तिगत नयाँ श्रम: Embassy letter आवश्यक"
+    ],
+    "en": [
+      "More information: Labour call centre 1141 (NTC)",
+      "The relevant declaration form is mandatory",
+      "New individual labour approval, Europe: an official email from the company is required",
+      "New individual labour approval, Gulf countries: an embassy letter is required"
+    ]
+  }
+}

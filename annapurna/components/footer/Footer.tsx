@@ -1,23 +1,32 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import {
   ADDRESS_DISPLAY,
-  BUSINESS_NAME,
   EMAIL,
+  FACEBOOK_URL,
   MAILTO_LINK,
   MAPS_URL,
   PHONE_DISPLAY,
   PHONE_E164,
+  TIKTOK_URL,
   WHATSAPP_NUMBER,
 } from "@/lib/constants";
+import { getDictionary, type Lang } from "@/lib/i18n";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
-export function Footer() {
+const SOCIAL_LINKS = [
+  { name: "Facebook", url: FACEBOOK_URL },
+  { name: "TikTok", url: TIKTOK_URL },
+];
+
+export function Footer({ lang }: { lang: Lang }) {
+  const t = getDictionary(lang);
+
   return (
-    <footer className="bg-dark py-12 text-white">
+    <footer className="bg-dark pt-12 pb-24 sm:pb-12 text-white">
       <div className="mx-auto grid max-w-5xl gap-10 px-4 sm:grid-cols-2 sm:px-6">
         <div>
-          <h3 className="text-xl font-bold">{BUSINESS_NAME}</h3>
-          <p className="mt-1 text-sm text-white/70">Professional Business Services • Reliable &amp; Trustworthy</p>
+          <h3 className="text-xl font-bold">{t.businessName}</h3>
+          <p className="mt-1 text-sm text-white/70">{t.footerTagline}</p>
 
           <a
             href={MAPS_URL}
@@ -26,7 +35,7 @@ export function Footer() {
             className="mt-4 flex items-center gap-2 text-sm text-white/80 hover:text-white"
           >
             <MapPin className="size-4 shrink-0" aria-hidden="true" />
-            {ADDRESS_DISPLAY}
+            {ADDRESS_DISPLAY[lang]}
           </a>
           <a href={MAILTO_LINK} className="mt-2 flex items-center gap-2 text-sm text-white/80 hover:text-white">
             <Mail className="size-4 shrink-0" aria-hidden="true" />
@@ -39,6 +48,13 @@ export function Footer() {
             <Phone className="size-4 shrink-0" aria-hidden="true" />
             {PHONE_DISPLAY}
           </a>
+          <div className="mt-2 flex items-start gap-2 text-sm text-white/80">
+            <Clock className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            <div>
+              <p>{t.footerOnlineHours}</p>
+              <p className="mt-1">{t.footerOfficeHours}</p>
+            </div>
+          </div>
         </div>
 
         <div className="flex flex-col items-start gap-3 sm:items-end">
@@ -49,14 +65,28 @@ export function Footer() {
             className="flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-105"
           >
             <WhatsAppIcon className="size-4" />
-            Contact us on WhatsApp
+            {t.footerWhatsApp}
           </a>
-          <p className="text-sm text-white/60">Quick Response • Professional Service</p>
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/80">
+            <span>{t.footerFollow}</span>
+            {SOCIAL_LINKS.map((link) => (
+              <a
+                key={link.name}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-1 font-semibold text-white underline underline-offset-4 hover:text-white/80"
+              >
+                {link.name}
+              </a>
+            ))}
+          </p>
+          <p className="text-sm text-white/60">{t.footerResponse}</p>
         </div>
       </div>
 
       <p className="mt-10 text-center text-xs text-white/40">
-        © {new Date().getFullYear()} {BUSINESS_NAME}. All rights reserved.
+        © {new Date().getFullYear()} {t.businessName}. {t.rights}
       </p>
     </footer>
   );

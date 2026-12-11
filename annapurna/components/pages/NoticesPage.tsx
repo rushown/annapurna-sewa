@@ -1,0 +1,56 @@
+import Link from "next/link";
+import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
+import { getNotices, toNoticeView } from "@/lib/notices";
+import { Footer } from "@/components/footer/Footer";
+import { Header } from "@/components/layout/Header";
+
+export function NoticesPage({ lang }: { lang: Lang }) {
+  const t = getDictionary(lang);
+  const notices = getNotices().map((notice) => toNoticeView(notice, lang));
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <Header lang={lang} page="notices" />
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:px-6">
+        <Link href={PATHS.home[lang]} className="text-sm font-semibold text-primary-dark underline">
+          {t.backHome}
+        </Link>
+        <h1 className="mt-4 text-2xl font-bold text-dark sm:text-3xl">{t.noticesTitle}</h1>
+        <p className="mt-2 text-dark/70">{t.noticesIntro}</p>
+
+        {notices.length === 0 && <p className="mt-8 text-muted">{t.noNotices}</p>}
+
+        <div className="mt-8 flex flex-col gap-5">
+          {notices.map((notice) => (
+            <article
+              key={notice.slug}
+              id={notice.slug}
+              className="scroll-mt-24 rounded-2xl border border-black/8 bg-white p-5 sm:p-6"
+            >
+              <div className="flex flex-wrap items-center gap-3 text-xs">
+                <time dateTime={notice.date} className="text-muted">
+                  {notice.dateLabel}
+                </time>
+                {notice.important && (
+                  <span className="rounded-full bg-secondary-dark px-2.5 py-0.5 font-bold text-white">
+                    {t.important}
+                  </span>
+                )}
+              </div>
+              <h2 className="mt-2 text-lg font-bold text-dark">{notice.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-dark/80">{notice.body}</p>
+              {notice.items.length > 0 && (
+                <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-dark/80">
+                  {notice.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          ))}
+        </div>
+      </main>
+      <Footer lang={lang} />
+    </div>
+  );
+}

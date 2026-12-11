@@ -6,6 +6,7 @@ import { useInView } from "@/components/ui/useInView";
 interface UseCountUpOptions {
   suffix?: string;
   duration?: number;
+  locale?: string;
 }
 
 /**
@@ -13,7 +14,7 @@ interface UseCountUpOptions {
  * number and suffix as props rather than parsing a display string at runtime.
  */
 export function useCountUp<T extends HTMLElement>(target: number, options: UseCountUpOptions = {}) {
-  const { suffix = "", duration = 1500 } = options;
+  const { suffix = "", duration = 1500, locale = "en-US" } = options;
   const { ref, isInView } = useInView<T>(0.4);
   const [display, setDisplay] = useState(`0${suffix}`);
 
@@ -23,7 +24,7 @@ export function useCountUp<T extends HTMLElement>(target: number, options: UseCo
     if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       // One-time mount sync gated on a browser-only API — see useInView.ts.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setDisplay(`${target.toLocaleString("en-US")}${suffix}`);
+      setDisplay(`${target.toLocaleString(locale)}${suffix}`);
       return;
     }
 
@@ -36,14 +37,14 @@ export function useCountUp<T extends HTMLElement>(target: number, options: UseCo
     const timer = setInterval(() => {
       step++;
       current = Math.min(target, Math.round(increment * step));
-      setDisplay(`${current.toLocaleString("en-US")}${suffix}`);
+      setDisplay(`${current.toLocaleString(locale)}${suffix}`);
       if (step >= steps || current >= target) {
         clearInterval(timer);
       }
     }, stepDuration);
 
     return () => clearInterval(timer);
-  }, [isInView, target, suffix, duration]);
+  }, [isInView, target, suffix, duration, locale]);
 
   return { ref, display };
 }

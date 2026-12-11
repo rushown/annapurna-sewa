@@ -1,96 +1,103 @@
-// Static site copy — transcribed verbatim from the legacy site content.
+// Stats, team and refund policy. Notices, services and FAQ live in content/.
 
-export const NOTICE = {
-  title: "सूचना (Suchana)",
-  badge: "Important",
-  body: "देश परिवर्तन वा पहिलो पटक श्रमका लागि पुन: मेडिकल र ओरिएन्टेशन आवश्यक हुन्छ। यी प्रक्रिया पूरा भएपछि डकुमेन्ट अपडेटको काम अघि बढ्छ।",
-  items: [
-    "थप जानकारी: श्रम कल सेन्टर ११४१ (NTC)",
-    "सम्बन्धित घोषणापत्र (Declaration Form) अनिवार्य",
-    "युरोप व्यक्तिगत नयाँ श्रम: कम्पनीको आधिकारिक इमेल आवश्यक",
-    "गल्फ देश व्यक्तिगत नयाँ श्रम: Embassy letter आवश्यक",
-  ],
-};
+import type { Localized } from "./i18n";
 
-export const HERO = {
-  titleNepali: "वैदेशिक रोजगार एपसँग आबद्ध संस्था",
-  subtitle: "Your Trusted Partner for Professional Services",
-  paragraph1Pre: "Get expert assistance with ",
-  paragraph1Highlight1: "Work Permit Renewal Assistance",
-  paragraph1Mid: " and ",
-  paragraph1Highlight2: "Flight Ticket Booking",
-  paragraph1Post:
-    ". आवश्यकता अनुसार छिटो, भरपर्दो र उत्कृष्ट सेवा न्यूनतम सेवा शुल्कमा",
-  paragraph2:
-    "तपाईंको श्रम नवीकरण गर्ने समय भएको छ? सस्तो टिकट खोज्दै हुनुहुन्छ? हामी तपाईंलाई सहयोग गर्न यहाँ छौं।",
-};
-
-export const SERVICES = [
-  {
-    id: "work-permit",
-    icon: "file-contract",
-    titleNepali: "श्रम नवीकरण सहजिकरण",
-    subtitleIcon: "passport",
-    subtitleNepali: "श्रम स्वीकृति नवीकरण सहजिकरण",
-    subtitleEnglish: "Professional Assistance",
-    features: ["न्यूनतम सेवा शुल्क", "छिटो, सजिलो, भरपर्दो", "सजिलो प्रोसेस, फास्ट रिजल्ट"],
-    hasMiniFaq: true,
-    questionNepali: "तपाईंको श्रम नवीकरण गर्ने समय भएको छ?",
-    hintNepali: "तलको बटनमा क्लिक गर्नुहोस् :",
-    ctaLabel: "Send WhatsApp Request",
-    ctaIcon: "whatsapp",
-  },
-  {
-    id: "flight-ticket",
-    icon: "plane",
-    titleNepali: "Flight Ticket Booking",
-    subtitleIcon: "ticket-alt",
-    subtitleNepali: "विमान टिकट",
-    subtitleEnglish: "Best Price Guarantee",
-    features: ["उत्कृष्ट सेवा", "विश्वसनीय अनुभव", "सस्तो टिकट, खुशी यात्रा"],
-    hasMiniFaq: false,
-    questionNepali: "तपाईं सस्तो टिकट खोज्दै हुनुहुन्छ?",
-    hintNepali: "तलको बटन क्लिक गरि आफूलाई चाहिएको फ्लाइट चयन गर्नुहोस् :",
-    ctaLabel: "Book Flight Ticket",
-    ctaIcon: "search",
-  },
-] as const;
-
+// Only figures that a visitor can check. App downloads: Google Play listing of
+// Baideshik Rojgar. TikTok: followers of TIKTOK_URL. Both seen December 2026.
 export const STATS = [
-  { icon: "globe-americas", value: 17, suffix: "", label: "Countries Served" },
-  { icon: "users", value: 100000, suffix: "+", label: "People Visited" },
-  { icon: "award", value: 2, suffix: "+", label: "Years Experience" },
-  { icon: "heart", value: 98, suffix: "%", label: "Client Satisfaction" },
+  { icon: "globe-americas", value: 17, suffix: "", label: "statCountries" },
+  { icon: "download", value: 1000000, suffix: "+", label: "statAppDownloads" },
+  { icon: "award", value: 2, suffix: "+", label: "statYears" },
+  { icon: "users", value: 19000, suffix: "+", label: "statTikTok" },
 ] as const;
 
 export const TEAM = [
-  { name: "Suraj Adhikari", role: "Co-founder & Operations", initials: "SA", accent: "blue" },
-  { name: "Sabita Adhikari", role: "Client Relations", initials: "SA", accent: "teal" },
-  { name: "Roshani Lamichane", role: "Document Processing", initials: "RL", accent: "amber" },
+  {
+    name: { ne: "सुरज अधिकारी", en: "Suraj Adhikari" },
+    role: { ne: "सह-संस्थापक तथा सञ्चालन", en: "Co-founder & Operations" },
+    initials: "SA",
+    accent: "blue",
+  },
+  {
+    name: { ne: "सबिता अधिकारी", en: "Sabita Adhikari" },
+    role: { ne: "ग्राहक सम्बन्ध", en: "Client Relations" },
+    initials: "SA",
+    accent: "teal",
+  },
+  {
+    name: { ne: "रोशनी लामिछाने", en: "Roshani Lamichane" },
+    role: { ne: "कागजात प्रशोधन", en: "Document Processing" },
+    initials: "RL",
+    accent: "amber",
+  },
 ] as const;
 
-export const RETURN_POLICY = {
-  title: "Return Policy — अन्नपूर्ण सेवा प्राली",
-  subtitle: "Transparent, fair, and customer-first refund policy",
+interface PolicyCard {
+  tone: "success" | "warning" | "info";
+  badge: Localized;
+  text: Localized;
+}
+
+export const RETURN_POLICY: {
+  title: Localized;
+  subtitle: Localized;
+  before: { title: Localized; text: Localized };
+  cards: PolicyCard[];
+  afterGovernmentPayment: { title: Localized; text: Localized };
+  note: Localized;
+} = {
+  title: { ne: "रिफन्ड नीति — अन्नपूर्ण सेवा प्रा. लि.", en: "Refund Policy — Annapurna Sewa Pvt. Ltd." },
+  subtitle: { ne: "पारदर्शी र निष्पक्ष रिफन्ड नीति", en: "Transparent and fair refund policy" },
+  before: {
+    title: { ne: "पैसा पठाउनुअघि", en: "Before you pay" },
+    text: {
+      ne: "हामी प्रक्रिया, समय र शुल्क पहिल्यै बुझाउँछौँ। तपाईंको काम नवीकरण हो कि नयाँ श्रम, हामीसँग पक्का गर्नुहोस्। सबै बुझेर सहमत भएपछि मात्र पैसा पठाउनुहोस्।",
+      en: "We explain the process, the time and the fees first. Check with us whether you need a renewal or a new labour approval. Pay only after you understand and agree.",
+    },
+  },
   cards: [
     {
       tone: "success",
-      icon: "check",
-      badge: "Our Mistake",
-      text: "If any error is made by our team while providing services through अन्नपूर्ण सेवा प्राली, we will provide a full service charge refund.",
+      badge: { ne: "हाम्रो गल्ती भएमा", en: "Our mistake" },
+      text: {
+        ne: "सेवा दिँदा हाम्रो टिमबाट कुनै गल्ती भएमा सेवा सहजीकरण शुल्क पूरै फिर्ता गर्छौं।",
+        en: "If our team makes an error while providing a service, we refund the full service facilitation fee.",
+      },
     },
     {
       tone: "warning",
-      icon: "exclamation-triangle",
-      badge: "Customer Error",
-      text: "If the issue is caused intentionally or due to incorrect information by the customer, NPR 250 will be deducted and the remaining balance refunded.",
+      badge: { ne: "तपाईं आफैँले काम रोकेमा", en: "You stop the work" },
+      text: {
+        ne: "पैसा पठाएपछि “पछि गर्छु”, “अन्तैबाट गरेँ” वा “अब गर्दिनँ” भन्नुभएमा रु ४५० काटेर बाँकी रकम फिर्ता हुन्छ।",
+        en: "If you pay and then decide to do it later, do it elsewhere, or not do it at all, NPR 450 is deducted and the rest is refunded.",
+      },
+    },
+    {
+      tone: "warning",
+      badge: { ne: "नवीकरण होइन, नयाँ श्रम रहेछ भने", en: "It is a new approval, not a renewal" },
+      text: {
+        ne: "नयाँ श्रममा सरकारी नियमअनुसार मेडिकल र ओरिएन्टेशन चाहिन्छ, र २ देखि ३ दिन लाग्न सक्छ। यो प्रक्रिया नगर्ने भए, वा गलत जानकारीका कारण काम नभए, रु ४५० काटेर बाँकी रकम फिर्ता हुन्छ।",
+        en: "Government rules require a medical and orientation for a new approval, and it can take 2 to 3 days. If you choose not to go through this, or the work fails because of incorrect information, NPR 450 is deducted and the rest is refunded.",
+      },
     },
     {
       tone: "info",
-      icon: "university",
-      badge: "Refund Method",
-      text: "The refund amount will only be transferred to the same account from which the original payment was made.",
+      badge: { ne: "फिर्ता गर्ने तरिका", en: "Refund method" },
+      text: {
+        ne: "रकम जुन खाताबाट भुक्तानी भएको हो, त्यही खातामा मात्र फिर्ता हुन्छ।",
+        en: "The refund is only sent to the same account the payment came from.",
+      },
     },
   ],
-  note: "This policy applies to all services provided by Annapurna Sewa.",
-} as const;
+  afterGovernmentPayment: {
+    title: { ne: "सरकारी प्रणालीमा रकम तिरिसकेपछि काम रोकेमा", en: "If you stop after the government payment is made" },
+    text: {
+      ne: "तपाईंका लागि सरकारी प्रणालीमा तिरिसकेको रकम हामीले फिर्ता गर्न सक्दैनौँ। त्यो रकम र रु ४५० काटेर बाँकी रहे मात्र फिर्ता हुन्छ। सरकारले त्यो रकम फिर्ता दियो भने हामी तपाईंलाई दिन्छौँ। त्यसैले काम रोक्ने भए सकेसम्म चाँडो WhatsApp मा भन्नुहोस्।",
+      en: "We cannot refund money already paid into the government system for you. That amount and NPR 450 are deducted, and only what is left is refunded. If the government returns the money, we pass it on to you. So if you want to stop, tell us on WhatsApp as early as you can.",
+    },
+  },
+  note: {
+    ne: "रु ४५० परामर्श र सहजीकरणमा दिएको समयको शुल्क हो। हवाई टिकटको रिफन्ड एयरलाइन्सको नियमअनुसार हुन्छ।",
+    en: "The NPR 450 covers the time we spend on advice and facilitation. Flight ticket refunds follow the airline’s rules.",
+  },
+};
