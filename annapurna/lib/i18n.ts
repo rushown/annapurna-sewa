@@ -28,6 +28,10 @@ const ne = {
   noNotices: "अहिले कुनै सूचना छैन।",
   backHome: "मुख्य पेजमा फर्कनुहोस्",
 
+  promiseTitle: "पहिले हामी सिकाउँछौँ, तपाईं आफैँ गर्न सक्नुहुन्छ।",
+  promiseText: "आफैँ गर्न नसक्नेलाई मात्र सामान्य सेवा शुल्कमा सहयोग गर्छौँ।",
+  promiseFees: "शुल्क पहिल्यै हेर्नुहोस्",
+
   heroTitle: "वैदेशिक रोजगार एपसँग आबद्ध संस्था",
   partnerNote: "वैदेशिक रोजगार एप साझा सवाल मिडियाद्वारा सञ्चालित निजी एप हो। यो र अन्नपूर्ण सेवा सरकारी निकाय होइनन्।",
   heroSubtitle: "व्यावसायिक सेवाका लागि तपाईंको भरपर्दो साथी",
@@ -59,7 +63,8 @@ const ne = {
   faqFlight: "हवाई टिकट",
 
   footerTagline: "व्यावसायिक सेवा • भरपर्दो र विश्वसनीय",
-  footerHours: "आइतबार–शुक्रबार, बिहान ९ – साँझ ६ बजे",
+  footerOnlineHours: "अनलाइन सेवा: हप्ताको ७ दिनै",
+  footerOfficeHours: "कार्यालय: आइतबार–शुक्रबार, बिहान ९ – साँझ ६ बजे",
   footerTikTok: "TikTok मा हेर्नुहोस्",
   footerWhatsApp: "WhatsApp मा सम्पर्क गर्नुहोस्",
   footerResponse: "छिटो जवाफ • व्यावसायिक सेवा",
@@ -135,6 +140,10 @@ const en: Dictionary = {
   noNotices: "There are no notices right now.",
   backHome: "Back to the home page",
 
+  promiseTitle: "First we teach you, so you can do it yourself.",
+  promiseText: "If you cannot do it on your own, we help for a small service charge.",
+  promiseFees: "See the fees first",
+
   heroTitle: "Partner of the Baideshik Rojgar App",
   partnerNote:
     "Baideshik Rojgar is a private app run by Sajha Sabal Media. Neither the app nor Annapurna Sewa is a government body.",
@@ -166,7 +175,8 @@ const en: Dictionary = {
   faqFlight: "Flight Tickets",
 
   footerTagline: "Professional Business Services • Reliable & Trustworthy",
-  footerHours: "Sunday–Friday, 9 AM – 6 PM",
+  footerOnlineHours: "Online service: 7 days a week",
+  footerOfficeHours: "Office: Sunday–Friday, 9 AM – 6 PM",
   footerTikTok: "Follow us on TikTok",
   footerWhatsApp: "Contact us on WhatsApp",
   footerResponse: "Quick Response • Professional Service",

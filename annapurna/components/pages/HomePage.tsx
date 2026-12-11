@@ -6,6 +6,7 @@ import { FeeTable } from "@/components/calculator/FeeTable";
 import { NoticeBar } from "@/components/notice/NoticeBar";
 import { WelcomeOverlay } from "@/components/welcome/WelcomeOverlay";
 import { FlagsMarquee } from "@/components/marquee/FlagsMarquee";
+import { PromiseBand } from "@/components/hero/PromiseBand";
 import { Hero } from "@/components/hero/Hero";
 import { Services } from "@/components/services/Services";
 import { Stats } from "@/components/stats/Stats";
@@ -23,6 +24,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       <WelcomeOverlay />
       <Header lang={lang} page="home" />
       <main>
+        <PromiseBand lang={lang} />
         {notice && <NoticeBar notice={toNoticeView(notice, lang)} />}
         <FlagsMarquee lang={lang} />
         <Hero lang={lang} />

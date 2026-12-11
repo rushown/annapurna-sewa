@@ -42,10 +42,13 @@ export function Footer({ lang }: { lang: Lang }) {
             <Phone className="size-4 shrink-0" aria-hidden="true" />
             {PHONE_DISPLAY}
           </a>
-          <p className="mt-2 flex items-center gap-2 text-sm text-white/80">
-            <Clock className="size-4 shrink-0" aria-hidden="true" />
-            {t.footerHours}
-          </p>
+          <div className="mt-2 flex items-start gap-2 text-sm text-white/80">
+            <Clock className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            <div>
+              <p>{t.footerOnlineHours}</p>
+              <p className="mt-1">{t.footerOfficeHours}</p>
+            </div>
+          </div>
         </div>
 
         <div className="flex flex-col items-start gap-3 sm:items-end">

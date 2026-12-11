@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Megaphone } from "lucide-react";
-import { cn } from "@/lib/cn";
 import { PATHS } from "@/lib/i18n";
 import type { NoticeView } from "@/lib/notices";
 import { useLang } from "@/components/ui/LangProvider";
@@ -12,31 +11,28 @@ import { HEADER_HEIGHT_PX } from "@/components/layout/layoutConstants";
 const COMPACT_HEIGHT_PX = 56;
 
 /**
- * Collapsible सूचना notice card. Once scrolled past, it collapses into a
- * compact reminder pill that stays pinned just below the header for the rest
- * of the page — implemented with a sentinel + IntersectionObserver instead of
- * the legacy manual getBoundingClientRect math that ran on every scroll tick.
+ * Collapsible सूचना notice card. Once the whole card has scrolled past, a
+ * compact reminder pill appears and stays pinned just below the header.
  *
- * The compact pill uses `fixed` (not `sticky`) positioning: `sticky` only
- * stays pinned while its own parent section is in view, which here is just
- * the notice card's own height — nowhere near enough to stay visible while
- * scrolling through the rest of the page. A placeholder reserves the compact
- * pill's height in the original flow position so removing the full card
- * doesn't cause a layout jump.
+ * The card itself always stays in the page flow. Hiding it would pull the rest
+ * of the page up by its height, which made in-page links such as #fees land in
+ * the wrong place. The pill is `fixed` (not `sticky`) because `sticky` only
+ * stays pinned while its own parent section is in view.
  */
 export function NoticeBar({ notice }: { notice: NoticeView }) {
   const { lang, t } = useLang();
-  const sentinelRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const [isCompact, setIsCompact] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(true);
 
   useEffect(() => {
-    const node = sentinelRef.current;
+    const node = cardRef.current;
     if (!node) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry) setIsCompact(!entry.isIntersecting);
+        // Out of view above the header, not merely still below the screen.
+        if (entry) setIsCompact(!entry.isIntersecting && entry.boundingClientRect.top < HEADER_HEIGHT_PX);
       },
       { rootMargin: `-${HEADER_HEIGHT_PX + 8}px 0px 0px 0px`, threshold: 0 },
     );
@@ -45,15 +41,12 @@ export function NoticeBar({ notice }: { notice: NoticeView }) {
   }, []);
 
   function scrollToOriginal() {
-    sentinelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    cardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     setDetailsOpen(true);
   }
 
   return (
     <section className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
-      <div ref={sentinelRef} aria-hidden="true" />
-      <div style={{ height: isCompact ? COMPACT_HEIGHT_PX : 0 }} aria-hidden="true" />
-
       {isCompact && (
         <div
           className="fixed inset-x-4 z-40 mx-auto max-w-6xl rounded-2xl border border-accent/30 bg-white/95 shadow-brand backdrop-blur-md sm:inset-x-6"
@@ -74,10 +67,8 @@ export function NoticeBar({ notice }: { notice: NoticeView }) {
       )}
 
       <div
-        className={cn(
-          "rounded-2xl border border-accent/30 bg-accent-light/20 p-4 shadow-sm sm:p-5",
-          isCompact && "hidden",
-        )}
+        ref={cardRef}
+        className="scroll-mt-28 rounded-2xl border border-accent/30 bg-accent-light/20 p-4 shadow-sm sm:p-5"
       >
         <div className="flex items-center justify-between gap-3">
           <span className="flex items-center gap-2 text-sm font-semibold text-dark">
