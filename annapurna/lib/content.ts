@@ -43,6 +43,7 @@ export const RETURN_POLICY: {
   subtitle: Localized;
   before: { title: Localized; text: Localized };
   cards: PolicyCard[];
+  afterGovernmentPayment: { title: Localized; text: Localized };
   note: Localized;
 } = {
   title: { ne: "रिफन्ड नीति — अन्नपूर्ण सेवा प्रा. लि.", en: "Refund Policy — Annapurna Sewa Pvt. Ltd." },
@@ -88,6 +89,13 @@ export const RETURN_POLICY: {
       },
     },
   ],
+  afterGovernmentPayment: {
+    title: { ne: "सरकारी प्रणालीमा रकम तिरिसकेपछि काम रोकेमा", en: "If you stop after the government payment is made" },
+    text: {
+      ne: "तपाईंका लागि सरकारी प्रणालीमा तिरिसकेको रकम हामीले फिर्ता गर्न सक्दैनौँ। त्यो रकम र रु ४५० काटेर बाँकी रहे मात्र फिर्ता हुन्छ। सरकारले त्यो रकम फिर्ता दियो भने हामी तपाईंलाई दिन्छौँ। त्यसैले काम रोक्ने भए सकेसम्म चाँडो WhatsApp मा भन्नुहोस्।",
+      en: "We cannot refund money already paid into the government system for you. That amount and NPR 450 are deducted, and only what is left is refunded. If the government returns the money, we pass it on to you. So if you want to stop, tell us on WhatsApp as early as you can.",
+    },
+  },
   note: {
     ne: "रु ४५० परामर्श र सहजीकरणमा दिएको समयको शुल्क हो। हवाई टिकटको रिफन्ड एयरलाइन्सको नियमअनुसार हुन्छ।",
     en: "The NPR 450 covers the time we spend on advice and facilitation. Flight ticket refunds follow the airline’s rules.",

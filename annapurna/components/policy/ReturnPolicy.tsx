@@ -47,6 +47,16 @@ export function ReturnPolicy({ lang }: { lang: Lang }) {
             })}
           </div>
 
+          <div className="mt-4 rounded-lg border border-secondary/30 bg-secondary/5 p-5">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-secondary-dark">
+              <TriangleAlert className="size-4 shrink-0" aria-hidden="true" />
+              {RETURN_POLICY.afterGovernmentPayment.title[lang]}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-dark/80">
+              {RETURN_POLICY.afterGovernmentPayment.text[lang]}
+            </p>
+          </div>
+
           <p className="mt-6 flex items-center justify-center gap-2 text-center text-xs text-muted">
             <Info className="size-3.5 shrink-0" aria-hidden="true" />
             {RETURN_POLICY.note[lang]}
