@@ -13,6 +13,8 @@ export const WHATSAPP_NUMBER = "9779861208179";
 export const PHONE_E164 = "+9779861208179";
 export const PHONE_DISPLAY = "+977 986-1208179";
 
+/** The company page. facebook.com/annapurna.sewa belongs to another business. */
+export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61560812296686";
 export const TIKTOK_URL = "https://www.tiktok.com/@annapurna.sewa";
 
 export const EMAIL = "meroaspl@gmail.com";

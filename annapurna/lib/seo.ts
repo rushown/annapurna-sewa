@@ -3,6 +3,7 @@ import {
   ADDRESS,
   BUSINESS_NAME,
   EMAIL,
+  FACEBOOK_URL,
   GEO,
   OPENING_HOURS,
   PHONE_DISPLAY,
@@ -108,7 +109,7 @@ export function buildJsonLd(lang: Lang) {
         },
       ],
     },
-    sameAs: [`https://wa.me/${WHATSAPP_NUMBER}`, TIKTOK_URL],
+    sameAs: [`https://wa.me/${WHATSAPP_NUMBER}`, FACEBOOK_URL, TIKTOK_URL],
   };
 
   const faqPage = {

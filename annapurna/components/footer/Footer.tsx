@@ -2,6 +2,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import {
   ADDRESS_DISPLAY,
   EMAIL,
+  FACEBOOK_URL,
   MAILTO_LINK,
   MAPS_URL,
   PHONE_DISPLAY,
@@ -11,6 +12,11 @@ import {
 } from "@/lib/constants";
 import { getDictionary, type Lang } from "@/lib/i18n";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+
+const SOCIAL_LINKS = [
+  { name: "Facebook", url: FACEBOOK_URL },
+  { name: "TikTok", url: TIKTOK_URL },
+];
 
 export function Footer({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
@@ -61,14 +67,20 @@ export function Footer({ lang }: { lang: Lang }) {
             <WhatsAppIcon className="size-4" />
             {t.footerWhatsApp}
           </a>
-          <a
-            href={TIKTOK_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-white/80 underline underline-offset-4 hover:text-white"
-          >
-            {t.footerTikTok}
-          </a>
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/80">
+            <span>{t.footerFollow}</span>
+            {SOCIAL_LINKS.map((link) => (
+              <a
+                key={link.name}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-1 font-semibold text-white underline underline-offset-4 hover:text-white/80"
+              >
+                {link.name}
+              </a>
+            ))}
+          </p>
           <p className="text-sm text-white/60">{t.footerResponse}</p>
         </div>
       </div>
