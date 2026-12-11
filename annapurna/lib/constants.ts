@@ -8,7 +8,7 @@ export const SITE_URL = "https://www.annapurnasewa.com";
 export const BUSINESS_NAME = "Annapurna Sewa";
 
 /** Digits-only, no "+", for wa.me links. */
-export const WHATSAPP_NUMBER = "9779802398981";
+export const WHATSAPP_NUMBER = "9779861208179";
 /** E.164 format, for tel: links and JSON-LD telephone. */
 export const PHONE_E164 = "+9779802398981";
 export const PHONE_DISPLAY = "+977 980-2398981";
