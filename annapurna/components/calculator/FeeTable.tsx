@@ -88,6 +88,10 @@ export function FeeTable({ lang }: { lang: Lang }) {
             <li>
               <span className="font-semibold text-dark">{t.splitOurs}:</span>{" "}
               {fill(t.splitOursLine, OUR_FEE_VALUES)}
+              <span className="block text-xs text-dark/65">{fill(t.splitOursParts, OUR_FEE_VALUES)}</span>
+            </li>
+            <li>
+              <span className="font-semibold text-dark">{t.splitOnline}:</span> {formatNpr(OUR_FEE_VALUES.online)}
             </li>
             <li>{t.splitNote}</li>
           </ul>

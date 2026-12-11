@@ -1,6 +1,8 @@
 // Work permit renewal fees, read from content/fees.json, in NPR. Each total is
 // what the government system takes (insurance by age, welfare fund, social
-// security fund) plus our fee. The build fails if a total does not add up.
+// security fund), the online payment fee and our fee. Our fee is the
+// facilitation fee (capped by the government) plus documentation and
+// counselling. The build fails if a total does not add up.
 
 import { z } from "zod";
 import feesJson from "@/content/fees.json";
@@ -11,9 +13,11 @@ const age = z.object({ years: z.number().int().min(0), months: z.number().int().
 const FeesSchema = z
   .object({
     government: z.object({ welfareFund: amount, socialSecurity: amount }),
+    onlinePaymentFee: amount,
     ourFee: z.object({ sameCompany: amount, changedCompany: amount }),
-  groups: z
-    .array(
+    facilitationFee: amount,
+    groups: z
+      .array(
       z.object({
         id: z.string().min(1),
         label: z.object({ ne: z.string().min(1), en: z.string().min(1) }),
@@ -30,8 +34,11 @@ const FeesSchema = z
     for (const group of fees.groups) {
       const government = group.insurance + fees.government.welfareFund + fees.government.socialSecurity;
       for (const kind of ["sameCompany", "changedCompany"] as const) {
-        if (government + fees.ourFee[kind] !== group[kind]) {
-          ctx.addIssue({ code: "custom", message: `${group.id}.${kind} is not government + our fee` });
+        if (government + fees.onlinePaymentFee + fees.ourFee[kind] !== group[kind]) {
+          ctx.addIssue({ code: "custom", message: `${group.id}.${kind} is not government + online payment + our fee` });
+        }
+        if (fees.facilitationFee > fees.ourFee[kind]) {
+          ctx.addIssue({ code: "custom", message: `facilitationFee is more than ourFee.${kind}` });
         }
       }
     }
@@ -49,8 +56,31 @@ export function governmentTotal(group: FeeGroup): number {
   return group.insurance + GOVERNMENT.welfareFund + GOVERNMENT.socialSecurity;
 }
 
-/** Values for the `feeIncluded` sentence. */
-export const OUR_FEE_VALUES = { from: OUR_FEE.sameCompany, to: OUR_FEE.changedCompany };
+export const ONLINE_PAYMENT_FEE = FEES.onlinePaymentFee;
+export const FACILITATION_FEE = FEES.facilitationFee;
+
+export type Company = "sameCompany" | "changedCompany";
+
+/** How one total splits up. The parts always add up to `total`. */
+export function feeBreakdown(group: FeeGroup, company: Company) {
+  const ours = OUR_FEE[company];
+  return {
+    total: group[company],
+    government: governmentTotal(group),
+    online: ONLINE_PAYMENT_FEE,
+    ours,
+    facilitation: FACILITATION_FEE,
+    documentation: ours - FACILITATION_FEE,
+  };
+}
+
+/** Values for the fee sentences: our fee, and its parts. */
+export const OUR_FEE_VALUES = {
+  from: OUR_FEE.sameCompany,
+  to: OUR_FEE.changedCompany,
+  facilitation: FACILITATION_FEE,
+  online: ONLINE_PAYMENT_FEE,
+};
 
 const toMonths = (value: { years: number; months: number }) => value.years * 12 + value.months;
 

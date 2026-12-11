@@ -60,8 +60,8 @@ export const RETURN_POLICY: {
       tone: "success",
       badge: { ne: "हाम्रो गल्ती भएमा", en: "Our mistake" },
       text: {
-        ne: "सेवा दिँदा हाम्रो टिमबाट कुनै गल्ती भएमा सेवा सहजीकरण शुल्क पूरै फिर्ता गर्छौं।",
-        en: "If our team makes an error while providing a service, we refund the full service facilitation fee.",
+        ne: "सेवा दिँदा हाम्रो टिमबाट कुनै गल्ती भएमा हाम्रो शुल्क (सहजीकरण, डकुमेन्टेसन र परामर्श) पूरै फिर्ता गर्छौं।",
+        en: "If our team makes an error while providing a service, we refund our full fee (facilitation, documentation and counselling).",
       },
     },
     {

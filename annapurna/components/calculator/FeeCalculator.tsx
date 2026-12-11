@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button, Dialog, DialogTrigger, Heading, Modal } from "react-aria-components";
 import { Calculator, X } from "lucide-react";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
-import { ageInMonths, FEE_GROUPS, findFeeGroup, formatNpr, OUR_FEE_VALUES, type FeeGroup } from "@/lib/fees";
+import { ageInMonths, FEE_GROUPS, feeBreakdown, findFeeGroup, formatNpr, OUR_FEE_VALUES, type FeeGroup } from "@/lib/fees";
 import { cn } from "@/lib/cn";
 import { fill } from "@/lib/i18n";
 import { useLang } from "@/components/ui/LangProvider";
@@ -14,8 +14,8 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 function FeeResult({ group, showLabel }: { group: FeeGroup; showLabel: boolean }) {
   const { lang, t } = useLang();
   const rows = [
-    { title: t.calcSame, hint: t.calcSameHint, amount: group.sameCompany },
-    { title: t.calcChanged, hint: t.calcChangedHint, amount: group.changedCompany },
+    { title: t.calcSame, hint: t.calcSameHint, fee: feeBreakdown(group, "sameCompany") },
+    { title: t.calcChanged, hint: t.calcChangedHint, fee: feeBreakdown(group, "changedCompany") },
   ];
 
   return (
@@ -27,8 +27,12 @@ function FeeResult({ group, showLabel }: { group: FeeGroup; showLabel: boolean }
             <dt>
               <span className="block text-sm font-semibold text-dark">{row.title}</span>
               <span className="block text-xs text-muted">{row.hint}</span>
+              <span className="mt-0.5 block text-xs text-dark/70">
+                {t.splitGovernment} {formatNpr(row.fee.government)} + {t.splitOurs} {formatNpr(row.fee.ours)} +{" "}
+                {t.splitOnline} {formatNpr(row.fee.online)}
+              </span>
             </dt>
-            <dd className="shrink-0 text-lg font-bold text-emerald-700">{formatNpr(row.amount)}</dd>
+            <dd className="shrink-0 text-lg font-bold text-emerald-700">{formatNpr(row.fee.total)}</dd>
           </div>
         ))}
       </dl>
