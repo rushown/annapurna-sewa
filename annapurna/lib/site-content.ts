@@ -8,7 +8,7 @@ import flightJson from "@/content/faq/flight.json";
 import permitJson from "@/content/faq/permit.json";
 import flightTicketJson from "@/content/services/flight-ticket.json";
 import workPermitJson from "@/content/services/work-permit.json";
-import { FEE_GROUPS, formatNpr, SERVICE_CHARGE } from "./fees";
+import { FEE_GROUPS, formatNpr, OUR_FEE_VALUES } from "./fees";
 import { fill, getDictionary, type Lang } from "./i18n";
 
 const text = z.object({ ne: z.string().min(1), en: z.string().min(1) });
@@ -53,7 +53,7 @@ function feeLines(lang: Lang): string {
 export function getFaq(name: keyof typeof FAQ_FILES, lang: Lang): FaqEntry[] {
   const values = {
     fees: feeLines(lang),
-    feeIncluded: fill(getDictionary(lang).feeIncluded, SERVICE_CHARGE),
+    feeIncluded: fill(getDictionary(lang).feeIncluded, OUR_FEE_VALUES),
     sameCompany: PROCESSING_TIME.sameCompany[lang],
     changedCompanyOrNew: PROCESSING_TIME.changedCompanyOrNew[lang],
   };

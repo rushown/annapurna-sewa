@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ageInMonths, FEE_GROUPS, findFeeGroup, formatNpr } from "./fees";
+import { ageInMonths, FEE_GROUPS, findFeeGroup, formatNpr, governmentTotal, OUR_FEE } from "./fees";
 
 const at = (years: number, months = 0) => findFeeGroup(years * 12 + months)?.sameCompany;
 
@@ -10,6 +10,11 @@ describe("fees", () => {
       [9507, 9657],
       [14039, 14189],
     ]);
+  });
+
+  it("splits each total into the government amount and our fee", () => {
+    expect(FEE_GROUPS.map(governmentTotal)).toEqual([7819, 9042, 13574]);
+    expect(OUR_FEE).toEqual({ sameCompany: 465, changedCompany: 615 });
   });
 
   it("changes group after 35 years 4 months and 50 years 4 months", () => {

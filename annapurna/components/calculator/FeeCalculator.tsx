@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button, Dialog, DialogTrigger, Heading, Modal } from "react-aria-components";
 import { Calculator, X } from "lucide-react";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
-import { ageInMonths, FEE_GROUPS, findFeeGroup, formatNpr, SERVICE_CHARGE, type FeeGroup } from "@/lib/fees";
+import { ageInMonths, FEE_GROUPS, findFeeGroup, formatNpr, OUR_FEE_VALUES, type FeeGroup } from "@/lib/fees";
 import { cn } from "@/lib/cn";
 import { fill } from "@/lib/i18n";
 import { useLang } from "@/components/ui/LangProvider";
@@ -136,7 +136,7 @@ export function FeeCalculator() {
                 {group && <FeeResult group={group} showLabel={mode === "date"} />}
                 {group && (
                   <p className="text-xs leading-relaxed text-muted">
-                    {fill(t.feeIncluded, { from: SERVICE_CHARGE.from, to: SERVICE_CHARGE.to })}
+                    {fill(t.feeIncluded, OUR_FEE_VALUES)}
                   </p>
                 )}
                 {(group || isOutOfRange) && (

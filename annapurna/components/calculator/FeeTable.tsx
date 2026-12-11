@@ -1,5 +1,5 @@
 import { TriangleAlert } from "lucide-react";
-import { FEE_GROUPS, formatNpr, SERVICE_CHARGE } from "@/lib/fees";
+import { FEE_GROUPS, formatNpr, GOVERNMENT, governmentTotal, OUR_FEE_VALUES } from "@/lib/fees";
 import { fill, getDictionary, type Lang } from "@/lib/i18n";
 
 export function FeeTable({ lang }: { lang: Lang }) {
@@ -43,9 +43,55 @@ export function FeeTable({ lang }: { lang: Lang }) {
         </table>
 
         <ul className="mt-4 list-disc space-y-1 pl-5 text-sm leading-relaxed text-dark/80">
-          <li>{fill(t.feeIncluded, { from: SERVICE_CHARGE.from, to: SERVICE_CHARGE.to })}</li>
+          <li>{fill(t.feeIncluded, OUR_FEE_VALUES)}</li>
           <li>{t.feeChangedMeaning}</li>
         </ul>
+
+        <div className="mt-6 rounded-lg border border-black/10 p-4 sm:p-5">
+          <h3 className="text-base font-bold text-dark">{t.splitTitle}</h3>
+          <p className="mt-1 text-sm leading-relaxed text-dark/80">{t.splitIntro}</p>
+          <table className="mt-3 w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-black/15 align-bottom text-xs text-muted">
+                <th scope="col" className="py-2 pr-3 font-semibold">
+                  {t.feeAge}
+                </th>
+                <th scope="col" className="px-2 py-2 text-right font-semibold">
+                  {t.splitInsurance}
+                </th>
+                <th scope="col" className="py-2 pl-2 text-right font-semibold">
+                  {t.splitGovernment}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {FEE_GROUPS.map((group) => (
+                <tr key={group.id} className="border-b border-black/8">
+                  <th scope="row" className="py-2.5 pr-3 font-medium text-dark">
+                    {group.label[lang]}
+                  </th>
+                  <td className="px-2 py-2.5 text-right whitespace-nowrap text-dark">{formatNpr(group.insurance)}</td>
+                  <td className="py-2.5 pl-2 text-right font-semibold whitespace-nowrap text-dark">
+                    {formatNpr(governmentTotal(group))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-dark/80">
+            <li>
+              {fill(t.splitSameForAll, {
+                welfare: GOVERNMENT.welfareFund.toLocaleString("en-IN"),
+                ssf: GOVERNMENT.socialSecurity.toLocaleString("en-IN"),
+              })}
+            </li>
+            <li>
+              <span className="font-semibold text-dark">{t.splitOurs}:</span>{" "}
+              {fill(t.splitOursLine, OUR_FEE_VALUES)}
+            </li>
+            <li>{t.splitNote}</li>
+          </ul>
+        </div>
 
         {/* Red is kept for money matters only, so that it still stands out. */}
         <div className="mt-6 rounded-lg border border-secondary/30 bg-secondary/5 p-4 sm:p-5">

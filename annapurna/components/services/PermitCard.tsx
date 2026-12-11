@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Clock, FileText } from "lucide-react";
-import { FEE_GROUPS, formatNpr } from "@/lib/fees";
+import { FEE_GROUPS, formatNpr, governmentTotal, OUR_FEE } from "@/lib/fees";
 import { PROCESSING_TIME, SERVICES } from "@/lib/site-content";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { ChoiceButton } from "@/components/ui/ChoiceButton";
@@ -33,6 +33,8 @@ export function PermitCard() {
           age: group.label[lang],
           company: company === "same" ? t.calcSame : t.calcChanged,
           amount: formatNpr(company === "same" ? group.sameCompany : group.changedCompany),
+          government: formatNpr(governmentTotal(group)),
+          ours: formatNpr(company === "same" ? OUR_FEE.sameCompany : OUR_FEE.changedCompany),
           time: (company === "same" ? PROCESSING_TIME.sameCompany : PROCESSING_TIME.changedCompanyOrNew)[lang],
         }
       : null;
@@ -91,6 +93,9 @@ export function PermitCard() {
           <>
             <p className="text-sm text-dark/80">{t.permitTotal}</p>
             <p className="text-3xl font-bold text-emerald-700">{result.amount}</p>
+            <p className="mt-1 text-sm text-dark/80">
+              {t.splitGovernment} {result.government} + {t.splitOurs} {result.ours}
+            </p>
             <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-dark">
               <Clock className="size-4 shrink-0 text-primary" aria-hidden="true" />
               {t.permitTime}: {result.time}
