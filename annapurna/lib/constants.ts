@@ -16,19 +16,21 @@ export const PHONE_DISPLAY = "+977 986-1208179";
 export const EMAIL = "meroaspl@gmail.com";
 
 export const ADDRESS = {
-  streetAddress: "Baluwatar",
+  streetAddress: "Near Sajha Sabal Media, Baluwatar",
   addressLocality: "Kathmandu",
   addressRegion: "Bagmati Pradesh",
   postalCode: "44600",
   addressCountry: "NP",
 };
 export const ADDRESS_DISPLAY = {
-  ne: "बालुवाटार, काठमाडौँ, नेपाल",
-  en: "Baluwatar, Kathmandu, Nepal",
+  ne: "बालुवाटार, काठमाडौँ, नेपाल (साझा सवाल मिडिया नजिक)",
+  en: "Baluwatar, Kathmandu, Nepal (near Sajha Sabal Media)",
 };
-export const MAPS_URL = "https://www.google.com/maps?q=Baluwatar,+Kathmandu,+Nepal";
+/** Opens the Sajha Sabal Media pin, the landmark next to the office. */
+export const MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Sajha+Sabal+Media+Pvt+Ltd+Baluwatar&query_place_id=ChIJK00UbFMY6zkRQ_3zf2tdgpU";
 
-export const GEO = { latitude: 27.7172, longitude: 85.324 };
+export const GEO = { latitude: 27.730336, longitude: 85.3305464 };
 
 export const OPENING_HOURS = {
   days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const,
