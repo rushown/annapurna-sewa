@@ -28,7 +28,7 @@ export function Footer({ lang }: { lang: Lang }) {
             className="mt-4 flex items-center gap-2 text-sm text-white/80 hover:text-white"
           >
             <MapPin className="size-4 shrink-0" aria-hidden="true" />
-            {ADDRESS_DISPLAY}
+            {ADDRESS_DISPLAY[lang]}
           </a>
           <a href={MAILTO_LINK} className="mt-2 flex items-center gap-2 text-sm text-white/80 hover:text-white">
             <Mail className="size-4 shrink-0" aria-hidden="true" />

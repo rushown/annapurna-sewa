@@ -10,20 +10,23 @@ export const BUSINESS_NAME = "Annapurna Sewa";
 /** Digits-only, no "+", for wa.me links. */
 export const WHATSAPP_NUMBER = "9779861208179";
 /** E.164 format, for tel: links and JSON-LD telephone. */
-export const PHONE_E164 = "+9779802398981";
-export const PHONE_DISPLAY = "+977 980-2398981";
+export const PHONE_E164 = "+9779861208179";
+export const PHONE_DISPLAY = "+977 986-1208179";
 
 export const EMAIL = "meroaspl@gmail.com";
 
 export const ADDRESS = {
-  streetAddress: "Shivapuri School",
+  streetAddress: "Baluwatar",
   addressLocality: "Kathmandu",
   addressRegion: "Bagmati Pradesh",
   postalCode: "44600",
   addressCountry: "NP",
 };
-export const ADDRESS_DISPLAY = "Shivapuri School, Kathmandu, Nepal";
-export const MAPS_URL = "https://www.google.com/maps?q=Shivapuri+School,+Kathmandu,+Nepal";
+export const ADDRESS_DISPLAY = {
+  ne: "बालुवाटार, काठमाडौँ, नेपाल",
+  en: "Baluwatar, Kathmandu, Nepal",
+};
+export const MAPS_URL = "https://www.google.com/maps?q=Baluwatar,+Kathmandu,+Nepal";
 
 export const GEO = { latitude: 27.7172, longitude: 85.324 };
 
