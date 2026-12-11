@@ -8,6 +8,7 @@ import {
   PHONE_DISPLAY,
   PHONE_E164,
   SITE_URL,
+  TIKTOK_URL,
   WHATSAPP_NUMBER,
 } from "./constants";
 import { getDictionary, PATHS, type Lang } from "./i18n";
@@ -101,13 +102,13 @@ export function buildJsonLd(lang: Lang) {
             "@type": "Service",
             name: "International Flight Ticket Booking",
             description:
-              "Book cheap international flight tickets from Kathmandu (KTM) to Dubai, Doha, Kuala Lumpur, Riyadh and worldwide destinations at best price.",
+              "Help with booking international flight tickets from Kathmandu (KTM) to Dubai, Doha, Kuala Lumpur, Riyadh and other destinations.",
             areaServed: "Worldwide",
           },
         },
       ],
     },
-    sameAs: [`https://wa.me/${WHATSAPP_NUMBER}`],
+    sameAs: [`https://wa.me/${WHATSAPP_NUMBER}`, TIKTOK_URL],
   };
 
   const faqPage = {

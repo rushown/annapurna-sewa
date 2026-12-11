@@ -1,6 +1,6 @@
 "use client";
 
-import { Award, Globe, Heart, Users } from "lucide-react";
+import { Award, Download, Globe, Users } from "lucide-react";
 import { STATS } from "@/lib/content";
 import { useLang } from "@/components/ui/LangProvider";
 import { useCountUp } from "./useCountUp";
@@ -9,12 +9,16 @@ const ICONS = {
   "globe-americas": Globe,
   users: Users,
   award: Award,
-  heart: Heart,
+  download: Download,
 } as const;
 
 function StatItem({ stat }: { stat: (typeof STATS)[number] }) {
-  const { ref, display } = useCountUp<HTMLDivElement>(stat.value, { suffix: stat.suffix });
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const { ref, display } = useCountUp<HTMLDivElement>(stat.value, {
+    suffix: stat.suffix,
+    // Nepali readers count in lakhs: 10,00,000.
+    locale: lang === "ne" ? "en-IN" : "en-US",
+  });
   const Icon = ICONS[stat.icon];
 
   return (

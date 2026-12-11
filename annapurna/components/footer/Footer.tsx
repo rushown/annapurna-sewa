@@ -6,6 +6,7 @@ import {
   MAPS_URL,
   PHONE_DISPLAY,
   PHONE_E164,
+  TIKTOK_URL,
   WHATSAPP_NUMBER,
 } from "@/lib/constants";
 import { getDictionary, type Lang } from "@/lib/i18n";
@@ -56,6 +57,14 @@ export function Footer({ lang }: { lang: Lang }) {
           >
             <WhatsAppIcon className="size-4" />
             {t.footerWhatsApp}
+          </a>
+          <a
+            href={TIKTOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-white/80 underline underline-offset-4 hover:text-white"
+          >
+            {t.footerTikTok}
           </a>
           <p className="text-sm text-white/60">{t.footerResponse}</p>
         </div>

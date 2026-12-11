@@ -2,7 +2,7 @@
   "id": "flight-ticket",
   "icon": "plane",
   "title": { "ne": "हवाई टिकट बुकिङ", "en": "Flight Ticket Booking" },
-  "subtitle": { "ne": "विमान टिकट · Best Price Guarantee", "en": "Air tickets · Best Price Guarantee" },
+  "subtitle": { "ne": "टिकट लिनुअघि मूल्य तुलना गरौँ", "en": "Compare prices before you buy" },
   "features": {
     "ne": ["उत्कृष्ट सेवा", "विश्वसनीय अनुभव", "सस्तो टिकट, खुशी यात्रा"],
     "en": ["Excellent service", "Dependable experience", "Cheap tickets, happy travels"]

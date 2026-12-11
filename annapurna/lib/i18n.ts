@@ -45,9 +45,9 @@ const ne = {
   timeNote: "सरकारी प्रणाली नियमित चलेको अवस्थामा। प्रणाली डाउन वा ढिलो भए बढी समय लाग्न सक्छ।",
 
   statCountries: "देशमा सेवा",
-  statPeople: "जनाले भ्रमण गरेको",
+  statAppDownloads: "हामी आबद्ध वैदेशिक रोजगार एपको डाउनलोड",
   statYears: "वर्षको अनुभव",
-  statSatisfaction: "ग्राहक सन्तुष्टि",
+  statTikTok: "TikTok फलोअर",
 
   teamLabel: "हाम्रो टिम",
   teamTitle: "अन्नपूर्ण सेवाका सदस्यहरू",
@@ -60,6 +60,7 @@ const ne = {
 
   footerTagline: "व्यावसायिक सेवा • भरपर्दो र विश्वसनीय",
   footerHours: "आइतबार–शुक्रबार, बिहान ९ – साँझ ६ बजे",
+  footerTikTok: "TikTok मा हेर्नुहोस्",
   footerWhatsApp: "WhatsApp मा सम्पर्क गर्नुहोस्",
   footerResponse: "छिटो जवाफ • व्यावसायिक सेवा",
   rights: "सर्वाधिकार सुरक्षित।",
@@ -151,9 +152,9 @@ const en: Dictionary = {
   timeNote: "When the government system is running normally. It can take longer if the system is down or slow.",
 
   statCountries: "Countries Served",
-  statPeople: "People Visited",
+  statAppDownloads: "Downloads of our partner app, Baideshik Rojgar",
   statYears: "Years Experience",
-  statSatisfaction: "Client Satisfaction",
+  statTikTok: "TikTok followers",
 
   teamLabel: "Our Team",
   teamTitle: "Meet the people behind Annapurna Sewa",
@@ -166,6 +167,7 @@ const en: Dictionary = {
 
   footerTagline: "Professional Business Services • Reliable & Trustworthy",
   footerHours: "Sunday–Friday, 9 AM – 6 PM",
+  footerTikTok: "Follow us on TikTok",
   footerWhatsApp: "Contact us on WhatsApp",
   footerResponse: "Quick Response • Professional Service",
   rights: "All rights reserved.",

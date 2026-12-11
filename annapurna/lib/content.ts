@@ -2,11 +2,13 @@
 
 import type { Localized } from "./i18n";
 
+// Only figures that a visitor can check. App downloads: Google Play listing of
+// Baideshik Rojgar. TikTok: followers of TIKTOK_URL. Both seen December 2026.
 export const STATS = [
   { icon: "globe-americas", value: 17, suffix: "", label: "statCountries" },
-  { icon: "users", value: 100000, suffix: "+", label: "statPeople" },
+  { icon: "download", value: 1000000, suffix: "+", label: "statAppDownloads" },
   { icon: "award", value: 2, suffix: "+", label: "statYears" },
-  { icon: "heart", value: 98, suffix: "%", label: "statSatisfaction" },
+  { icon: "users", value: 19000, suffix: "+", label: "statTikTok" },
 ] as const;
 
 export const TEAM = [
