@@ -11,17 +11,26 @@ const list = z.array(text);
 const Schema = z.object({
   police: z.object({ common: list.min(1), married: list, unmarried: list }),
   passport: z.object({ common: list.min(1), new: list, renewal: list }),
+  newShram: z.object({ firstTime: list.min(1), changedCountry: list.min(1) }),
 });
 
 const DOCS = Schema.parse(json);
 
 export type PoliceChoice = "married" | "unmarried";
 export type PassportChoice = "new" | "renewal";
+export type NewShramChoice = "firstTime" | "changedCountry";
 
 export function policeDocuments(choice: PoliceChoice, lang: Lang): string[] {
   return [...DOCS.police.common, ...DOCS.police[choice]].map(
     (item) => item[lang],
   );
+}
+
+export function newShramDocuments(
+  choice: NewShramChoice,
+  lang: Lang,
+): string[] {
+  return DOCS.newShram[choice].map((item) => item[lang]);
 }
 
 export function passportDocuments(

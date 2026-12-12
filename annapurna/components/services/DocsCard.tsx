@@ -14,10 +14,14 @@ interface DocsCardProps<T extends string> {
   title: string;
   subtitle: string;
   legend: string;
+  /** Label for the choice in the WhatsApp message, in the customer's voice. */
+  messageLabel: string;
   options: { id: T; label: string }[];
   documents: (choice: T) => string[];
   /** Small text under the document list. */
   note?: string;
+  /** A highlighted line above the documents, for the chosen option. */
+  before?: (choice: T) => string | undefined;
   message: string;
   button: string;
   /** Small text at the bottom, such as how to do it yourself. */
@@ -39,7 +43,7 @@ export function DocsCard<T extends string>(props: DocsCardProps<T>) {
       [
         props.message,
         "",
-        `• ${props.legend}: ${chosen.label}`,
+        `• ${props.messageLabel}: ${chosen.label}`,
         "",
         t.kycMessageEnd,
       ].join("\n"),
@@ -75,6 +79,11 @@ export function DocsCard<T extends string>(props: DocsCardProps<T>) {
       <div aria-live="polite" className="my-4 rounded-xl bg-primary/5 p-4">
         {choice ? (
           <>
+            {props.before?.(choice) && (
+              <p className="mb-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm leading-relaxed text-dark">
+                {props.before(choice)}
+              </p>
+            )}
             <p className="text-sm font-bold text-dark">{t.kycDocsTitle}</p>
             <ul className="mt-2 space-y-1.5 text-sm text-dark">
               {props.documents(choice).map((item) => (

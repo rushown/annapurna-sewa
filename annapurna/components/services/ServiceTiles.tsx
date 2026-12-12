@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BadgeCheck,
   BookUser,
+  Briefcase,
   FileText,
   Plane,
   ShieldCheck,
@@ -12,7 +13,7 @@ import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
 interface Tile {
-  page: "shram" | "ticket" | "ssf" | "police" | "passport";
+  page: "shram" | "newShram" | "ticket" | "ssf" | "police" | "passport";
   Icon: LucideIcon;
   title: string;
   text: string;
@@ -32,6 +33,16 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       tone: {
         badge: "from-blue-500 to-blue-700",
         card: "border-blue-200 bg-blue-50/80 hover:border-blue-400",
+      },
+    },
+    {
+      page: "newShram",
+      Icon: Briefcase,
+      title: t.tileNewShramTitle,
+      text: t.tileNewShramText,
+      tone: {
+        badge: "from-sky-500 to-sky-700",
+        card: "border-sky-200 bg-sky-50/80 hover:border-sky-400",
       },
     },
     {

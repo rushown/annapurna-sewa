@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { CheckCircle2, Clock, FileText } from "lucide-react";
+import { PATHS } from "@/lib/i18n";
 import { FEE_GROUPS, feeBreakdown, formatNpr } from "@/lib/fees";
 import { FeeBreakdown } from "@/components/calculator/FeeBreakdown";
 import {
@@ -9,7 +11,6 @@ import {
   PROCESSING_TIME,
   SERVICES,
 } from "@/lib/site-content";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { ChoiceButton } from "@/components/ui/ChoiceButton";
 import { useLang } from "@/components/ui/LangProvider";
 import { useSendWhatsApp } from "@/components/ui/useSendWhatsApp";
@@ -167,14 +168,12 @@ export function PermitCard() {
           <WhatsAppIcon className="size-5 shrink-0" />
           {service.button[lang]}
         </button>
-        <a
-          href={buildWhatsAppUrl(t.newApprovalMessage)}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href={PATHS.newShram[lang]}
           className="mt-3 block py-1 text-center text-sm font-semibold text-primary-dark underline"
         >
           {t.newApproval}
-        </a>
+        </Link>
       </div>
     </ServiceCardShell>
   );

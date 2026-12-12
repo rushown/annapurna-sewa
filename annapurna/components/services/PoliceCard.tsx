@@ -20,7 +20,8 @@ export function PoliceCard() {
       Icon={BadgeCheck}
       title={t.policeTitle}
       subtitle={t.policeSubtitle}
-      legend={t.kycMessageStatus}
+      legend={t.kycStatus}
+      messageLabel={t.kycMessageStatus}
       options={options}
       documents={(choice) => policeDocuments(choice, lang)}
       note={t.kycMatch}

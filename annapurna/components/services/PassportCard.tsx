@@ -24,6 +24,7 @@ export function PassportCard() {
       title={t.passportTitle}
       subtitle={t.passportSubtitle}
       legend={t.passportKind}
+      messageLabel={t.passportMessageKind}
       options={options}
       documents={(choice) => passportDocuments(choice, lang)}
       note={t.kycMatch}

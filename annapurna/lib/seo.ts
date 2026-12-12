@@ -18,21 +18,31 @@ import { getFaq, PROCESSING_TIME } from "./site-content";
 
 const HOME_META = {
   ne: {
-    title: "श्रम स्वीकृति नवीकरण र हवाई टिकट | Work Permit Renewal Nepal – Annapurna Sewa",
+    title:
+      "श्रम स्वीकृति नवीकरण र हवाई टिकट | Work Permit Renewal Nepal – Annapurna Sewa",
     description: `श्रम स्वीकृति नवीकरण सहजीकरण: कम्पनी उही भए सामान्यतया ${PROCESSING_TIME.sameCompany.ne}, कम्पनी परिवर्तन वा नयाँ श्रम भए ${PROCESSING_TIME.changedCompanyOrNew.ne}। दुबई, दोहा र क्वालालम्पुरको हवाई टिकट पनि। फोन: ${PHONE_DISPLAY}`,
   },
   en: {
-    title: "Work Permit Renewal & Flight Tickets Nepal | Annapurna Sewa Kathmandu",
+    title:
+      "Work Permit Renewal & Flight Tickets Nepal | Annapurna Sewa Kathmandu",
     description: `Nepal work permit (Shram Swikriti) renewal help: usually ${PROCESSING_TIME.sameCompany.en} for the same company, ${PROCESSING_TIME.changedCompanyOrNew.en} for a company change. Flight tickets to Dubai, Doha & Kuala Lumpur. Call: ${PHONE_DISPLAY}`,
   },
 } as const;
 
-function pageMetadata(lang: Lang, page: keyof typeof PATHS, title: string, description: string): Metadata {
+function pageMetadata(
+  lang: Lang,
+  page: keyof typeof PATHS,
+  title: string,
+  description: string,
+): Metadata {
   const url = PATHS[page][lang];
   return {
     title,
     description,
-    alternates: { canonical: url, languages: { ...PATHS[page], "x-default": PATHS[page].ne } },
+    alternates: {
+      canonical: url,
+      languages: { ...PATHS[page], "x-default": PATHS[page].ne },
+    },
     openGraph: {
       title,
       description,
@@ -40,27 +50,43 @@ function pageMetadata(lang: Lang, page: keyof typeof PATHS, title: string, descr
       url,
       siteName: BUSINESS_NAME,
       locale: lang === "ne" ? "ne_NP" : "en_US",
-      images: [{ url: "/logo.jpg", width: 200, height: 200, alt: BUSINESS_NAME }],
+      images: [
+        { url: "/logo.jpg", width: 200, height: 200, alt: BUSINESS_NAME },
+      ],
     },
     twitter: { card: "summary", title, description, images: ["/logo.jpg"] },
   };
 }
 
 export function homeMetadata(lang: Lang): Metadata {
-  return pageMetadata(lang, "home", HOME_META[lang].title, HOME_META[lang].description);
+  return pageMetadata(
+    lang,
+    "home",
+    HOME_META[lang].title,
+    HOME_META[lang].description,
+  );
 }
 
 export function noticesMetadata(lang: Lang): Metadata {
   const t = getDictionary(lang);
-  return pageMetadata(lang, "notices", `${t.noticesTitle} | ${t.businessName}`, t.noticesIntro);
+  return pageMetadata(
+    lang,
+    "notices",
+    `${t.noticesTitle} | ${t.businessName}`,
+    t.noticesIntro,
+  );
 }
 
-export function servicePageMetadata(lang: Lang, page: "shram" | "ticket" | "ssf" | "police" | "passport"): Metadata {
+export function servicePageMetadata(
+  lang: Lang,
+  page: "shram" | "newShram" | "ticket" | "ssf" | "police" | "passport",
+): Metadata {
   const t = getDictionary(lang);
   const text = {
     shram: [t.shramPageTitle, t.shramPageIntro],
     ticket: [t.ticketPageTitle, t.ticketPageIntro],
     ssf: [t.ssfTitle, t.ssfPageIntro],
+    newShram: [t.newShramTitle, t.newShramPageIntro],
     police: [t.policeTitle, t.policePageIntro],
     passport: [t.passportTitle, t.passportPageIntro],
   }[page];
@@ -75,7 +101,11 @@ export function buildJsonLd(lang: Lang) {
     url: SITE_URL,
     image: `${SITE_URL}/logo.jpg`,
     logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.jpg` },
-    identifier: { "@type": "PropertyValue", name: "Company registration number", value: REGISTRATION_NUMBER },
+    identifier: {
+      "@type": "PropertyValue",
+      name: "Company registration number",
+      value: REGISTRATION_NUMBER,
+    },
     telephone: PHONE_E164,
     email: EMAIL,
     address: { "@type": "PostalAddress", ...ADDRESS },
@@ -128,11 +158,13 @@ export function buildJsonLd(lang: Lang) {
 
   const faqPage = {
     "@type": "FAQPage",
-    mainEntity: [...getFaq("permit", lang), ...getFaq("flight", lang)].map((entry) => ({
-      "@type": "Question",
-      name: entry.question,
-      acceptedAnswer: { "@type": "Answer", text: entry.answer },
-    })),
+    mainEntity: [...getFaq("permit", lang), ...getFaq("flight", lang)].map(
+      (entry) => ({
+        "@type": "Question",
+        name: entry.question,
+        acceptedAnswer: { "@type": "Answer", text: entry.answer },
+      }),
+    ),
   };
 
   const website = {

@@ -9,6 +9,7 @@ export const PATHS = {
   home: { ne: "/", en: "/en" },
   notices: { ne: "/suchana", en: "/en/suchana" },
   shram: { ne: "/shram", en: "/en/shram" },
+  newShram: { ne: "/naya-shram", en: "/en/naya-shram" },
   ticket: { ne: "/ticket", en: "/en/ticket" },
   ssf: { ne: "/ssf", en: "/en/ssf" },
   police: { ne: "/police", en: "/en/police" },
@@ -29,7 +30,8 @@ const ne = {
   open: "हेर्नुहोस्",
   allNotices: "सबै सूचना हेर्नुहोस्",
   noticesTitle: "सूचनाहरू",
-  noticesIntro: "श्रम स्वीकृति, टिकट र हाम्रा सेवासम्बन्धी सूचनाहरू। नयाँ सूचना सबैभन्दा माथि छ।",
+  noticesIntro:
+    "श्रम स्वीकृति, टिकट र हाम्रा सेवासम्बन्धी सूचनाहरू। नयाँ सूचना सबैभन्दा माथि छ।",
   noNotices: "अहिले कुनै सूचना छैन।",
   backHome: "मुख्य पेजमा फर्कनुहोस्",
 
@@ -38,7 +40,8 @@ const ne = {
   promiseFees: "शुल्क पहिल्यै हेर्नुहोस्",
 
   heroTitle: "वैदेशिक रोजगार एपसँग आबद्ध संस्था",
-  partnerNote: "वैदेशिक रोजगार एप साझा सवाल मिडियाद्वारा सञ्चालित निजी एप हो। यो र अन्नपूर्ण सेवा सरकारी निकाय होइनन्।",
+  partnerNote:
+    "वैदेशिक रोजगार एप साझा सवाल मिडियाद्वारा सञ्चालित निजी एप हो। यो र अन्नपूर्ण सेवा सरकारी निकाय होइनन्।",
   heroSubtitle: "व्यावसायिक सेवाका लागि तपाईंको भरपर्दो साथी",
   heroPre: "",
   heroService1: "श्रम नवीकरण सहजीकरण",
@@ -89,8 +92,10 @@ const ne = {
   calcSameHint: "पहिला श्रम गरेकै कम्पनी",
   calcChanged: "कम्पनी परिवर्तन",
   calcChangedHint: "फरक कम्पनी वा नाम परिवर्तन",
-  calcOutOfRange: "यो क्याल्कुलेटर १८ वर्षदेखि ६४ वर्षमुनिका लागि हो। जन्म मिति जाँच्नुहोस् वा WhatsApp मा सोध्नुहोस्।",
-  calcWhatsAppMessage: "नमस्कार सर, म श्रम स्वीकृति नवीकरणको शुल्क सम्बन्धमा सम्पर्क गरेको हुँ।",
+  calcOutOfRange:
+    "यो क्याल्कुलेटर १८ वर्षदेखि ६४ वर्षमुनिका लागि हो। जन्म मिति जाँच्नुहोस् वा WhatsApp मा सोध्नुहोस्।",
+  calcWhatsAppMessage:
+    "नमस्कार सर, म श्रम स्वीकृति नवीकरणको शुल्क सम्बन्धमा सम्पर्क गरेको हुँ।",
 
   feeTitle: "श्रम नवीकरणको कुल शुल्क",
   feeIntro: "तपाईंले तिर्ने जम्मा रकम, नेपाली रुपैयाँमा।",
@@ -100,20 +105,26 @@ const ne = {
   payStop: "पैसा पठाएपछि आफैँले काम रोके रु ४५० काटेर बाँकी फिर्ता हुन्छ।",
   payGovernment: "सरकारी प्रणालीमा तिरिसकेको रकम हामीले फिर्ता गर्न सक्दैनौँ।",
   payPolicy: "पूरा रिफन्ड नीति हेर्नुहोस्",
-  feeIncluded: "सबै शुल्क यसैमा समावेश छ, थप तिर्नु पर्दैन। यसमध्ये हाम्रो शुल्क रु {from} मात्र हो (कम्पनी परिवर्तन भए रु {to})। बाँकी सरकारी प्रणालीमा जाने रकम र रु {online} अनलाइन भुक्तानी शुल्क हो।",
+  feeIncluded:
+    "सबै शुल्क यसैमा समावेश छ, थप तिर्नु पर्दैन। यसमध्ये हाम्रो शुल्क रु {from} मात्र हो (कम्पनी परिवर्तन भए रु {to})। बाँकी सरकारी प्रणालीमा जाने रकम र रु {online} अनलाइन भुक्तानी शुल्क हो।",
   splitTitle: "तपाईंको पैसा कहाँ जान्छ?",
-  splitIntro: "बीमा, कल्याणकारी कोष र सामाजिक सुरक्षा कोषको रकम सरकारी प्रणालीमा जान्छ। बाँकी मात्र हाम्रो शुल्क हो।",
+  splitIntro:
+    "बीमा, कल्याणकारी कोष र सामाजिक सुरक्षा कोषको रकम सरकारी प्रणालीमा जान्छ। बाँकी मात्र हाम्रो शुल्क हो।",
   splitInsurance: "बीमा",
   splitWelfare: "कल्याणकारी कोष",
   splitSocialSecurity: "सामाजिक सुरक्षा कोष",
   splitGovernment: "सरकारी प्रणालीमा",
   splitOurs: "हाम्रो शुल्क",
   splitOursLine: "रु {from}, कम्पनी परिवर्तन भए रु {to}।",
-  splitOursParts: "सेवा सहजीकरण शुल्क रु {facilitation}, बाँकी डकुमेन्टेसन तथा परामर्श शुल्क।",
+  splitOursParts:
+    "सेवा सहजीकरण शुल्क रु {facilitation}, बाँकी डकुमेन्टेसन तथा परामर्श शुल्क।",
   splitOnline: "अनलाइन भुक्तानी शुल्क",
-  splitOnlineNote: "सरकारी रकम eSewa बाट तिर्दा लाग्ने शुल्क (कल्याणकारी कोष र सामाजिक सुरक्षा कोष)।",
-  splitPartsLine: "सहजीकरण रु {facilitation} · डकुमेन्टेसन तथा परामर्श रु {documentation}",
-  splitSameForAll: "कल्याणकारी कोष रु {welfare} र सामाजिक सुरक्षा कोष रु {ssf} सबै उमेरमा उही हो। उमेरअनुसार बीमा मात्र फरक हुन्छ।",
+  splitOnlineNote:
+    "सरकारी रकम eSewa बाट तिर्दा लाग्ने शुल्क (कल्याणकारी कोष र सामाजिक सुरक्षा कोष)।",
+  splitPartsLine:
+    "सहजीकरण रु {facilitation} · डकुमेन्टेसन तथा परामर्श रु {documentation}",
+  splitSameForAll:
+    "कल्याणकारी कोष रु {welfare} र सामाजिक सुरक्षा कोष रु {ssf} सबै उमेरमा उही हो। उमेरअनुसार बीमा मात्र फरक हुन्छ।",
   splitNote: "सरकारी रकम सरकारले बदलेमा हामी यहाँ पनि तुरुन्तै बदल्छौँ।",
   feeChangedMeaning:
     "“कम्पनी परिवर्तन” भन्नाले पहिला श्रम गरेको भन्दा फरक कम्पनी, वा कम्पनीको नाम परिवर्तन भएको अवस्था बुझिन्छ।",
@@ -128,8 +139,7 @@ const ne = {
   permitError: "पहिले उमेर र कम्पनी दुवै छान्नुहोस्।",
   permitMessage: "नमस्कार, म श्रम स्वीकृति नवीकरण गर्न चाहन्छु।",
   permitMessageEnd: "कृपया आवश्यक कागजात र अर्को चरण बताइदिनुहोस्।",
-  newApproval: "नयाँ श्रम गर्ने हो? WhatsApp मा सोध्नुहोस्",
-  newApprovalMessage: "नमस्कार, म नयाँ श्रम स्वीकृतिबारे बुझ्न चाहन्छु।",
+  newApproval: "नयाँ श्रम गर्ने हो? प्रक्रिया र कागजात हेर्नुहोस् →",
 
   bookFrom: "कहाँबाट",
   bookTo: "कहाँसम्म",
@@ -143,7 +153,8 @@ const ne = {
   bookTrip: "यात्राको प्रकार",
   bookOneWay: "एकतर्फी",
   bookRoundTrip: "दुईतर्फी",
-  bookNote: "भाडा र सेवा शुल्क टिकट काट्नुअघि नै बताउँछौँ। तपाईंले हुन्छ भनेपछि मात्र टिकट काट्छौँ।",
+  bookNote:
+    "भाडा र सेवा शुल्क टिकट काट्नुअघि नै बताउँछौँ। तपाईंले हुन्छ भनेपछि मात्र टिकट काट्छौँ।",
   bookFromError: "कहाँबाट जाने, छान्नुहोस्",
   bookToError: "कहाँसम्म जाने, छान्नुहोस्",
   bookSameError: "जाने र पुग्ने एयरपोर्ट एउटै हुन सक्दैन",
@@ -153,10 +164,12 @@ const ne = {
   bookMessageEnd: "कृपया भाडा र सेवा शुल्क बताइदिनुहोस्।",
   ssfTitle: "सामाजिक सुरक्षा कोष (SSF)",
   ssfAlertTitle: "३२ लाखभन्दा बढी आबद्ध, तर नियमित योगदान गर्ने धेरै कम",
-  ssfAlert: "नियमित योगदान नगर्दा उपचार, दुर्घटना र परिवारको सुविधा गुम्न सक्छ। आफ्नो योगदान र KYC अहिले नै जाँच्नुहोस्।",
+  ssfAlert:
+    "नियमित योगदान नगर्दा उपचार, दुर्घटना र परिवारको सुविधा गुम्न सक्छ। आफ्नो योगदान र KYC अहिले नै जाँच्नुहोस्।",
   ssfFaqTitle: "SSF: प्रश्न र उत्तर",
   kycTitle: "SSF को KYC अपडेट",
-  kycSubtitle: "वैवाहिक स्थिति छान्नुहोस्, चाहिने कागजात हेर्नुहोस्, अनि WhatsApp मा पठाउनुहोस्।",
+  kycSubtitle:
+    "वैवाहिक स्थिति छान्नुहोस्, चाहिने कागजात हेर्नुहोस्, अनि WhatsApp मा पठाउनुहोस्।",
   kycStatus: "तपाईंको वैवाहिक स्थिति",
   kycMessageStatus: "वैवाहिक स्थिति",
   kycMarried: "विवाहित",
@@ -181,9 +194,29 @@ const ne = {
   tileSsfTitle: "SSF KYC गर्नुभयो?",
   tileSsfText: "नगरे सुविधा रोकिन सक्छ। अहिले नै गर्नुहोस्।",
   shramPageTitle: "श्रम स्वीकृति नवीकरण",
-  shramPageIntro: "उमेर र कम्पनी छान्नुहोस्। जम्मा शुल्क, लाग्ने समय र चाहिने कागजात तुरुन्तै देखिन्छ।",
+  shramPageIntro:
+    "उमेर र कम्पनी छान्नुहोस्। जम्मा शुल्क, लाग्ने समय र चाहिने कागजात तुरुन्तै देखिन्छ।",
   ticketPageTitle: "हवाई टिकट",
-  ticketPageIntro: "कहाँबाट कहाँ जाने र कहिले जाने छान्नुहोस्। भाडा र सेवा शुल्क टिकट काट्नुअघि नै बताउँछौँ।",
+  ticketPageIntro:
+    "कहाँबाट कहाँ जाने र कहिले जाने छान्नुहोस्। भाडा र सेवा शुल्क टिकट काट्नुअघि नै बताउँछौँ।",
+  tileNewShramTitle: "पहिलो पटक विदेश जाँदै? नयाँ श्रमको पूरा प्रक्रिया",
+  tileNewShramText:
+    "देश परिवर्तन गर्ने वा भिजिटबाट फर्केकाका लागि पनि। चाहिने कागजात एकै ठाउँमा।",
+  newShramTitle: "नयाँ श्रम स्वीकृति",
+  newShramPageIntro:
+    "पहिलो पटक वैदेशिक रोजगारीमा जाँदै हुनुहुन्छ, वा देश परिवर्तन गर्दै हुनुहुन्छ? आफ्नो अवस्था छान्नुहोस्, के गर्नुपर्छ र के कागजात चाहिन्छ, यहीँ हेर्नुहोस्।",
+  newShramSubtitle:
+    "आफ्नो अवस्था छान्नुहोस्, चाहिने कागजात हेर्नुहोस्, अनि WhatsApp मा पठाउनुहोस्।",
+  newShramCase: "तपाईंको अवस्था",
+  newShramMessageCase: "अवस्था",
+  newShramFirst: "पहिलो पटक विदेश जाँदै",
+  newShramChanged: "देश परिवर्तन वा भिजिटबाट फर्केको",
+  newShramFirstBefore:
+    "सबैभन्दा पहिले: तपाईंको भिसा सम्बन्धित देशको नेपाली दूतावास (Embassy) बाट प्रमाणित (आधिकारिक छापसहित) हुनुपर्छ, र दूतावासले भिसाको विवरण नेपालको वैदेशिक रोजगार विभागमा इमेलबाट पठाएको हुनुपर्छ।",
+  newShramChangedBefore:
+    "पहिले भिजिटमा गएर आएको, वा पहिले श्रम गरेको भन्दा फरक देश जाँदै हुनुहुन्छ भने पनि नयाँ श्रम नै गर्नुपर्छ। मेडिकल र ओरिएन्टेसन कक्षा पनि लिनुपर्छ।",
+  newShramButton: "नयाँ श्रमका लागि WhatsApp मा पठाउनुहोस्",
+  newShramMessage: "नमस्कार, मलाई व्यक्तिगत नयाँ श्रम स्वीकृतिमा सहयोग चाहियो।",
   tilePoliceTitle: "प्रहरी रिपोर्ट चाहियो? MOFA प्रमाणीकरणसहित",
   tilePoliceText: "चाहिने कागजात हेर्नुहोस्। आफैँ गर्न सक्नुहुन्छ, नसके हामी सहयोग गर्छौँ।",
   tilePassportTitle: "पासपोर्ट नयाँ वा नवीकरण? मिति बुक गरौँ",
@@ -192,21 +225,31 @@ const ne = {
   docsError: "पहिले माथि एउटा छान्नुहोस्",
   selfHelpLink: "आधिकारिक वेबसाइट खोल्नुहोस्",
   policeTitle: "नेपाल प्रहरी रिपोर्ट (Police Clearance)",
-  policePageIntro: "विदेश जान वा भिसाका लागि नेपाल प्रहरीको प्रहरी रिपोर्ट, परराष्ट्र मन्त्रालय (MOFA) को प्रमाणीकरणसहित।",
-  policeSubtitle: "वैवाहिक स्थिति छान्नुहोस्, चाहिने कागजात हेर्नुहोस्, अनि WhatsApp मा पठाउनुहोस्।",
+  policePageIntro:
+    "विदेश जान वा भिसाका लागि नेपाल प्रहरीको प्रहरी रिपोर्ट, परराष्ट्र मन्त्रालय (MOFA) को प्रमाणीकरणसहित।",
+  policeSubtitle:
+    "वैवाहिक स्थिति छान्नुहोस्, चाहिने कागजात हेर्नुहोस्, अनि WhatsApp मा पठाउनुहोस्।",
   policeButton: "प्रहरी रिपोर्टका लागि WhatsApp मा पठाउनुहोस्",
-  policeMessage: "नमस्कार, मलाई नेपाल प्रहरी रिपोर्ट (Police Clearance) र MOFA प्रमाणीकरणमा सहयोग चाहियो।",
-  policeSelfHelp: "यो काम तपाईं आफैँ नेपाल प्रहरीको आधिकारिक वेबसाइटबाट अनलाइन सजिलै गर्न सक्नुहुन्छ। सकेसम्म आफैँ प्रयास गर्नुहोस्। नजानेको खण्डमा मात्र तपाईंको अनुमतिमा हामी यो काम गर्छौँ।",
+  policeMessage:
+    "नमस्कार, मलाई नेपाल प्रहरी रिपोर्ट (Police Clearance) र MOFA प्रमाणीकरणमा सहयोग चाहियो।",
+  policeSelfHelp:
+    "यो काम तपाईं आफैँ नेपाल प्रहरीको आधिकारिक वेबसाइटबाट अनलाइन सजिलै गर्न सक्नुहुन्छ। सकेसम्म आफैँ प्रयास गर्नुहोस्। नजानेको खण्डमा मात्र तपाईंको अनुमतिमा हामी यो काम गर्छौँ।",
   passportTitle: "पासपोर्ट: नयाँ वा नवीकरण",
-  passportPageIntro: "पासपोर्टको अनलाइन फारम भर्ने र मिति बुक गर्ने काममा सहयोग, नयाँ र नवीकरण दुवैका लागि।",
-  passportSubtitle: "नयाँ कि नवीकरण छान्नुहोस्, चाहिने कागजात हेर्नुहोस्, अनि WhatsApp मा पठाउनुहोस्।",
+  passportPageIntro:
+    "पासपोर्टको अनलाइन फारम भर्ने र मिति बुक गर्ने काममा सहयोग, नयाँ र नवीकरण दुवैका लागि।",
+  passportSubtitle:
+    "नयाँ कि नवीकरण छान्नुहोस्, चाहिने कागजात हेर्नुहोस्, अनि WhatsApp मा पठाउनुहोस्।",
   passportKind: "तपाईंलाई के चाहियो?",
+  passportMessageKind: "प्रकार",
   passportNew: "नयाँ पासपोर्ट",
   passportRenewal: "नवीकरण",
   passportButton: "पासपोर्टका लागि WhatsApp मा पठाउनुहोस्",
-  passportMessage: "नमस्कार, मलाई पासपोर्टको फारम भर्न र मिति बुक गर्न सहयोग चाहियो।",
-  passportSelfHelp: "पासपोर्टको फारम भर्ने र मिति बुक गर्ने काम तपाईं आफैँ पासपोर्ट विभागको आधिकारिक वेबसाइटबाट अनलाइन सजिलै गर्न सक्नुहुन्छ। सकेसम्म आफैँ प्रयास गर्नुहोस्। नजानेको खण्डमा मात्र तपाईंको अनुमतिमा हामी यो काम गर्छौँ।",
-  ssfPageIntro: "SSF को KYC अपडेट र तपाईं र तपाईंको परिवारको सुरक्षाका लागि जान्नैपर्ने कुरा, सजिलो भाषामा।",
+  passportMessage:
+    "नमस्कार, मलाई पासपोर्टको फारम भर्न र मिति बुक गर्न सहयोग चाहियो।",
+  passportSelfHelp:
+    "पासपोर्टको फारम भर्ने र मिति बुक गर्ने काम तपाईं आफैँ पासपोर्ट विभागको आधिकारिक वेबसाइटबाट अनलाइन सजिलै गर्न सक्नुहुन्छ। सकेसम्म आफैँ प्रयास गर्नुहोस्। नजानेको खण्डमा मात्र तपाईंको अनुमतिमा हामी यो काम गर्छौँ।",
+  ssfPageIntro:
+    "SSF को KYC अपडेट र तपाईं र तपाईंको परिवारको सुरक्षाका लागि जान्नैपर्ने कुरा, सजिलो भाषामा।",
 };
 
 export type Dictionary = typeof ne;
@@ -225,12 +268,14 @@ const en: Dictionary = {
   open: "Open",
   allNotices: "See all notices",
   noticesTitle: "Notices",
-  noticesIntro: "Notices about labour approvals, tickets and our services. The newest is at the top.",
+  noticesIntro:
+    "Notices about labour approvals, tickets and our services. The newest is at the top.",
   noNotices: "There are no notices right now.",
   backHome: "Back to the home page",
 
   promiseTitle: "First we teach you, so you can do it yourself.",
-  promiseText: "If you cannot do it on your own, we help for a small service facilitation fee.",
+  promiseText:
+    "If you cannot do it on your own, we help for a small service facilitation fee.",
   promiseFees: "See the fees first",
 
   heroTitle: "Partner of the Baideshik Rojgar App",
@@ -242,7 +287,8 @@ const en: Dictionary = {
   heroMid: " and ",
   heroService2: "Flight Ticket Booking",
   heroPost: ". Fast, reliable service at a minimal service facilitation fee.",
-  heroQuestion: "Is it time to renew your labour approval? Need help booking a ticket? We are here to help.",
+  heroQuestion:
+    "Is it time to renew your labour approval? Need help booking a ticket? We are here to help.",
 
   statCountries: "Countries Served",
   statAppDownloads: "Downloads of our partner app, Baideshik Rojgar",
@@ -285,32 +331,44 @@ const en: Dictionary = {
   calcSameHint: "The company on your last approval",
   calcChanged: "Company changed",
   calcChangedHint: "A different company or a new name",
-  calcOutOfRange: "This calculator covers ages 18 to under 64. Check the birth date or ask us on WhatsApp.",
-  calcWhatsAppMessage: "Hello, I am contacting you about the work permit renewal fee.",
+  calcOutOfRange:
+    "This calculator covers ages 18 to under 64. Check the birth date or ask us on WhatsApp.",
+  calcWhatsAppMessage:
+    "Hello, I am contacting you about the work permit renewal fee.",
 
   feeTitle: "Total Work Permit Renewal Fee",
   feeIntro: "The full amount you pay, in Nepali rupees.",
   feeAge: "Age",
   payTitle: "Read this before you pay",
-  payCheck: "First check with us whether you need a renewal or a new labour approval.",
-  payStop: "If you stop the work yourself after paying, NPR 450 is deducted and the rest is refunded.",
-  payGovernment: "We cannot refund money already paid into the government system.",
+  payCheck:
+    "First check with us whether you need a renewal or a new labour approval.",
+  payStop:
+    "If you stop the work yourself after paying, NPR 450 is deducted and the rest is refunded.",
+  payGovernment:
+    "We cannot refund money already paid into the government system.",
   payPolicy: "See the full refund policy",
-  feeIncluded: "Everything is included and there is nothing extra to pay. Our fee within it is only NPR {from} (NPR {to} for a company change). The rest goes into the government system, plus an NPR {online} online payment fee.",
+  feeIncluded:
+    "Everything is included and there is nothing extra to pay. Our fee within it is only NPR {from} (NPR {to} for a company change). The rest goes into the government system, plus an NPR {online} online payment fee.",
   splitTitle: "Where does your money go?",
-  splitIntro: "The insurance, welfare fund and social security fund go into the government system. Only the rest is our fee.",
+  splitIntro:
+    "The insurance, welfare fund and social security fund go into the government system. Only the rest is our fee.",
   splitInsurance: "Insurance",
   splitWelfare: "Welfare fund",
   splitSocialSecurity: "Social security fund",
   splitGovernment: "Government system",
   splitOurs: "Our fee",
   splitOursLine: "NPR {from}, or NPR {to} for a company change.",
-  splitOursParts: "Service facilitation fee NPR {facilitation}; the rest is for documentation and counselling.",
+  splitOursParts:
+    "Service facilitation fee NPR {facilitation}; the rest is for documentation and counselling.",
   splitOnline: "Online payment fee",
-  splitOnlineNote: "The charge for paying the government amounts through eSewa (welfare fund and social security fund).",
-  splitPartsLine: "Facilitation NPR {facilitation} · Documentation and counselling NPR {documentation}",
-  splitSameForAll: "The welfare fund (NPR {welfare}) and social security fund (NPR {ssf}) are the same at every age. Only the insurance changes with age.",
-  splitNote: "If the government changes these amounts, we update them here straight away.",
+  splitOnlineNote:
+    "The charge for paying the government amounts through eSewa (welfare fund and social security fund).",
+  splitPartsLine:
+    "Facilitation NPR {facilitation} · Documentation and counselling NPR {documentation}",
+  splitSameForAll:
+    "The welfare fund (NPR {welfare}) and social security fund (NPR {ssf}) are the same at every age. Only the insurance changes with age.",
+  splitNote:
+    "If the government changes these amounts, we update them here straight away.",
   feeChangedMeaning:
     "“Company changed” means a different company from your last approval, or a change in the company’s name.",
 
@@ -319,13 +377,14 @@ const en: Dictionary = {
   permitCompany: "Company",
   permitTotal: "Total you pay",
   permitTime: "Time needed",
-  permitTimeNote: "It can take longer if the government system is down or slow.",
+  permitTimeNote:
+    "It can take longer if the government system is down or slow.",
   permitEmpty: "Choose your age and company to see the amount and time here.",
   permitError: "First choose both your age and your company.",
   permitMessage: "Hello, I want to renew my labour approval.",
-  permitMessageEnd: "Please tell me which documents you need and the next step.",
-  newApproval: "Need a new labour approval? Ask us on WhatsApp",
-  newApprovalMessage: "Hello, I would like to ask about a new labour approval.",
+  permitMessageEnd:
+    "Please tell me which documents you need and the next step.",
+  newApproval: "Need a new labour approval? See the process and documents →",
 
   bookFrom: "From",
   bookTo: "To",
@@ -339,7 +398,8 @@ const en: Dictionary = {
   bookTrip: "Trip type",
   bookOneWay: "One way",
   bookRoundTrip: "Round trip",
-  bookNote: "We tell you the fare and our service fee before we issue the ticket. We issue it only after you agree.",
+  bookNote:
+    "We tell you the fare and our service fee before we issue the ticket. We issue it only after you agree.",
   bookFromError: "Choose where you fly from",
   bookToError: "Choose where you fly to",
   bookSameError: "The two airports cannot be the same",
@@ -349,21 +409,25 @@ const en: Dictionary = {
   bookMessageEnd: "Please tell me the fare and your service fee.",
   ssfTitle: "Social Security Fund (SSF)",
   ssfAlertTitle: "Over 3.2 million enrolled, but very few pay regularly",
-  ssfAlert: "If you do not pay regularly, you can lose treatment, accident and family benefits. Check your contributions and KYC now.",
+  ssfAlert:
+    "If you do not pay regularly, you can lose treatment, accident and family benefits. Check your contributions and KYC now.",
   ssfFaqTitle: "SSF: questions and answers",
   kycTitle: "SSF KYC update",
-  kycSubtitle: "Choose your marital status, see the documents you need, then send them on WhatsApp.",
+  kycSubtitle:
+    "Choose your marital status, see the documents you need, then send them on WhatsApp.",
   kycStatus: "Your marital status",
   kycMessageStatus: "Marital status",
   kycMarried: "Married",
   kycUnmarried: "Unmarried",
   kycDocsTitle: "Documents you need",
   kycEmpty: "Choose your marital status to see the list of documents here.",
-  kycMatch: "Your name, date of birth and parents' names must match your citizenship exactly.",
+  kycMatch:
+    "Your name, date of birth and parents' names must match your citizenship exactly.",
   kycError: "Please choose your marital status first",
   kycButton: "Send for KYC on WhatsApp",
   kycSendNote: "When WhatsApp opens, send photos of your documents there.",
-  kycPrivacy: "We delete your documents once the work is done and never share them with anyone.",
+  kycPrivacy:
+    "We delete your documents once the work is done and never share them with anyone.",
   kycMessage: "Hello, I need help updating my Social Security Fund KYC.",
   kycMessageEnd: "I will send photos of my documents here.",
 
@@ -371,38 +435,72 @@ const en: Dictionary = {
   tilesIntro: "Tap the service you need.",
   tileOpen: "Open",
   tileShramTitle: "Work permit renewal: what will it cost you?",
-  tileShramText: "Choose your age and see the fee, time and documents in one tap.",
+  tileShramText:
+    "Choose your age and see the fee, time and documents in one tap.",
   tileTicketTitle: "Flight tickets in Nepali rupees, made easy",
-  tileTicketText: "Choose where you are flying from and to, and ask for the fare.",
+  tileTicketText:
+    "Choose where you are flying from and to, and ask for the fare.",
   tileSsfTitle: "Done your SSF KYC?",
   tileSsfText: "Without it, your benefits can stop. Do it now.",
   shramPageTitle: "Work permit renewal",
-  shramPageIntro: "Choose your age and company to see the total fee, the time it takes and the documents you need.",
+  shramPageIntro:
+    "Choose your age and company to see the total fee, the time it takes and the documents you need.",
   ticketPageTitle: "Flight tickets",
-  ticketPageIntro: "Choose where and when you are flying. We tell you the fare and our service fee before we book.",
+  ticketPageIntro:
+    "Choose where and when you are flying. We tell you the fare and our service fee before we book.",
+  tileNewShramTitle:
+    "Going abroad for the first time? The full new labour approval process",
+  tileNewShramText:
+    "Also for a change of country or after a visit visa. All the documents in one place.",
+  newShramTitle: "New labour approval",
+  newShramPageIntro:
+    "Going abroad for work for the first time, or changing country? Choose your situation to see what to do and which documents you need.",
+  newShramSubtitle:
+    "Choose your situation, see the documents you need, then send them on WhatsApp.",
+  newShramCase: "Your situation",
+  newShramMessageCase: "Situation",
+  newShramFirst: "First time abroad",
+  newShramChanged: "Changing country or back from a visit",
+  newShramFirstBefore:
+    "First of all: your visa must be attested (with the official stamp) by the Nepali embassy in that country, and the embassy must have emailed the visa details to Nepal's Department of Foreign Employment.",
+  newShramChangedBefore:
+    "If you went on a visit visa, or are going to a different country from your last labour approval, you need a new labour approval. You must also do the medical and the orientation class.",
+  newShramButton: "Send for a new labour approval on WhatsApp",
+  newShramMessage: "Hello, I need help with an individual new labour approval.",
   tilePoliceTitle: "Need a police report? With MOFA attestation",
-  tilePoliceText: "See the documents. You can do it yourself, and we can help if you cannot.",
+  tilePoliceText:
+    "See the documents. You can do it yourself, and we can help if you cannot.",
   tilePassportTitle: "New passport or renewal? Let's book your date",
   tilePassportText: "See the documents you need and send them on WhatsApp.",
   docsEmpty: "Choose an option above to see the list of documents here.",
   docsError: "Please choose an option above first",
   selfHelpLink: "Open the official website",
   policeTitle: "Nepal Police report (Police Clearance)",
-  policePageIntro: "A Nepal Police clearance report for going abroad or for a visa, with attestation from the Ministry of Foreign Affairs (MOFA).",
-  policeSubtitle: "Choose your marital status, see the documents you need, then send them on WhatsApp.",
+  policePageIntro:
+    "A Nepal Police clearance report for going abroad or for a visa, with attestation from the Ministry of Foreign Affairs (MOFA).",
+  policeSubtitle:
+    "Choose your marital status, see the documents you need, then send them on WhatsApp.",
   policeButton: "Send for a police report on WhatsApp",
-  policeMessage: "Hello, I need help with a Nepal Police clearance report and MOFA attestation.",
-  policeSelfHelp: "You can easily do this yourself online on the Nepal Police official website. Please try it yourself first. Only if you cannot, and with your permission, will we do it for you.",
+  policeMessage:
+    "Hello, I need help with a Nepal Police clearance report and MOFA attestation.",
+  policeSelfHelp:
+    "You can easily do this yourself online on the Nepal Police official website. Please try it yourself first. Only if you cannot, and with your permission, will we do it for you.",
   passportTitle: "Passport: new or renewal",
-  passportPageIntro: "Help filling in the online passport form and booking your date, for a new passport or a renewal.",
-  passportSubtitle: "Choose new or renewal, see the documents you need, then send them on WhatsApp.",
+  passportPageIntro:
+    "Help filling in the online passport form and booking your date, for a new passport or a renewal.",
+  passportSubtitle:
+    "Choose new or renewal, see the documents you need, then send them on WhatsApp.",
   passportKind: "What do you need?",
+  passportMessageKind: "Type",
   passportNew: "New passport",
   passportRenewal: "Renewal",
   passportButton: "Send for a passport on WhatsApp",
-  passportMessage: "Hello, I need help filling in the passport form and booking a date.",
-  passportSelfHelp: "You can easily fill in the passport form and book your date yourself on the Department of Passports official website. Please try it yourself first. Only if you cannot, and with your permission, will we do it for you.",
-  ssfPageIntro: "Your SSF KYC update, and what you need to know to protect yourself and your family, in plain words.",
+  passportMessage:
+    "Hello, I need help filling in the passport form and booking a date.",
+  passportSelfHelp:
+    "You can easily fill in the passport form and book your date yourself on the Department of Passports official website. Please try it yourself first. Only if you cannot, and with your permission, will we do it for you.",
+  ssfPageIntro:
+    "Your SSF KYC update, and what you need to know to protect yourself and your family, in plain words.",
 };
 
 const DICTIONARIES: Localized<Dictionary> = { ne, en };
@@ -412,6 +510,11 @@ export function getDictionary(lang: Lang): Dictionary {
 }
 
 /** Replaces `{name}` placeholders. Unknown names are left as they are. */
-export function fill(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (match, key: string) => String(values[key] ?? match));
+export function fill(
+  template: string,
+  values: Record<string, string | number>,
+): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
+    String(values[key] ?? match),
+  );
 }
