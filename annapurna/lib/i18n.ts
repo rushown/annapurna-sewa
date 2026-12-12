@@ -14,6 +14,8 @@ export const PATHS = {
   ssf: { ne: "/ssf", en: "/en/ssf" },
   police: { ne: "/police", en: "/en/police" },
   passport: { ne: "/passport", en: "/en/passport" },
+  faq: { ne: "/faq", en: "/en/faq" },
+  refund: { ne: "/refund", en: "/en/refund" },
 } as const satisfies Record<string, Localized>;
 
 const ne = {
@@ -67,6 +69,14 @@ const ne = {
   faqCategory: "प्रश्नको विषय",
   faqPermit: "श्रम नवीकरण",
   faqFlight: "हवाई टिकट",
+  faqSsf: "सामाजिक सुरक्षा कोष",
+  faqPageIntro: "श्रम नवीकरण, हवाई टिकट र सामाजिक सुरक्षा कोषबारे धेरैले सोध्ने प्रश्न र उत्तर। विषय छानेर प्रश्न थिच्नुहोस्।",
+  tileFaqTitle: "प्रश्न छ? बारम्बार सोधिने प्रश्नहरू",
+  tileFaqText: "कागजात, समय, शुल्क र प्रक्रियाका छोटा उत्तर एकै ठाउँमा।",
+  tileRefundTitle: "रिफन्ड नीति: कहिले, कति फिर्ता हुन्छ?",
+  tileRefundText: "पैसा पठाउनुअघि एकपटक पढ्नुहोस्।",
+  refundPageTitle: "रिफन्ड नीति",
+  refundPageIntro: "अन्नपूर्ण सेवा प्रा. लि. को रिफन्ड नीति। हरेक भाग थिचेर पढ्नुहोस्।",
 
   footerTagline: "व्यावसायिक सेवा • भरपर्दो र विश्वसनीय",
   footerRegistration: "कम्पनी दर्ता नं.",
@@ -309,6 +319,14 @@ const en: Dictionary = {
   faqCategory: "FAQ category",
   faqPermit: "Work Permit Renewal",
   faqFlight: "Flight Tickets",
+  faqSsf: "Social Security Fund",
+  faqPageIntro: "Common questions and answers about permit renewal, flight tickets and the Social Security Fund. Pick a topic and tap a question.",
+  tileFaqTitle: "Got a question? Frequently asked questions",
+  tileFaqText: "Short answers on documents, time, fees and the process, all in one place.",
+  tileRefundTitle: "Refund policy: when and how much comes back?",
+  tileRefundText: "Please read it once before you pay.",
+  refundPageTitle: "Refund policy",
+  refundPageIntro: "The refund policy of Annapurna Sewa Pvt. Ltd. Tap each part to read it.",
 
   footerTagline: "Professional Business Services • Reliable & Trustworthy",
   footerRegistration: "Company registration no.",

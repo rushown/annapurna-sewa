@@ -1,7 +1,6 @@
 import { getDictionary, type Lang } from "@/lib/i18n";
 import { getFaq } from "@/lib/site-content";
 import { FeeTable } from "@/components/calculator/FeeTable";
-import { ReturnPolicy } from "@/components/policy/ReturnPolicy";
 import { PermitCard } from "@/components/services/PermitCard";
 import { FaqAccordion } from "@/components/ui/Disclosure";
 import { ServicePage } from "./ServicePage";
@@ -30,7 +29,6 @@ export function ShramPage({ lang }: { lang: Lang }) {
           className="mt-4"
         />
       </section>
-      <ReturnPolicy lang={lang} />
     </ServicePage>
   );
 }

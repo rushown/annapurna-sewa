@@ -5,6 +5,8 @@ import {
   BookUser,
   Briefcase,
   FileText,
+  MessageCircleQuestion,
+  ReceiptText,
   Plane,
   ShieldCheck,
   type LucideIcon,
@@ -13,7 +15,7 @@ import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
 interface Tile {
-  page: "shram" | "newShram" | "ticket" | "ssf" | "police" | "passport";
+  page: "shram" | "newShram" | "ticket" | "ssf" | "police" | "passport" | "faq" | "refund";
   Icon: LucideIcon;
   title: string;
   text: string;
@@ -83,6 +85,26 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       tone: {
         badge: "from-rose-500 to-rose-700",
         card: "border-rose-200 bg-rose-50/80 hover:border-rose-400",
+      },
+    },
+    {
+      page: "faq",
+      Icon: MessageCircleQuestion,
+      title: t.tileFaqTitle,
+      text: t.tileFaqText,
+      tone: {
+        badge: "from-violet-500 to-violet-700",
+        card: "border-violet-200 bg-violet-50/80 hover:border-violet-400",
+      },
+    },
+    {
+      page: "refund",
+      Icon: ReceiptText,
+      title: t.tileRefundTitle,
+      text: t.tileRefundText,
+      tone: {
+        badge: "from-amber-500 to-amber-700",
+        card: "border-amber-200 bg-amber-50/80 hover:border-amber-400",
       },
     },
   ];

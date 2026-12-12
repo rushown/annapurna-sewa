@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { TriangleAlert } from "lucide-react";
 import { FEE_GROUPS, formatNpr, GOVERNMENT, governmentTotal, OUR_FEE_VALUES } from "@/lib/fees";
-import { fill, getDictionary, type Lang } from "@/lib/i18n";
+import { fill, getDictionary, type Lang, PATHS } from "@/lib/i18n";
 
 export function FeeTable({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
@@ -109,9 +110,9 @@ export function FeeTable({ lang }: { lang: Lang }) {
             <li>{t.payStop}</li>
             <li>{t.payGovernment}</li>
           </ul>
-          <a href="#refund" className="mt-3 inline-block py-1 text-sm font-semibold text-primary-dark underline">
+          <Link href={PATHS.refund[lang]} className="mt-3 inline-block py-1 text-sm font-semibold text-primary-dark underline">
             {t.payPolicy}
-          </a>
+          </Link>
         </div>
       </div>
     </section>

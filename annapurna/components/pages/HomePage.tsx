@@ -10,8 +10,6 @@ import { Hero } from "@/components/hero/Hero";
 import { ServiceTiles } from "@/components/services/ServiceTiles";
 import { Stats } from "@/components/stats/Stats";
 import { Team } from "@/components/team/Team";
-import { Faq } from "@/components/faq/Faq";
-import { ReturnPolicy } from "@/components/policy/ReturnPolicy";
 import { Footer } from "@/components/footer/Footer";
 
 export function HomePage({ lang }: { lang: Lang }) {
@@ -33,8 +31,6 @@ export function HomePage({ lang }: { lang: Lang }) {
         <ServiceTiles lang={lang} />
         <Stats />
         <Team lang={lang} />
-        <Faq />
-        <ReturnPolicy lang={lang} />
       </main>
       <Footer lang={lang} />
     </>
