@@ -93,7 +93,8 @@ const ne = {
 
   calcButton: "श्रम रिन्यु क्याल्कुलेटर",
   whatsAppTapHint: "यहाँ थिच्नुहोस्",
-  countryHint: "आफ्नो देश थिच्नुहोस्, श्रम नवीकरणका मुख्य कागजात हेर्नुहोस्",
+  countryAsk: "🌍 तपाईं कुन देशको श्रम नवीकरण गर्न चाहनुहुन्छ?",
+  countryHint: "आफ्नो देश थिच्नुहोस्, चाहिने कागजात तुरुन्तै हेर्नुहोस्",
   countryTitle: "{country}: श्रम नवीकरणका मुख्य कागजात",
   countryPassport: "पासपोर्टको फोटो भएको पेज (कम्तीमा ६ महिना म्याद बाँकी)",
   countryChanged: "कम्पनी परिवर्तन भए: नयाँ कम्पनीको सम्झौता पत्र (Agreement)",
@@ -353,7 +354,8 @@ const en: Dictionary = {
 
   calcButton: "Permit Renewal Calculator",
   whatsAppTapHint: "Tap here",
-  countryHint: "Tap your country to see the main documents for a permit renewal",
+  countryAsk: "🌍 Which country is your permit renewal for?",
+  countryHint: "Tap your country to see the documents you need",
   countryTitle: "{country}: main documents for a permit renewal",
   countryPassport: "Passport photo page (at least 6 months of validity left)",
   countryChanged: "If you changed company: the new company's agreement paper",

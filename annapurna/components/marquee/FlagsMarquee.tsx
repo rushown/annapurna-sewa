@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Dialog, Heading, Modal } from "react-aria-components";
@@ -24,8 +25,14 @@ export function FlagsMarquee() {
   const looped = [...DESTINATIONS, ...DESTINATIONS];
 
   return (
-    <div className="border-y border-black/5 bg-dark pt-3 pb-2">
-      <div className="group overflow-hidden">
+    <div className="border-y border-black/5 bg-dark pt-4 pb-3">
+      <div className="px-4 text-center">
+        <p className="text-base font-bold text-white sm:text-lg">
+          {t.countryAsk}
+        </p>
+        <p className="mt-0.5 text-xs text-white/70">{t.countryHint}</p>
+      </div>
+      <div className="group mt-3 overflow-hidden">
         <div
           className={cn(
             "flex w-max animate-marquee gap-3 motion-reduce:animate-none group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] group-active:[animation-play-state:paused]",
@@ -42,17 +49,20 @@ export function FlagsMarquee() {
               onClick={() => setChosen(destination)}
               className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white/90 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <span aria-hidden="true" className="text-xl">
-                {destination.flag}
-              </span>
+              <Image
+                src={`/flags/${destination.code}.svg`}
+                alt=""
+                width={24}
+                height={24}
+                unoptimized
+                loading="eager"
+                className="size-6 shrink-0 rounded-full object-cover ring-2 ring-white/80"
+              />
               <span>{destination.name[lang]}</span>
             </button>
           ))}
         </div>
       </div>
-      <p className="mt-2 px-4 text-center text-xs text-white/70">
-        {t.countryHint}
-      </p>
 
       <Modal
         isDismissable
@@ -65,10 +75,19 @@ export function FlagsMarquee() {
           {chosen && (
             <>
               <div className="flex items-start justify-between gap-3">
-                <Heading slot="title" className="text-lg font-bold text-dark">
-                  <span aria-hidden="true" className="mr-2">
-                    {chosen.flag}
-                  </span>
+                <Heading
+                  slot="title"
+                  className="flex items-center gap-2 text-lg font-bold text-dark"
+                >
+                  <Image
+                    src={`/flags/${chosen.code}.svg`}
+                    alt=""
+                    width={28}
+                    height={28}
+                    unoptimized
+                    loading="eager"
+                    className="size-7 shrink-0 rounded-full object-cover ring-2 ring-black/10"
+                  />
                   {fill(t.countryTitle, { country: chosen.name[lang] })}
                 </Heading>
                 <button

@@ -2,7 +2,8 @@ import type { Localized } from "./i18n";
 
 export interface Destination {
   name: Localized;
-  flag: string;
+  /** Two-letter country code; the round flag is public/flags/<code>.svg. */
+  code: string;
   /** That country's visa or residence card, as the worker sends it for a renewal. */
   card: Localized;
 }
@@ -10,7 +11,7 @@ export interface Destination {
 export const DESTINATIONS: Destination[] = [
   {
     name: { ne: "कतार", en: "Qatar" },
-    flag: "🇶🇦",
+    code: "qa",
     card: {
       ne: "QID (कतार आइडी कार्ड) को दुवैतर्फको फोटो",
       en: "Both sides of your QID (Qatar ID card)",
@@ -18,7 +19,7 @@ export const DESTINATIONS: Destination[] = [
   },
   {
     name: { ne: "साउदी अरब", en: "Saudi Arabia" },
-    flag: "🇸🇦",
+    code: "sa",
     card: {
       ne: "इकामा (Iqama) को दुवैतर्फको फोटो",
       en: "Both sides of your Iqama",
@@ -26,7 +27,7 @@ export const DESTINATIONS: Destination[] = [
   },
   {
     name: { ne: "यूएई (UAE)", en: "United Arab Emirates (UAE)" },
-    flag: "🇦🇪",
+    code: "ae",
     card: {
       ne: "भिसा वा Emirates ID को दुवैतर्फको फोटो",
       en: "Your visa, or both sides of your Emirates ID",
@@ -34,7 +35,7 @@ export const DESTINATIONS: Destination[] = [
   },
   {
     name: { ne: "कुवेत", en: "Kuwait" },
-    flag: "🇰🇼",
+    code: "kw",
     card: {
       ne: "Civil ID कार्डको दुवैतर्फको फोटो",
       en: "Both sides of your Civil ID card",
@@ -42,7 +43,7 @@ export const DESTINATIONS: Destination[] = [
   },
   {
     name: { ne: "बहराइन", en: "Bahrain" },
-    flag: "🇧🇭",
+    code: "bh",
     card: {
       ne: "भिसा र CPR कार्डको दुवैतर्फको फोटो",
       en: "Your visa, and both sides of your CPR card",
@@ -50,7 +51,7 @@ export const DESTINATIONS: Destination[] = [
   },
   {
     name: { ne: "ओमान", en: "Oman" },
-    flag: "🇴🇲",
+    code: "om",
     card: {
       ne: "भिसा वा रेसिडेन्ट कार्ड (Resident Card) को दुवैतर्फको फोटो",
       en: "Your visa, or both sides of your Resident Card",
@@ -58,7 +59,7 @@ export const DESTINATIONS: Destination[] = [
   },
   {
     name: { ne: "मलेसिया", en: "Malaysia" },
-    flag: "🇲🇾",
+    code: "my",
     card: {
       ne: "पासपोर्टमा टाँसिएको भिसा स्टिकर (PLKS) को फोटो",
       en: "The visa sticker (PLKS) in your passport",
@@ -66,7 +67,7 @@ export const DESTINATIONS: Destination[] = [
   },
   {
     name: { ne: "जापान", en: "Japan" },
-    flag: "🇯🇵",
+    code: "jp",
     card: {
       ne: "रेसिडेन्स कार्ड (Zairyu Card) को दुवैतर्फको फोटो",
       en: "Both sides of your Residence Card (Zairyu card)",
@@ -74,7 +75,7 @@ export const DESTINATIONS: Destination[] = [
   },
   {
     name: { ne: "दक्षिण कोरिया", en: "South Korea" },
-    flag: "🇰🇷",
+    code: "kr",
     card: {
       ne: "ARC (Alien Registration Card) को दुवैतर्फको फोटो",
       en: "Both sides of your ARC (Alien Registration Card)",
@@ -82,7 +83,7 @@ export const DESTINATIONS: Destination[] = [
   },
   {
     name: { ne: "इजरायल", en: "Israel" },
-    flag: "🇮🇱",
+    code: "il",
     card: {
       ne: "पासपोर्टमा भएको वर्क भिसा (B/1) को फोटो",
       en: "The work visa (B/1) in your passport",
@@ -90,7 +91,7 @@ export const DESTINATIONS: Destination[] = [
   },
   {
     name: { ne: "माल्दिभ्स", en: "Maldives" },
-    flag: "🇲🇻",
+    code: "mv",
     card: {
       ne: "वर्क भिसा वा वर्क परमिट कार्डको फोटो",
       en: "Your work visa or work permit card",
@@ -98,7 +99,7 @@ export const DESTINATIONS: Destination[] = [
   },
   {
     name: { ne: "रोमानिया", en: "Romania" },
-    flag: "🇷🇴",
+    code: "ro",
     card: {
       ne: "रेसिडेन्स परमिट कार्डको दुवैतर्फको फोटो",
       en: "Both sides of your residence permit card",
@@ -106,7 +107,7 @@ export const DESTINATIONS: Destination[] = [
   },
   {
     name: { ne: "साइप्रस", en: "Cyprus" },
-    flag: "🇨🇾",
+    code: "cy",
     card: {
       ne: "रेसिडेन्स परमिट कार्डको दुवैतर्फको फोटो",
       en: "Both sides of your residence permit card",
@@ -114,7 +115,7 @@ export const DESTINATIONS: Destination[] = [
   },
   {
     name: { ne: "पोल्यान्ड", en: "Poland" },
-    flag: "🇵🇱",
+    code: "pl",
     card: {
       ne: "रेसिडेन्स कार्ड (Karta Pobytu) वा भिसाको फोटो",
       en: "Your residence card (Karta Pobytu) or visa",
@@ -122,7 +123,7 @@ export const DESTINATIONS: Destination[] = [
   },
   {
     name: { ne: "पोर्चुगल", en: "Portugal" },
-    flag: "🇵🇹",
+    code: "pt",
     card: {
       ne: "रेसिडेन्स कार्ड (Título de Residência) को दुवैतर्फको फोटो",
       en: "Both sides of your residence card (Título de Residência)",
@@ -130,7 +131,7 @@ export const DESTINATIONS: Destination[] = [
   },
   {
     name: { ne: "मरिसस", en: "Mauritius" },
-    flag: "🇲🇺",
+    code: "mu",
     card: {
       ne: "वर्क परमिट वा अकुपेसन परमिटको फोटो",
       en: "Your work permit or occupation permit",
@@ -138,7 +139,7 @@ export const DESTINATIONS: Destination[] = [
   },
   {
     name: { ne: "सेसेल्स", en: "Seychelles" },
-    flag: "🇸🇨",
+    code: "sc",
     card: {
       ne: "GOP (Gainful Occupation Permit) को फोटो",
       en: "Your GOP (Gainful Occupation Permit)",
