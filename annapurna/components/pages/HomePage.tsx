@@ -27,7 +27,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       <Header lang={lang} page="home" />
       <main>
         <PromiseBand lang={lang} />
-        {notice && <NoticeBar notice={toNoticeView(notice, lang)} />}
+        {notice && <NoticeBar notice={toNoticeView(notice, lang)} lang={lang} />}
         <FlagsMarquee lang={lang} />
         <Hero lang={lang} />
         <ServiceTiles lang={lang} />

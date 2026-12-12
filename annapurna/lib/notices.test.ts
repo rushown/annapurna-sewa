@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getHomeNotice, getNotices, parseNotice, sortNewestFirst, toNoticeView } from "./notices";
+import { getHomeNotice, getNotices, parseNotice, sortImportantFirst, sortNewestFirst, toNoticeView } from "./notices";
 
 const base = {
   date: "2026-01-10",
@@ -29,6 +29,23 @@ describe("notices", () => {
     ]);
     expect(sorted.map((notice) => notice.slug)).toEqual(["newest", "new", "old"]);
     expect(getHomeNotice(sorted)?.slug).toBe("new");
+  });
+
+  it("lists important notices first on the notices page", () => {
+    const sorted = sortImportantFirst([
+      make("new.json", { date: "2026-03-01", showOnHome: false }),
+      make("important.json", { date: "2026-02-01", important: true, showOnHome: false }),
+      make("on-home.json", { important: true }),
+    ]);
+    expect(sorted.map((notice) => notice.slug)).toEqual(["on-home", "important", "new"]);
+  });
+
+  it("uses the headline and page link when given", () => {
+    const view = toNoticeView(make("a.json", { headline: { ne: "छोटो", en: "Short" }, link: "newShram" }), "en");
+    expect(view.headline).toBe("Short");
+    expect(view.href).toBe("/en/naya-shram");
+    expect(toNoticeView(make("b.json"), "ne").headline).toBe("शीर्षक");
+    expect(() => make("c.json", { link: "nowhere" })).toThrow(/c\.json/);
   });
 
   it("picks the language", () => {

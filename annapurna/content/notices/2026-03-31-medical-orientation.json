@@ -23,5 +23,10 @@
       "New individual labour approval, Europe: an official email from the company is required",
       "New individual labour approval, Gulf countries: an embassy letter is required"
     ]
-  }
+  },
+  "headline": {
+    "ne": "नयाँ श्रम वा देश परिवर्तन: मेडिकल र ओरिएन्टेसन अनिवार्य",
+    "en": "New labour approval or change of country: medical and orientation required"
+  },
+  "link": "newShram"
 }

@@ -29,6 +29,9 @@ const ne = {
   hide: "लुकाउनुहोस्",
   open: "हेर्नुहोस्",
   allNotices: "सबै सूचना हेर्नुहोस्",
+  noticeStripLabel: "महत्त्वपूर्ण सूचना",
+  noticeDetails: "प्रक्रिया हेर्नुहोस्",
+  noticeAll: "सबै सूचना",
   noticesTitle: "सूचनाहरू",
   noticesIntro:
     "श्रम स्वीकृति, टिकट र हाम्रा सेवासम्बन्धी सूचनाहरू। नयाँ सूचना सबैभन्दा माथि छ।",
@@ -267,6 +270,9 @@ const en: Dictionary = {
   hide: "Hide",
   open: "Open",
   allNotices: "See all notices",
+  noticeStripLabel: "Important notice",
+  noticeDetails: "See the process",
+  noticeAll: "All notices",
   noticesTitle: "Notices",
   noticesIntro:
     "Notices about labour approvals, tickets and our services. The newest is at the top.",

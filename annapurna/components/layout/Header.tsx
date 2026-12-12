@@ -27,7 +27,7 @@ export function Header({ lang, page }: { lang: Lang; page: keyof typeof PATHS })
         <div className="flex shrink-0 items-center gap-4">
           <Link
             href={PATHS.notices[lang]}
-            className="hidden text-sm font-semibold text-dark hover:text-primary-dark sm:block"
+            className="text-xs font-semibold text-dark hover:text-primary-dark sm:text-sm"
           >
             {t.noticesTitle}
           </Link>

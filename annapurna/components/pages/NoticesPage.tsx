@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
-import { getNotices, toNoticeView } from "@/lib/notices";
+import { getNotices, sortImportantFirst, toNoticeView } from "@/lib/notices";
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/layout/Header";
 
 export function NoticesPage({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
-  const notices = getNotices().map((notice) => toNoticeView(notice, lang));
+  const notices = sortImportantFirst(getNotices()).map((notice) => toNoticeView(notice, lang));
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -56,6 +56,11 @@ export function NoticesPage({ lang }: { lang: Lang }) {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
+              )}
+              {notice.href && (
+                <Link href={notice.href} className="mt-3 inline-block text-sm font-semibold text-primary-dark underline">
+                  {t.noticeDetails} →
+                </Link>
               )}
             </article>
           ))}

@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import type { Lang } from "./i18n";
+import { PATHS, type Lang } from "./i18n";
 
 const NOTICES_DIR = path.join(process.cwd(), "content", "notices");
 
@@ -17,6 +17,10 @@ export const NoticeSchema = z.object({
   title: text,
   body: text,
   items: z.object({ ne: z.array(z.string().min(1)), en: z.array(z.string().min(1)) }),
+  /** One short line for the strip at the top of the home page. */
+  headline: text.optional(),
+  /** A page of this site with the details, such as "newShram". */
+  link: z.enum(Object.keys(PATHS) as [keyof typeof PATHS, ...(keyof typeof PATHS)[]]).optional(),
 });
 
 export type Notice = z.infer<typeof NoticeSchema> & { slug: string };
@@ -30,6 +34,8 @@ export interface NoticeView {
   title: string;
   body: string;
   items: string[];
+  headline: string;
+  href?: string;
 }
 
 export function parseNotice(fileName: string, json: string): Notice {
@@ -47,6 +53,12 @@ export function sortNewestFirst(notices: Notice[]): Notice[] {
 export function getNotices(): Notice[] {
   const files = readdirSync(NOTICES_DIR).filter((name) => name.endsWith(".json"));
   return sortNewestFirst(files.map((name) => parseNotice(name, readFileSync(path.join(NOTICES_DIR, name), "utf8"))));
+}
+
+/** The home page notice first, then other important ones, then the newest. For the notices page. */
+export function sortImportantFirst(notices: Notice[]): Notice[] {
+  const rank = (notice: Notice) => (notice.showOnHome ? 2 : 0) + (notice.important ? 1 : 0);
+  return [...sortNewestFirst(notices)].sort((a, b) => rank(b) - rank(a));
 }
 
 export function getHomeNotice(notices: Notice[]): Notice | undefined {
@@ -67,5 +79,7 @@ export function toNoticeView(notice: Notice, lang: Lang): NoticeView {
     title: notice.title[lang],
     body: notice.body[lang],
     items: notice.items[lang],
+    headline: (notice.headline ?? notice.title)[lang],
+    href: notice.link ? PATHS[notice.link][lang] : undefined,
   };
 }
