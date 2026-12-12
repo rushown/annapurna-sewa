@@ -2,6 +2,7 @@
 // the build and the tests instead of reaching the live site.
 
 import { z } from "zod";
+import permitDocumentsJson from "@/content/permit-documents.json";
 import processingTimeJson from "@/content/processing-time.json";
 import documentsJson from "@/content/faq/documents.json";
 import flightJson from "@/content/faq/flight.json";
@@ -29,6 +30,11 @@ export interface FaqEntry {
 export const PROCESSING_TIME = z
   .object({ sameCompany: text, changedCompanyOrNew: text })
   .parse(processingTimeJson);
+
+/** Documents to send for a renewal, by whether the company stays the same. */
+export const PERMIT_DOCUMENTS = z
+  .object({ sameCompany: z.array(text).min(1), changedCompany: z.array(text).min(1) })
+  .parse(permitDocumentsJson);
 
 export const SERVICES = {
   permit: ServiceSchema.parse(workPermitJson),

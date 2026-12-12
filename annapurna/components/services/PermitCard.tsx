@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Clock, FileText } from "lucide-react";
+import { CheckCircle2, Clock, FileText } from "lucide-react";
 import { FEE_GROUPS, feeBreakdown, formatNpr } from "@/lib/fees";
 import { FeeBreakdown } from "@/components/calculator/FeeBreakdown";
-import { PROCESSING_TIME, SERVICES } from "@/lib/site-content";
+import { PERMIT_DOCUMENTS, PROCESSING_TIME, SERVICES } from "@/lib/site-content";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { ChoiceButton } from "@/components/ui/ChoiceButton";
 import { useLang } from "@/components/ui/LangProvider";
@@ -88,6 +88,19 @@ export function PermitCard() {
             />
           ))}
         </div>
+        {company && (
+          <div aria-live="polite" className="mt-2 rounded-lg border border-black/10 bg-white px-3 py-2">
+            <p className="text-xs font-semibold text-dark">{t.permitDocs}</p>
+            <ul className="mt-1 space-y-0.5 text-xs leading-relaxed text-dark/80">
+              {PERMIT_DOCUMENTS[company === "same" ? "sameCompany" : "changedCompany"].map((item) => (
+                <li key={item.en} className="flex gap-1.5">
+                  <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
+                  {item[lang]}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </fieldset>
 
       <div aria-live="polite" className="my-4 rounded-xl bg-primary/5 p-4">
