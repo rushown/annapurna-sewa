@@ -91,7 +91,8 @@ const ne = {
   toastWait: "कृपया एकछिन पर्खेर फेरि थिच्नुहोस्",
   toastWhatsApp: "WhatsApp खुल्दैछ। त्यहाँ Send थिचेर सन्देश पठाउनुहोस्।",
 
-  calcButton: "शुल्क क्याल्कुलेटर",
+  calcButton: "श्रम रिन्यु क्याल्कुलेटर",
+  whatsAppTapHint: "यहाँ थिच्नुहोस्",
   calcTitle: "श्रम स्वीकृति शुल्क क्याल्कुलेटर",
   calcClose: "क्याल्कुलेटर बन्द गर्नुहोस्",
   calcBy: "हिसाब गर्ने तरिका",
@@ -341,7 +342,8 @@ const en: Dictionary = {
   toastWait: "Please wait a moment and try again",
   toastWhatsApp: "Opening WhatsApp. Press Send there to send your message.",
 
-  calcButton: "Fee Calculator",
+  calcButton: "Permit Renewal Calculator",
+  whatsAppTapHint: "Tap here",
   calcTitle: "Work Permit Fee Calculator",
   calcClose: "Close calculator",
   calcBy: "Calculate by",

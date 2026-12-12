@@ -1,6 +1,6 @@
 "use client";
 
-import { WHATSAPP_MESSAGES } from "@/lib/constants";
+import { PHONE_DISPLAY, WHATSAPP_MESSAGES } from "@/lib/constants";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { useLang } from "@/components/ui/LangProvider";
 import { useCooldown } from "@/components/ui/useCooldown";
@@ -27,7 +27,12 @@ export function FloatingWhatsApp() {
       className="fixed bottom-0 right-0 z-40 flex h-14 w-1/2 items-center justify-center gap-2 bg-[#25D366] text-sm font-semibold text-white sm:bottom-6 sm:right-6 sm:size-14 sm:rounded-full sm:shadow-brand sm:transition-transform sm:hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#25D366]"
     >
       <WhatsAppIcon className="size-5 sm:size-7" />
-      <span className="sm:hidden">WhatsApp</span>
+      <span className="flex flex-col items-start leading-tight sm:hidden">
+        <span>WhatsApp</span>
+        <span className="text-[10px] font-medium opacity-95">
+          {PHONE_DISPLAY.replace("+977 ", "")} · {t.whatsAppTapHint}
+        </span>
+      </span>
     </button>
   );
 }
