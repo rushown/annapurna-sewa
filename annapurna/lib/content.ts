@@ -20,15 +20,9 @@ export const TEAM = [
   },
   {
     name: { ne: "सबिता अधिकारी", en: "Sabita Adhikari" },
-    role: { ne: "ग्राहक सम्बन्ध", en: "Client Relations" },
+    role: { ne: "ग्राहक सम्बन्ध तथा कागजात प्रशोधन", en: "Client Relations & Document Processing" },
     initials: "SA",
     accent: "teal",
-  },
-  {
-    name: { ne: "रोशनी लामिछाने", en: "Roshani Lamichane" },
-    role: { ne: "कागजात प्रशोधन", en: "Document Processing" },
-    initials: "RL",
-    accent: "amber",
   },
 ] as const;
 

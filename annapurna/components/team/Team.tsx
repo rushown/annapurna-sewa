@@ -25,7 +25,7 @@ export function Team({ lang }: { lang: Lang }) {
         </p>
       </div>
 
-      <div className="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-3">
+      <div className="mx-auto mt-8 grid max-w-2xl gap-x-6 gap-y-8 sm:grid-cols-2">
         {TEAM.map((member, index) => (
           <Reveal key={member.name.en} variant={index === 0 ? "left" : index === 2 ? "right" : "scale"}>
             <div className="flex items-center gap-4">
