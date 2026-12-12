@@ -92,6 +92,7 @@ export function FeeTable({ lang }: { lang: Lang }) {
             </li>
             <li>
               <span className="font-semibold text-dark">{t.splitOnline}:</span> {formatNpr(OUR_FEE_VALUES.online)}
+              <span className="block text-xs text-dark/65">{t.splitOnlineNote}</span>
             </li>
             <li>{t.splitNote}</li>
           </ul>

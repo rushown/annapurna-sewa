@@ -13,12 +13,12 @@ describe("fees", () => {
   });
 
   it("splits each total into the government amount and our fee", () => {
-    expect(FEE_GROUPS.map(governmentTotal)).toEqual([7819, 9042, 13574]);
+    expect(FEE_GROUPS.map(governmentTotal)).toEqual([7804, 9027, 13559]);
     expect(OUR_FEE).toEqual({ sameCompany: 450, changedCompany: 600 });
     expect(feeBreakdown(FEE_GROUPS[0]!, "sameCompany")).toEqual({
       total: 8284,
-      government: 7819,
-      online: 15,
+      government: 7804,
+      online: 30,
       ours: 450,
       facilitation: 300,
       documentation: 150,

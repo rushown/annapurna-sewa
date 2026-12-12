@@ -1,6 +1,6 @@
 {
-  "government": { "welfareFund": 1505, "socialSecurity": 2606 },
-  "onlinePaymentFee": 15,
+  "government": { "welfareFund": 1500, "socialSecurity": 2596 },
+  "onlinePaymentFee": 30,
   "ourFee": { "sameCompany": 450, "changedCompany": 600 },
   "facilitationFee": 300,
   "groups": [
