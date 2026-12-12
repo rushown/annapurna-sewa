@@ -1,6 +1,8 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  BadgeCheck,
+  BookUser,
   FileText,
   Plane,
   ShieldCheck,
@@ -10,7 +12,7 @@ import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
 interface Tile {
-  page: "shram" | "ticket" | "ssf";
+  page: "shram" | "ticket" | "ssf" | "police" | "passport";
   Icon: LucideIcon;
   title: string;
   text: string;
@@ -18,7 +20,7 @@ interface Tile {
   tone: { badge: string; card: string };
 }
 
-/** The three services as big buttons, each opening its own page. */
+/** The services as big buttons, each opening its own page. */
 export function ServiceTiles({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
   const tiles: Tile[] = [
@@ -50,6 +52,26 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       tone: {
         badge: "from-emerald-500 to-emerald-700",
         card: "border-emerald-200 bg-emerald-50/80 hover:border-emerald-400",
+      },
+    },
+    {
+      page: "police",
+      Icon: BadgeCheck,
+      title: t.tilePoliceTitle,
+      text: t.tilePoliceText,
+      tone: {
+        badge: "from-indigo-500 to-indigo-700",
+        card: "border-indigo-200 bg-indigo-50/80 hover:border-indigo-400",
+      },
+    },
+    {
+      page: "passport",
+      Icon: BookUser,
+      title: t.tilePassportTitle,
+      text: t.tilePassportText,
+      tone: {
+        badge: "from-rose-500 to-rose-700",
+        card: "border-rose-200 bg-rose-50/80 hover:border-rose-400",
       },
     },
   ];

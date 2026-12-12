@@ -8,7 +8,12 @@ interface ServiceCardShellProps {
   children: ReactNode;
 }
 
-export function ServiceCardShell({ Icon, title, subtitle, children }: ServiceCardShellProps) {
+export function ServiceCardShell({
+  Icon,
+  title,
+  subtitle,
+  children,
+}: ServiceCardShellProps) {
   return (
     <div className="flex h-full flex-col rounded-2xl border border-black/8 bg-white p-5 sm:p-6">
       <h3 className="flex items-center gap-3 text-xl font-bold text-dark">

@@ -55,12 +55,14 @@ export function noticesMetadata(lang: Lang): Metadata {
   return pageMetadata(lang, "notices", `${t.noticesTitle} | ${t.businessName}`, t.noticesIntro);
 }
 
-export function servicePageMetadata(lang: Lang, page: "shram" | "ticket" | "ssf"): Metadata {
+export function servicePageMetadata(lang: Lang, page: "shram" | "ticket" | "ssf" | "police" | "passport"): Metadata {
   const t = getDictionary(lang);
   const text = {
     shram: [t.shramPageTitle, t.shramPageIntro],
     ticket: [t.ticketPageTitle, t.ticketPageIntro],
     ssf: [t.ssfTitle, t.ssfPageIntro],
+    police: [t.policeTitle, t.policePageIntro],
+    passport: [t.passportTitle, t.passportPageIntro],
   }[page];
   return pageMetadata(lang, page, `${text[0]} | ${t.businessName}`, text[1]!);
 }

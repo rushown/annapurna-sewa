@@ -1,0 +1,25 @@
+{
+  "police": {
+    "common": [
+      { "ne": "पासपोर्ट साइजको फोटो", "en": "Passport-size photo" },
+      { "ne": "नागरिकताको अगाडि र पछाडिको स्पष्ट फोटो", "en": "Clear photo of both sides of your citizenship certificate" },
+      { "ne": "पासपोर्टको फोटो (भएमा)", "en": "Photo of your passport (if you have one)" },
+      { "ne": "नेपालको चालू मोबाइल नम्बर र इमेल", "en": "A working Nepali mobile number and email address" },
+      { "ne": "बुबा र आमाको पूरा नाम", "en": "Full names of your father and mother" },
+      { "ne": "स्थायी ठेगाना: गाउँपालिका वा नगरपालिका र वडा", "en": "Permanent address: rural or urban municipality and ward" }
+    ],
+    "married": [{ "ne": "विवाह दर्ता प्रमाणपत्रको फोटो", "en": "Photo of your marriage registration certificate" }],
+    "unmarried": []
+  },
+  "passport": {
+    "common": [
+      { "ne": "नागरिकताको अगाडि र पछाडिको फोटो", "en": "Photo of both sides of your citizenship certificate" },
+      { "ne": "राष्ट्रिय परिचयपत्र", "en": "National ID card" },
+      { "ne": "नेपालको चालू मोबाइल नम्बर र इमेल", "en": "A working Nepali mobile number and email address" },
+      { "ne": "आमा र बुबाको पूरा नाम", "en": "Full names of your mother and father" },
+      { "ne": "विवाहित भएमा विवाह दर्ताको फोटो", "en": "If married, a photo of your marriage registration" }
+    ],
+    "new": [],
+    "renewal": [{ "ne": "पुरानो पासपोर्टको फोटो", "en": "Photo of your old passport" }]
+  }
+}

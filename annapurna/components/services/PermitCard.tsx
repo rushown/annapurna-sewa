@@ -4,7 +4,11 @@ import { useState } from "react";
 import { CheckCircle2, Clock, FileText } from "lucide-react";
 import { FEE_GROUPS, feeBreakdown, formatNpr } from "@/lib/fees";
 import { FeeBreakdown } from "@/components/calculator/FeeBreakdown";
-import { PERMIT_DOCUMENTS, PROCESSING_TIME, SERVICES } from "@/lib/site-content";
+import {
+  PERMIT_DOCUMENTS,
+  PROCESSING_TIME,
+  SERVICES,
+} from "@/lib/site-content";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { ChoiceButton } from "@/components/ui/ChoiceButton";
 import { useLang } from "@/components/ui/LangProvider";
@@ -34,9 +38,17 @@ export function PermitCard() {
           age: group.label[lang],
           company: company === "same" ? t.calcSame : t.calcChanged,
           group,
-          kind: company === "same" ? ("sameCompany" as const) : ("changedCompany" as const),
-          fee: feeBreakdown(group, company === "same" ? "sameCompany" : "changedCompany"),
-          time: (company === "same" ? PROCESSING_TIME.sameCompany : PROCESSING_TIME.changedCompanyOrNew)[lang],
+          kind:
+            company === "same"
+              ? ("sameCompany" as const)
+              : ("changedCompany" as const),
+          fee: feeBreakdown(
+            group,
+            company === "same" ? "sameCompany" : "changedCompany",
+          ),
+          time: (company === "same"
+            ? PROCESSING_TIME.sameCompany
+            : PROCESSING_TIME.changedCompanyOrNew)[lang],
         }
       : null;
 
@@ -59,9 +71,15 @@ export function PermitCard() {
   }
 
   return (
-    <ServiceCardShell Icon={FileText} title={service.title[lang]} subtitle={service.subtitle[lang]}>
+    <ServiceCardShell
+      Icon={FileText}
+      title={service.title[lang]}
+      subtitle={service.subtitle[lang]}
+    >
       <fieldset className="mt-4">
-        <legend className="mb-1.5 text-sm font-medium text-dark">{t.permitAge}</legend>
+        <legend className="mb-1.5 text-sm font-medium text-dark">
+          {t.permitAge}
+        </legend>
         <div className="grid gap-2">
           {FEE_GROUPS.map((option) => (
             <ChoiceButton
@@ -76,7 +94,9 @@ export function PermitCard() {
       </fieldset>
 
       <fieldset className="mt-4">
-        <legend className="mb-1.5 text-sm font-medium text-dark">{t.permitCompany}</legend>
+        <legend className="mb-1.5 text-sm font-medium text-dark">
+          {t.permitCompany}
+        </legend>
         <div className="grid grid-cols-2 gap-2">
           {companies.map((option) => (
             <ChoiceButton
@@ -89,12 +109,20 @@ export function PermitCard() {
           ))}
         </div>
         {company && (
-          <div aria-live="polite" className="mt-2 rounded-lg border border-black/10 bg-white px-3 py-2">
+          <div
+            aria-live="polite"
+            className="mt-2 rounded-lg border border-black/10 bg-white px-3 py-2"
+          >
             <p className="text-xs font-semibold text-dark">{t.permitDocs}</p>
             <ul className="mt-1 space-y-0.5 text-xs leading-relaxed text-dark/80">
-              {PERMIT_DOCUMENTS[company === "same" ? "sameCompany" : "changedCompany"].map((item) => (
+              {PERMIT_DOCUMENTS[
+                company === "same" ? "sameCompany" : "changedCompany"
+              ].map((item) => (
                 <li key={item.en} className="flex gap-1.5">
-                  <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
+                  <CheckCircle2
+                    className="mt-0.5 size-3.5 shrink-0 text-emerald-700"
+                    aria-hidden="true"
+                  />
                   {item[lang]}
                 </li>
               ))}
@@ -108,13 +136,20 @@ export function PermitCard() {
           <>
             <FeeBreakdown group={result.group} company={result.kind} />
             <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-dark">
-              <Clock className="size-4 shrink-0 text-primary" aria-hidden="true" />
+              <Clock
+                className="size-4 shrink-0 text-primary"
+                aria-hidden="true"
+              />
               {t.permitTime}: {result.time}
             </p>
-            <p className="mt-1 text-xs leading-relaxed text-dark/70">{t.permitTimeNote}</p>
+            <p className="mt-1 text-xs leading-relaxed text-dark/70">
+              {t.permitTimeNote}
+            </p>
           </>
         ) : (
-          <p className="text-sm leading-relaxed text-dark/80">{t.permitEmpty}</p>
+          <p className="text-sm leading-relaxed text-dark/80">
+            {t.permitEmpty}
+          </p>
         )}
       </div>
 
@@ -124,7 +159,11 @@ export function PermitCard() {
             {t.permitError}
           </p>
         )}
-        <button type="button" onClick={handleSend} className={SEND_BUTTON_CLASS}>
+        <button
+          type="button"
+          onClick={handleSend}
+          className={SEND_BUTTON_CLASS}
+        >
           <WhatsAppIcon className="size-5 shrink-0" />
           {service.button[lang]}
         </button>
