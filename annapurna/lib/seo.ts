@@ -55,6 +55,16 @@ export function noticesMetadata(lang: Lang): Metadata {
   return pageMetadata(lang, "notices", `${t.noticesTitle} | ${t.businessName}`, t.noticesIntro);
 }
 
+export function servicePageMetadata(lang: Lang, page: "shram" | "ticket" | "ssf"): Metadata {
+  const t = getDictionary(lang);
+  const text = {
+    shram: [t.shramPageTitle, t.shramPageIntro],
+    ticket: [t.ticketPageTitle, t.ticketPageIntro],
+    ssf: [t.ssfTitle, t.ssfPageIntro],
+  }[page];
+  return pageMetadata(lang, page, `${text[0]} | ${t.businessName}`, text[1]!);
+}
+
 export function buildJsonLd(lang: Lang) {
   const organization = {
     "@type": ["LocalBusiness", "ProfessionalService"],

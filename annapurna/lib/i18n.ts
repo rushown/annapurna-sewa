@@ -8,6 +8,9 @@ export type Localized<T = string> = Record<Lang, T>;
 export const PATHS = {
   home: { ne: "/", en: "/en" },
   notices: { ne: "/suchana", en: "/en/suchana" },
+  shram: { ne: "/shram", en: "/en/shram" },
+  ticket: { ne: "/ticket", en: "/en/ticket" },
+  ssf: { ne: "/ssf", en: "/en/ssf" },
 } as const satisfies Record<string, Localized>;
 
 const ne = {
@@ -147,7 +150,6 @@ const ne = {
   bookMessage: "नमस्कार, मलाई यो यात्राको टिकटको भाडा चाहियो।",
   bookMessageEnd: "कृपया भाडा र सेवा शुल्क बताइदिनुहोस्।",
   ssfTitle: "सामाजिक सुरक्षा कोष (SSF)",
-  ssfIntro: "तपाईं र तपाईंको परिवारको सुरक्षाका लागि जान्नैपर्ने कुरा, सजिलो भाषामा।",
   ssfAlertTitle: "३२ लाखभन्दा बढी आबद्ध, तर नियमित योगदान गर्ने धेरै कम",
   ssfAlert: "नियमित योगदान नगर्दा उपचार, दुर्घटना र परिवारको सुविधा गुम्न सक्छ। आफ्नो योगदान र KYC अहिले नै जाँच्नुहोस्।",
   ssfFaqTitle: "SSF: प्रश्न र उत्तर",
@@ -166,6 +168,21 @@ const ne = {
   kycPrivacy: "तपाईंका कागजात काम सकिएपछि हामी मेटाउँछौँ, अरू कसैलाई दिँदैनौँ।",
   kycMessage: "नमस्कार, मलाई सामाजिक सुरक्षा कोषको KYC अपडेट गर्न सहयोग चाहियो।",
   kycMessageEnd: "म कागजातका फोटो यहीँ पठाउँछु।",
+
+  tilesTitle: "हाम्रा सेवा",
+  tilesIntro: "आफूलाई चाहिने सेवा थिच्नुहोस्।",
+  tileOpen: "हेर्नुहोस्",
+  tileShramTitle: "श्रम नवीकरण: तपाईंको शुल्क कति?",
+  tileShramText: "उमेर छान्नुहोस्, शुल्क, समय र कागजात एक क्लिकमा।",
+  tileTicketTitle: "हवाई टिकट: नेपाली रुपैयाँमा, सजिलै",
+  tileTicketText: "कहाँबाट कहाँ जाने, छान्नुहोस् र भाडा सोध्नुहोस्।",
+  tileSsfTitle: "SSF KYC गर्नुभयो?",
+  tileSsfText: "नगरे सुविधा रोकिन सक्छ। अहिले नै गर्नुहोस्।",
+  shramPageTitle: "श्रम स्वीकृति नवीकरण",
+  shramPageIntro: "उमेर र कम्पनी छान्नुहोस्। जम्मा शुल्क, लाग्ने समय र चाहिने कागजात तुरुन्तै देखिन्छ।",
+  ticketPageTitle: "हवाई टिकट",
+  ticketPageIntro: "कहाँबाट कहाँ जाने र कहिले जाने छान्नुहोस्। भाडा र सेवा शुल्क टिकट काट्नुअघि नै बताउँछौँ।",
+  ssfPageIntro: "SSF को KYC अपडेट र तपाईं र तपाईंको परिवारको सुरक्षाका लागि जान्नैपर्ने कुरा, सजिलो भाषामा।",
 };
 
 export type Dictionary = typeof ne;
@@ -307,7 +324,6 @@ const en: Dictionary = {
   bookMessage: "Hello, I would like the ticket fare for this trip.",
   bookMessageEnd: "Please tell me the fare and your service fee.",
   ssfTitle: "Social Security Fund (SSF)",
-  ssfIntro: "What you need to know to protect yourself and your family, in plain words.",
   ssfAlertTitle: "Over 3.2 million enrolled, but very few pay regularly",
   ssfAlert: "If you do not pay regularly, you can lose treatment, accident and family benefits. Check your contributions and KYC now.",
   ssfFaqTitle: "SSF: questions and answers",
@@ -326,6 +342,21 @@ const en: Dictionary = {
   kycPrivacy: "We delete your documents once the work is done and never share them with anyone.",
   kycMessage: "Hello, I need help updating my Social Security Fund KYC.",
   kycMessageEnd: "I will send photos of my documents here.",
+
+  tilesTitle: "Our services",
+  tilesIntro: "Tap the service you need.",
+  tileOpen: "Open",
+  tileShramTitle: "Work permit renewal: what will it cost you?",
+  tileShramText: "Choose your age and see the fee, time and documents in one tap.",
+  tileTicketTitle: "Flight tickets in Nepali rupees, made easy",
+  tileTicketText: "Choose where you are flying from and to, and ask for the fare.",
+  tileSsfTitle: "Done your SSF KYC?",
+  tileSsfText: "Without it, your benefits can stop. Do it now.",
+  shramPageTitle: "Work permit renewal",
+  shramPageIntro: "Choose your age and company to see the total fee, the time it takes and the documents you need.",
+  ticketPageTitle: "Flight tickets",
+  ticketPageIntro: "Choose where and when you are flying. We tell you the fare and our service fee before we book.",
+  ssfPageIntro: "Your SSF KYC update, and what you need to know to protect yourself and your family, in plain words.",
 };
 
 const DICTIONARIES: Localized<Dictionary> = { ne, en };

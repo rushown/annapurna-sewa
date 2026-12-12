@@ -1,5 +1,5 @@
 import { HandHelping } from "lucide-react";
-import { getDictionary, type Lang } from "@/lib/i18n";
+import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 
 /** The company's promise, placed first on the home page, above the notice. */
 export function PromiseBand({ lang }: { lang: Lang }) {
@@ -18,7 +18,7 @@ export function PromiseBand({ lang }: { lang: Lang }) {
           </div>
         </div>
         <a
-          href="#fees"
+          href={PATHS.shram[lang]}
           className="shrink-0 self-start rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-dark hover:bg-white/90 sm:self-center"
         >
           {t.promiseFees}

@@ -1,0 +1,108 @@
+import Link from "next/link";
+import {
+  ArrowRight,
+  FileText,
+  Plane,
+  ShieldCheck,
+  type LucideIcon,
+} from "lucide-react";
+import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
+import { cn } from "@/lib/cn";
+
+interface Tile {
+  page: "shram" | "ticket" | "ssf";
+  Icon: LucideIcon;
+  title: string;
+  text: string;
+  /** Badge colour, card tint and border. */
+  tone: { badge: string; card: string };
+}
+
+/** The three services as big buttons, each opening its own page. */
+export function ServiceTiles({ lang }: { lang: Lang }) {
+  const t = getDictionary(lang);
+  const tiles: Tile[] = [
+    {
+      page: "shram",
+      Icon: FileText,
+      title: t.tileShramTitle,
+      text: t.tileShramText,
+      tone: {
+        badge: "from-blue-500 to-blue-700",
+        card: "border-blue-200 bg-blue-50/80 hover:border-blue-400",
+      },
+    },
+    {
+      page: "ticket",
+      Icon: Plane,
+      title: t.tileTicketTitle,
+      text: t.tileTicketText,
+      tone: {
+        badge: "from-orange-400 to-orange-600",
+        card: "border-orange-200 bg-orange-50/80 hover:border-orange-400",
+      },
+    },
+    {
+      page: "ssf",
+      Icon: ShieldCheck,
+      title: t.tileSsfTitle,
+      text: t.tileSsfText,
+      tone: {
+        badge: "from-emerald-500 to-emerald-700",
+        card: "border-emerald-200 bg-emerald-50/80 hover:border-emerald-400",
+      },
+    },
+  ];
+
+  return (
+    <section
+      id="services"
+      aria-labelledby="services-title"
+      className="mx-auto max-w-5xl scroll-mt-40 px-4 py-12 sm:px-6"
+    >
+      <h2
+        id="services-title"
+        className="text-center text-2xl font-bold text-dark sm:text-3xl"
+      >
+        {t.tilesTitle}
+      </h2>
+      <p className="mt-2 text-center text-dark/75">{t.tilesIntro}</p>
+      <div className="mt-6 grid gap-4 md:grid-cols-3">
+        {tiles.map(({ page, Icon, title, text, tone }) => (
+          <Link
+            key={page}
+            href={PATHS[page][lang]}
+            className={cn(
+              "group flex items-center gap-4 rounded-2xl border-2 p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md md:flex-col md:items-start md:p-5",
+              tone.card,
+            )}
+          >
+            <span
+              className={cn(
+                "flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-md ring-4 ring-white",
+                tone.badge,
+              )}
+            >
+              <Icon className="size-7" aria-hidden="true" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-base font-bold leading-snug text-dark sm:text-lg">
+                {title}
+              </span>
+              <span className="mt-1 block text-sm leading-relaxed text-dark/75">
+                {text}
+              </span>
+              <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary-dark">
+                {t.tileOpen}
+                <ArrowRight
+                  className="size-4 transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </span>
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
