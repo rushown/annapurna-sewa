@@ -9,6 +9,7 @@ import { FlagsMarquee } from "@/components/marquee/FlagsMarquee";
 import { PromiseBand } from "@/components/hero/PromiseBand";
 import { Hero } from "@/components/hero/Hero";
 import { Services } from "@/components/services/Services";
+import { SsfSection } from "@/components/ssf/SsfSection";
 import { Stats } from "@/components/stats/Stats";
 import { Team } from "@/components/team/Team";
 import { Faq } from "@/components/faq/Faq";
@@ -30,6 +31,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <Hero lang={lang} />
         <Services />
         <FeeTable lang={lang} />
+        <SsfSection />
         <Stats />
         <Team lang={lang} />
         <Faq />
