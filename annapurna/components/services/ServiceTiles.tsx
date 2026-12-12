@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BadgeCheck,
   BookUser,
+  CheckCircle2,
   Briefcase,
   FileText,
   MessageCircleQuestion,
@@ -13,9 +14,18 @@ import {
 } from "lucide-react";
 import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
+import { REGISTRATION_NUMBER } from "@/lib/constants";
 
 interface Tile {
-  page: "shram" | "newShram" | "ticket" | "ssf" | "police" | "passport" | "faq" | "refund";
+  page:
+    | "shram"
+    | "newShram"
+    | "ticket"
+    | "ssf"
+    | "police"
+    | "passport"
+    | "faq"
+    | "refund";
   Icon: LucideIcon;
   title: string;
   text: string;
@@ -26,7 +36,7 @@ interface Tile {
 /** The services as big buttons, each opening its own page. */
 export function ServiceTiles({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
-  const tiles: Tile[] = [
+  const allTiles: Tile[] = [
     {
       page: "shram",
       Icon: FileText,
@@ -108,6 +118,48 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       },
     },
   ];
+  const tiles = allTiles.filter(
+    (tile) => tile.page !== "faq" && tile.page !== "refund",
+  );
+  const infoTiles = allTiles.filter(
+    (tile) => tile.page === "faq" || tile.page === "refund",
+  );
+  const trust = [t.trustFees, t.trustWhatsApp, t.trustTeach, t.trustRegistered];
+
+  const renderTile = ({ page, Icon, title, text, tone }: Tile) => (
+    <Link
+      key={page}
+      href={PATHS[page][lang]}
+      className={cn(
+        "group flex items-center gap-4 rounded-2xl border-2 p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md md:flex-col md:items-start md:p-5",
+        tone.card,
+      )}
+    >
+      <span
+        className={cn(
+          "flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-md ring-4 ring-white",
+          tone.badge,
+        )}
+      >
+        <Icon className="size-7" aria-hidden="true" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-base font-bold leading-snug text-dark sm:text-lg">
+          {title}
+        </span>
+        <span className="mt-1 block text-sm leading-relaxed text-dark/75">
+          {text}
+        </span>
+        <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary-dark">
+          {t.tileOpen}
+          <ArrowRight
+            className="size-4 transition-transform group-hover:translate-x-1"
+            aria-hidden="true"
+          />
+        </span>
+      </span>
+    </Link>
+  );
 
   return (
     <section
@@ -115,48 +167,39 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       aria-labelledby="services-title"
       className="mx-auto max-w-5xl scroll-mt-40 px-4 py-12 sm:px-6"
     >
+      <p className="text-center text-xs font-bold uppercase tracking-wide text-primary-dark">
+        {t.tilesEyebrow}
+      </p>
       <h2
         id="services-title"
         className="text-center text-2xl font-bold text-dark sm:text-3xl"
       >
         {t.tilesTitle}
       </h2>
-      <p className="mt-2 text-center text-dark/75">{t.tilesIntro}</p>
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
-        {tiles.map(({ page, Icon, title, text, tone }) => (
-          <Link
-            key={page}
-            href={PATHS[page][lang]}
-            className={cn(
-              "group flex items-center gap-4 rounded-2xl border-2 p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md md:flex-col md:items-start md:p-5",
-              tone.card,
-            )}
+      <p className="mx-auto mt-2 max-w-2xl text-center text-dark/75">
+        {t.tilesIntro}
+      </p>
+      <ul className="mx-auto mt-4 flex max-w-3xl flex-wrap justify-center gap-2">
+        {trust.map((item) => (
+          <li
+            key={item}
+            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white/80 px-3 py-1 text-xs font-semibold text-emerald-800"
           >
-            <span
-              className={cn(
-                "flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-md ring-4 ring-white",
-                tone.badge,
-              )}
-            >
-              <Icon className="size-7" aria-hidden="true" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-base font-bold leading-snug text-dark sm:text-lg">
-                {title}
-              </span>
-              <span className="mt-1 block text-sm leading-relaxed text-dark/75">
-                {text}
-              </span>
-              <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary-dark">
-                {t.tileOpen}
-                <ArrowRight
-                  className="size-4 transition-transform group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </span>
-            </span>
-          </Link>
+            <CheckCircle2 className="size-3.5" aria-hidden="true" />
+            {item === t.trustRegistered
+              ? `${item} · ${REGISTRATION_NUMBER}`
+              : item}
+          </li>
         ))}
+      </ul>
+      <div className="mt-6 grid gap-4 md:grid-cols-3">
+        {tiles.map(renderTile)}
+      </div>
+      <h3 className="mt-10 text-center text-lg font-bold text-dark">
+        {t.tilesInfoTitle}
+      </h3>
+      <div className="mx-auto mt-4 grid max-w-3xl gap-4 md:grid-cols-2">
+        {infoTiles.map(renderTile)}
       </div>
     </section>
   );
